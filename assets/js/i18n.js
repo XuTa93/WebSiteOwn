@@ -333,6 +333,105 @@ window.DFS_I18N = {
     "sol.orbit.wms": { vi: "Kho & Logistics", en: "Smart Warehouse" },
     "sol.orbit.cmms": { vi: "Bảo trì & Biểu mẫu", en: "CMMS & Forms" },
     "sol.orbit.ems": { vi: "Năng lượng EMS", en: "Energy EMS" },
+    "sol.modules_kicker": {
+      vi: "Chi tiết theo mô-đun & Hiệu quả KPI",
+      en: "Module Breakdown & Typical KPI Impact"
+    },
+    "eco.title": {
+      vi: "Hệ sinh thái Nhà máy Thông minh (5 Trụ cột & 5 Nền tảng)",
+      en: "Smart Factory Ecosystem (5 Pillars & 5 Foundations)"
+    },
+    "eco.subtitle": {
+      vi: "Nhấp vào 5 trụ cột giải pháp hoặc 5 khối thiết bị nền tảng bên dưới để xem chi tiết kiến trúc",
+      en: "Click any of the 5 solution pillars or 5 hardware & automation blocks below to inspect architecture"
+    },
+    "eco.auto_tour": { vi: "▶ Trình chiếu tự động", en: "▶ Auto Tour" },
+    "eco.stop_tour": { vi: "❚❚ Dừng trình chiếu", en: "❚❚ Stop Tour" },
+    "eco.tour_kicker": {
+      vi: "GIÁ TRỊ DFS MANG LẠI",
+      en: "DFS VALUE DELIVERED"
+    },
+    "eco.tour_open": {
+      vi: "Xem chi tiết mô-đun →",
+      en: "Inspect module →"
+    },
+    "eco.opacity_label": {
+      vi: "Độ trong suốt",
+      en: "Transparency"
+    },
+    "eco.hint": {
+      vi: "Di chuột hoặc nhấp vào từng giải pháp để xem chi tiết",
+      en: "Hover or click a subsystem to view details"
+    },
+    "eco.badge_detail": { vi: "Chi tiết ↗", en: "Details ↗" },
+    "eco.features_label": {
+      vi: "Chức năng triển khai chính",
+      en: "Core Implementation Capabilities"
+    },
+    "eco.protocols_label": {
+      vi: "Chuẩn kết nối & Tích hợp",
+      en: "Connectivity & Integration Standards"
+    },
+    "eco.brands_label": {
+      vi: "Hãng thiết bị tương thích & Tích hợp tiêu biểu",
+      en: "Compatible Hardware Ecosystem"
+    },
+    "eco.brands_note": {
+      vi: "* Tích hợp mở đa hãng theo thiết bị sẵn có tại xưởng hoặc cung cấp đồng bộ theo dự án.",
+      en: "* Open multi-vendor integration with existing plant equipment or turnkey project supply."
+    },
+    "eco.prev": { vi: "← Trước", en: "← Prev" },
+    "eco.next": { vi: "Tiếp →", en: "Next →" },
+    "eco.cta_detail": {
+      vi: "Xem chi tiết phân hệ ↓",
+      en: "View Module Details ↓"
+    },
+    "eco.cta_consult": {
+      vi: "Nhận tài liệu giải pháp ↗",
+      en: "Get Solution Brochure ↗"
+    },
+    "eco.back_label": { vi: "Hệ sinh thái", en: "Ecosystem" },
+    "eco.back_mobile": {
+      vi: "Quay lại sơ đồ hệ sinh thái Nhà máy Thông minh",
+      en: "Back to Smart Factory Ecosystem Map"
+    },
+    "eco.back_aria": {
+      vi: "Quay lại sơ đồ hệ sinh thái Nhà máy Thông minh",
+      en: "Back to Smart Factory ecosystem map"
+    },
+    "eco.group_pillars": {
+      vi: "Tầng trên · 5 Trụ cột Giải pháp",
+      en: "Upper Tier · 5 Solution Pillars"
+    },
+    "eco.group_infra": {
+      vi: "Tầng nền · Nền tảng Thiết bị & Kết nối",
+      en: "Foundation Tier · Hardware & Connectivity"
+    },
+    "eco.dock_title": {
+      vi: "NỀN TẢNG THIẾT BỊ & KẾT NỐI",
+      en: "HARDWARE & CONNECTIVITY FOUNDATION"
+    },
+    "eco.btn_hardware": {
+      vi: "Xem thiết bị phần cứng",
+      en: "View Hardware Catalog"
+    },
+    "eco.spec_layer_hw": {
+      vi: "Lớp kiến trúc",
+      en: "Architecture Layer"
+    },
+    "eco.spec_isa": { vi: "Tầng ISA-95", en: "ISA-95 Layer" },
+    "eco.spec_pilot": { vi: "Thí điểm 1 chuyền", en: "1-Line Pilot" },
+    "eco.spec_infra": { vi: "Hạ tầng triển khai", en: "Deployment" },
+    "eco.btn_consult": {
+      vi: "Nhận tài liệu & tư vấn",
+      en: "Get Brochure & Consult"
+    },
+    "eco.btn_cases": {
+      vi: "Xem dự án thực tế",
+      en: "View Case Studies"
+    },
+    "eco.prev_aria": { vi: "Phân hệ trước", en: "Previous subsystem" },
+    "eco.next_aria": { vi: "Phân hệ tiếp theo", en: "Next subsystem" },
 
     // ------------------------------------------------------------------------
     // 5. KIẾN TRÚC MỞ ISA-95 (PLATFORM SECTION)
@@ -787,6 +886,482 @@ window.DFS_I18N = {
         metricVal: "-12–20%",
         metricCap: "Reduction in energy cost and idle-load waste per unit produced",
         note: "<strong>Hardware ready:</strong> Compatible with Modbus RTU/TCP 3-phase meters, split-core CTs, flow sensors, and DFS PowerMeter PM-3P."
+      }
+    }
+  },
+
+  // ==========================================================================
+  // PHẦN B2: HỆ SINH THÁI NHÀ MÁY THÔNG MINH 2 TẦNG (5 TRỤ CỘT + 4 NỀN TẢNG)
+  // ==========================================================================
+  ecosystemData: {
+    production: {
+      vi: {
+        shortName: "Sản xuất",
+        code: "MES / SFT / OEE",
+        mapTitle: "SẢN XUẤT",
+        mapSub: "(MES / SFT / OEE)",
+        hudTitle: "SẢN XUẤT (MES / SFT / OEE)",
+        hudChannel: "MES · SFT · OEE",
+        hudTelemetry: "OEE 86.4% · WO 14/16",
+        title: "Quản Lý Sản Xuất & Hiệu Suất (MES / SFT / OEE)",
+        summary: "Hợp nhất điều hành thực thi sản xuất (MES), theo dõi hiện trường theo công đoạn (SFT) và giám sát hiệu suất thiết bị tổng thể (OEE) theo thời gian thực giữa ERP và PLC/SCADA.",
+        metricVal: "+15–25%",
+        metricCap: "Cải thiện hiệu suất OEE và giảm 90% thời gian lập báo cáo cuối ca",
+        tourValue: "DFS giúp chuẩn hóa điều độ lệnh sản xuất, tự động đo OEE thời gian thực và cảnh báo dừng máy tức thì — giảm 90% báo cáo giấy cuối ca.",
+        specs: { isa: "Level 3 – Core", pilot: "4–6 tuần", infra: "On-premise / Private Cloud" },
+        features: [
+          "Điều độ lệnh sản xuất (Work Order) từ ERP xuống từng chuyền/máy và kiểm soát cấp phát đúng định mức BOM.",
+          "Thu thập dữ liệu hiện trường SFT (Shop-Floor Tracking): sản lượng đạt/lỗi, WIP từng công đoạn và e-SOP tại HMI/IPC.",
+          "Đo lường tự động 3 trụ cột OEE (Availability, Performance, Quality) và phân tích Pareto 6 tổn thất dừng máy.",
+          "Hiển thị trực quan trên bảng điện tử Andon tại xưởng và cảnh báo dừng chuyền tức thì."
+        ],
+        protocols: ["ISA-95", "OPC UA / Modbus / REST API", "SAP / Oracle / Odoo Sync", "Andon / Dashboard Real-time"]
+      },
+      en: {
+        shortName: "Production",
+        code: "MES / SFT / OEE",
+        mapTitle: "PRODUCTION",
+        mapSub: "(MES / SFT / OEE)",
+        hudTitle: "PRODUCTION (MES / SFT / OEE)",
+        hudChannel: "MES · SFT · OEE",
+        hudTelemetry: "OEE 86.4% · WO 14/16",
+        title: "Production Execution & Performance (MES / SFT / OEE)",
+        summary: "Unify Manufacturing Execution (MES), Shop-Floor Tracking (SFT), and real-time Overall Equipment Effectiveness (OEE) to bridge ERP planning with PLC/SCADA automation.",
+        metricVal: "+15–25%",
+        metricCap: "Typical OEE gain while cutting shift reporting time by 90%",
+        tourValue: "DFS unifies work-order dispatch, real-time OEE tracking, and instant stoppage alerts — cutting end-of-shift paper reporting by 90%.",
+        specs: { isa: "Level 3 – Core", pilot: "4–6 weeks", infra: "On-premise / Private Cloud" },
+        features: [
+          "Dispatch ERP Work Orders across lines and machines while enforcing accurate BOM material issuance.",
+          "Capture paperless SFT WIP progress, OK/NG counts, and digital e-SOP work instructions on HMIs/IPCs.",
+          "Automatically track OEE Availability, Performance, and Quality with Pareto downtime analytics.",
+          "Live shop-floor Andon boards and instant escalation alerts when stoppages exceed thresholds."
+        ],
+        protocols: ["ISA-95", "OPC UA / Modbus / REST API", "SAP / Oracle / Odoo Sync", "Andon / Real-Time Dashboard"]
+      }
+    },
+    quality_trace: {
+      vi: {
+        shortName: "Edge AI & Chất lượng",
+        code: "EDGE AI / QMS / GS1",
+        mapTitle: "EDGE AI & CHẤT LƯỢNG / TRUY VẾT",
+        mapSub: "",
+        hudTitle: "CHẤT LƯỢNG & TRUY VẾT (AI / GS1)",
+        hudChannel: "AI VISION · GS1",
+        hudTelemetry: "TRACE 12s · 99.4%",
+        title: "Kiểm Soát Chất Lượng & Truy Vết Nguồn Gốc",
+        summary: "Kết hợp thị giác máy Edge AI (AOI), quản lý chất lượng IQC/IPQC/OQC và phả hệ truy xuất nguồn gốc chuẩn GS1 từ nguyên liệu đầu vào đến đóng gói xuất xưởng.",
+        metricVal: "< 30s",
+        metricCap: "Khoanh vùng chính xác 1 lô hàng khi audit hoặc thu hồi & phát hiện lỗi ngay trên chuyền",
+        tourValue: "DFS kết hợp thị giác máy Edge AI bắt lỗi ngay trên chuyền với truy xuất nguồn gốc chuẩn GS1, khoanh vùng chính xác lô lỗi chỉ trong dưới 30 giây.",
+        specs: { isa: "Level 2–3 – QMS", pilot: "4–6 tuần", infra: "Edge AI + On-premise" },
+        features: [
+          "Edge AI Vision (AOI): kiểm tra ngoại quan, thiếu linh kiện, sai tem nhãn và giám sát an toàn lao động tức thì.",
+          "Định danh duy nhất đơn vị, thùng, pallet bằng QR Code, DataMatrix, GS1-128 hoặc thẻ RFID.",
+          "Số hóa IQC/IPQC/OQC với biểu đồ SPC (Cp/Cpk), quy trình NCR/CAPA và khóa lô tự động khi bất thường.",
+          "Truy xuất ngược/xuôi phả hệ lô (Product Genealogy) đáp ứng xuất khẩu EU, Mỹ, Nhật và GMP/HACCP."
+        ],
+        protocols: ["GS1 / QR / DataMatrix", "Edge AI Vision (AOI)", "SPC / NCR / CAPA", "Kết nối MES / ERP"]
+      },
+      en: {
+        shortName: "Edge AI & Quality",
+        code: "EDGE AI / QMS / GS1",
+        mapTitle: "EDGE AI & QUALITY / TRACEABILITY",
+        mapSub: "",
+        hudTitle: "QUALITY & TRACEABILITY (AI / GS1)",
+        hudChannel: "AI VISION · GS1",
+        hudTelemetry: "TRACE 12s · 99.4%",
+        title: "Quality Management & End-to-End Traceability",
+        summary: "Combine Edge AI machine vision (AOI), in-line IQC/IPQC/OQC quality checks, and GS1 product genealogy from raw material lots through packaging and dispatch.",
+        metricVal: "< 30s",
+        metricCap: "Isolate an affected batch during audits or recalls with automated in-line defect detection",
+        tourValue: "DFS pairs inline Edge AI visual inspection with GS1 genealogy, isolating defective lots in under 30 seconds for audits and recalls.",
+        specs: { isa: "Level 2–3 – QMS", pilot: "4–6 weeks", infra: "Edge AI + On-premise" },
+        features: [
+          "Edge AI Vision (AOI): inspect surface defects, missing parts, label accuracy, and shop-floor PPE compliance.",
+          "Unique serialization per unit, carton, and pallet via QR Code, DataMatrix, GS1-128, or RFID tags.",
+          "Digital IQC/IPQC/OQC with automated SPC charts (Cp/Cpk), NCR/CAPA workflows, and automatic lot hold.",
+          "Full forward/backward lot genealogy aligned with EU/US/Japan export mandates and GMP/HACCP."
+        ],
+        protocols: ["GS1 / QR / DataMatrix", "Edge AI Vision (AOI)", "SPC / NCR / CAPA", "MES / ERP Sync"]
+      }
+    },
+    ems: {
+      vi: {
+        shortName: "Năng lượng",
+        code: "EMS",
+        mapTitle: "QUẢN LÝ NĂNG LƯỢNG",
+        mapSub: "(EMS)",
+        hudTitle: "QUẢN LÝ NĂNG LƯỢNG (EMS)",
+        hudChannel: "EMS · ISO 50001",
+        hudTelemetry: "412 kW · COSφ 0.96",
+        title: "Quản Lý Năng Lượng (EMS)",
+        summary: "Giám sát tập trung và phân tích tiêu thụ năng lượng (điện lưới, điện mặt trời áp mái, máy phát điện, nước, khí nén, hơi) theo thời gian thực để tối ưu chi phí vận hành và báo cáo ESG.",
+        metricVal: "-12–20%",
+        metricCap: "Chi phí điện năng & tổn thất chạy không tải trên mỗi đơn vị sản phẩm",
+        tourValue: "DFS đo lường điện – khí – nước theo từng chuyền & đơn vị sản phẩm, phát hiện máy chạy không tải giúp cắt 12–20% chi phí và tự động hóa báo cáo ESG.",
+        specs: { isa: "Level 2–3 – IIoT", pilot: "3–4 tuần", infra: "On-premise / Hybrid Cloud" },
+        features: [
+          "Thu thập dữ liệu liên tục từ đồng hồ điện đa năng, inverter solar, tủ phân phối, máy phát và cảm biến lưu lượng.",
+          "Tính toán định mức tiêu hao năng lượng trên từng dây chuyền, ca sản xuất hoặc đơn vị sản phẩm.",
+          "Cảnh báo sớm công suất đỉnh (Peak Demand), hệ số công suất thấp (Cos φ) và rò rỉ bất thường.",
+          "Tự động xuất báo cáo chi phí năng lượng và quy đổi phát thải CO₂ phục vụ kiểm kê khí nhà kính."
+        ],
+        protocols: ["Modbus RTU / TCP", "MQTT / OPC UA", "Solar Inverter & Genset", "ISO 50001 / ESG"]
+      },
+      en: {
+        shortName: "Energy",
+        code: "EMS",
+        mapTitle: "ENERGY MANAGEMENT",
+        mapSub: "(EMS)",
+        hudTitle: "ENERGY MANAGEMENT (EMS)",
+        hudChannel: "EMS · ISO 50001",
+        hudTelemetry: "412 kW · PF 0.96",
+        title: "Energy Management System (EMS)",
+        summary: "Centralized real-time monitoring and analytics for electricity, rooftop solar, generators, water, compressed air, and steam to reduce operating costs and streamline ESG reporting.",
+        metricVal: "-12–20%",
+        metricCap: "Reduction in energy cost and idle-load waste per unit produced",
+        tourValue: "DFS meters electricity, air, and water per line and unit produced, curbing idle-load waste by 12–20% while automating ESG CO₂ reports.",
+        specs: { isa: "Level 2–3 – IIoT", pilot: "3–4 weeks", infra: "On-premise / Hybrid Cloud" },
+        features: [
+          "Continuous acquisition from multifunction power meters, solar inverters, switchgear, gensets, and flow sensors.",
+          "Compute specific energy intensity per production line, shift, or unit produced.",
+          "Early alerts for Peak Demand spikes, low power factor (cosφ), and abnormal compressed-air/water leaks.",
+          "Automated energy cost allocation and CO₂ emissions conversion for GHG accounting."
+        ],
+        protocols: ["Modbus RTU / TCP", "MQTT / OPC UA", "Solar Inverter & Genset", "ISO 50001 / ESG"]
+      }
+    },
+    cmms: {
+      vi: {
+        shortName: "Bảo trì & Thiết bị",
+        code: "CMMS / PdM",
+        mapTitle: "BẢO TRÌ & THIẾT BỊ",
+        mapSub: "(CMMS / PdM)",
+        hudTitle: "BẢO TRÌ & THIẾT BỊ (CMMS / PDM)",
+        hudChannel: "CMMS · PM/PdM",
+        hudTelemetry: "MTBF 420h · OK",
+        title: "Bảo Trì, Bảo Dưỡng & Dự Đoán Hỏng Hóc (CMMS / PdM)",
+        summary: "Chuẩn hóa quản lý lý lịch tài sản, lịch bảo trì phòng ngừa (PM) theo giờ chạy máy và tích hợp phân tích dự đoán hỏng hóc (PdM) từ Edge AI để giảm dừng máy đột xuất.",
+        metricVal: "-30%",
+        metricCap: "Giảm thời gian dừng máy đột xuất ngoài kế hoạch",
+        tourValue: "DFS chuyển từ sửa chữa bị động sang bảo trì phòng ngừa & dự đoán PdM theo giờ chạy máy thực tế, giảm 30% dừng máy đột xuất ngoài kế hoạch.",
+        specs: { isa: "Level 3 – MOM", pilot: "4–6 tuần", infra: "Web / Mobile On-premise" },
+        features: [
+          "Quản lý lý lịch thiết bị tập trung, tài liệu kỹ thuật, lịch sử sự cố và chi phí sửa chữa.",
+          "Tự động lập kế hoạch bảo trì phòng ngừa (PM) theo lịch hoặc số giờ chạy thực tế từ PLC/SCADA.",
+          "Bảo trì dự đoán (PdM): nhận diện sớm rung động, nhiệt độ, dòng điện bất thường từ Edge AI để tạo phiếu sửa trước khi hỏng.",
+          "Quản lý phiếu công việc (Work Order) trên di động, tồn kho vật tư dự phòng và chỉ số MTBF/MTTR."
+        ],
+        protocols: ["Mobile App / QR Tài sản", "Tích hợp PLC / SCADA", "Cảm biến Rung & Nhiệt (IIoT)", "Edge AI Predictive Maint."]
+      },
+      en: {
+        shortName: "Maintenance",
+        code: "CMMS / PdM",
+        mapTitle: "MAINTENANCE & ASSETS",
+        mapSub: "(CMMS / PdM)",
+        hudTitle: "MAINTENANCE & ASSETS (CMMS / PDM)",
+        hudChannel: "CMMS · PM/PdM",
+        hudTelemetry: "MTBF 420h · OK",
+        title: "Asset Maintenance & Predictive Reliability (CMMS / PdM)",
+        summary: "Standardize equipment asset registries and runtime-based Preventive Maintenance (PM) alongside Edge AI Predictive Maintenance (PdM) to eliminate unplanned breakdowns.",
+        metricVal: "-30%",
+        metricCap: "Reduction in unplanned machine downtime",
+        tourValue: "DFS shifts plants from reactive repairs to runtime-based PM and predictive PdM alerts, cutting unplanned downtime by 30%.",
+        specs: { isa: "Level 3 – MOM", pilot: "4–6 weeks", infra: "Web / Mobile On-premise" },
+        features: [
+          "Centralized equipment dossier, manuals, breakdown logs, and repair cost history.",
+          "Automated Preventive Maintenance (PM) scheduling by calendar or live PLC/SCADA runtime hours.",
+          "Predictive Maintenance (PdM): detect early vibration, temperature, and current anomalies before failure.",
+          "Mobile Work Order dispatch, spare parts inventory control, and live MTBF / MTTR analytics."
+        ],
+        protocols: ["Mobile App / Asset QR", "PLC / SCADA Integration", "Vibration & Temp IIoT", "Edge AI Predictive Maint."]
+      }
+    },
+    wms_asrs: {
+      vi: {
+        shortName: "Kho thông minh",
+        code: "WMS & ASRS",
+        mapTitle: "KHO THÔNG MINH",
+        mapSub: "(WMS & ASRS)",
+        hudTitle: "KHO THÔNG MINH (WMS & ASRS)",
+        hudChannel: "WMS ↔ ASRS",
+        hudTelemetry: "BIN 99.8% · FIFO",
+        title: "Kho Thông Minh (WMS & ASRS)",
+        summary: "Kết hợp phần mềm quản trị nghiệp vụ kho (WMS) với hệ thống lưu trữ & lấy hàng tự động (ASRS/WCS), tối đa hóa sức chứa theo chiều cao và nâng độ chính xác xuất nhập.",
+        metricVal: "99,8%",
+        metricCap: "Độ chính xác tồn kho khi quét mã vạch & điều phối tự động",
+        tourValue: "DFS đồng bộ bộ não WMS với hệ thống kho tự động ASRS & kiểm soát FIFO/FEFO theo lô, đạt độ chính xác tồn kho 99,8% và cấp liệu kịp thời cho chuyền.",
+        specs: { isa: "Level 2–3 – WCS", pilot: "6–10 tuần", infra: "On-premise (WMS ↔ PLC)" },
+        features: [
+          "WMS đóng vai trò bộ não: quản lý sơ đồ vị trí, quy tắc FIFO/FEFO, số lô, hạn sử dụng và trạng thái QC.",
+          "ASRS & WCS đóng vai trò thực thi: điều phối cần trục (Stacker Crane), Shuttle, băng tải và AGV/AMR tự động.",
+          "Quản lý đồng nhất cả khu vực kho tự động lẫn khu tiếp nhận, tập kết (Staging) và khu xe nâng thường.",
+          "Đồng bộ lệnh cấp vật tư cho sản xuất (MES) và đơn xuất hàng (ERP) theo thời gian thực."
+        ],
+        protocols: ["WMS ↔ WCS ↔ PLC", "Stacker Crane / Shuttle / AMR", "Barcode / RFID Gate", "FIFO / FEFO / Lot Control"]
+      },
+      en: {
+        shortName: "Smart Warehouse",
+        code: "WMS & ASRS",
+        mapTitle: "SMART WAREHOUSE",
+        mapSub: "(WMS & ASRS)",
+        hudTitle: "SMART WAREHOUSE (WMS & ASRS)",
+        hudChannel: "WMS ↔ ASRS",
+        hudTelemetry: "BIN 99.8% · FIFO",
+        title: "Smart Warehouse (WMS & ASRS)",
+        summary: "Combine Warehouse Management Software (WMS) with Automated Storage & Retrieval Systems (ASRS/WCS) to maximize vertical density and inbound/outbound accuracy.",
+        metricVal: "99.8%",
+        metricCap: "Inventory accuracy across barcode scanning & automated ASRS",
+        tourValue: "DFS connects WMS intelligence with automated ASRS handling and strict FIFO/FEFO lot rules for 99.8% stock accuracy and JIT line feeding.",
+        specs: { isa: "Level 2–3 – WCS", pilot: "6–10 weeks", infra: "On-premise (WMS ↔ PLC)" },
+        features: [
+          "WMS orchestrates bin mapping, FIFO/FEFO rules, lot tracking, expiry control, and QC release status.",
+          "ASRS & WCS control execution across stacker cranes, shuttles, conveyors, and AGVs/AMRs.",
+          "Unified inventory control spanning automated high-bay racks, staging lanes, and conventional forklift zones.",
+          "Real-time sync with MES line-side feeding orders and ERP outbound shipments."
+        ],
+        protocols: ["WMS ↔ WCS ↔ PLC", "Stacker Crane / Shuttle / AMR", "Barcode / RFID Gate", "FIFO / FEFO / Lot Control"]
+      }
+    },
+    hw_plc: {
+      vi: {
+        shortName: "PLC / Cảm biến / Đồng hồ",
+        code: "OT / SENSORS",
+        mapTitle: "PLC / CẢM BIẾN / ĐỒNG HỒ",
+        mapSub: "",
+        hudTitle: "PLC / CẢM BIẾN / ĐỒNG HỒ",
+        hudChannel: "LEVEL 0–1 · OT",
+        hudTelemetry: "PLC RUN · 10ms",
+        title: "Tầng Thiết Bị Hiện Trường: PLC, Cảm Biến & Đồng Hồ Đo",
+        summary: "Thu thập tín hiệu gốc chính xác và tin cậy trực tiếp từ máy móc, dây chuyền và tủ điện: kết nối PLC sẵn có hoặc bổ sung cảm biến, bộ đếm và đồng hồ đo năng lượng cho cả máy cơ đời cũ.",
+        metricVal: "100%",
+        metricCap: "Tự động hóa lấy tín hiệu chạy/dừng, sản lượng và điện năng không cần nhập tay",
+        tourValue: "DFS kết nối trực tiếp đa hãng PLC sẵn có và gắn bổ sung cảm biến/đồng hồ cho cả máy cơ đời cũ — tự động lấy dữ liệu gốc không cần nhập tay.",
+        specs: { isa: "Level 0–1 – OT", pilot: "1–2 tuần", infra: "PLC / I/O / Power Meter" },
+        features: [
+          "Kết nối trực tiếp đa dạng bộ điều khiển PLC công nghiệp (Rockwell Automation, ABB, Schneider Electric, Siemens, Mitsubishi, Omron, Delta...).",
+          "Lắp đặt bổ sung cảm biến quang, tiệm cận, rung động, nhiệt độ và áp suất cho máy cơ chưa có PLC.",
+          "Tích hợp đồng hồ điện đa năng 3 pha, biến dòng CT kẹp mở và cảm biến lưu lượng nước, khí nén, hơi.",
+          "Chuẩn hóa tín hiệu DI/DO/AI/Counter với tủ điều khiển chuẩn công nghiệp chống nhiễu và IP65–IP67."
+        ],
+        protocols: ["Siemens / Mitsubishi / Omron", "Digital & Analog I/O", "Modbus RTU / TCP", "Power Meter 3-Phase"],
+        brands: ["Rockwell Automation", "ABB", "Schneider Electric", "Siemens", "Mitsubishi", "Omron", "Delta"]
+      },
+      en: {
+        shortName: "PLC / Sensors / Meters",
+        code: "OT / SENSORS",
+        mapTitle: "PLC / SENSORS / METERS",
+        mapSub: "",
+        hudTitle: "PLC / SENSORS / METERS",
+        hudChannel: "LEVEL 0–1 · OT",
+        hudTelemetry: "PLC RUN · 10ms",
+        title: "Field Equipment Layer: PLCs, Sensors & Smart Meters",
+        summary: "Capture accurate raw machine signals directly from lines and electrical panels: connect existing PLCs or retrofit sensors, counters, and energy meters onto legacy mechanical machines.",
+        metricVal: "100%",
+        metricCap: "Automated run/stop, output count, and utility telemetry without manual logging",
+        tourValue: "DFS interfaces natively with multi-vendor PLCs and retrofits sensors/meters onto legacy machines — eliminating manual production logging.",
+        specs: { isa: "Level 0–1 – OT", pilot: "1–2 weeks", infra: "PLC / I/O / Power Meter" },
+        features: [
+          "Native connectivity across industrial PLCs (Rockwell Automation, ABB, Schneider Electric, Siemens, Mitsubishi, Omron, Delta).",
+          "Retrofit optical, proximity, vibration, temperature, and pressure sensors for legacy non-PLC machinery.",
+          "Integrate 3-phase power meters, split-core CTs, and flow sensors for water, air, and steam.",
+          "Noise-immune industrial Digital/Analog I/O panels rated up to IP65–IP67."
+        ],
+        protocols: ["Siemens / Mitsubishi / Omron", "Digital & Analog I/O", "Modbus RTU / TCP", "Power Meter 3-Phase"],
+        brands: ["Rockwell Automation", "ABB", "Schneider Electric", "Siemens", "Mitsubishi", "Omron", "Delta"]
+      }
+    },
+    hw_edge: {
+      vi: {
+        shortName: "Edge Gateway & IIoT",
+        code: "EDGE / IIOT",
+        mapTitle: "EDGE GATEWAY & IIoT",
+        mapSub: "",
+        hudTitle: "EDGE GATEWAY & IIOT",
+        hudChannel: "LEVEL 2 · IIOT",
+        hudTelemetry: "MQTT · 0% LOSS",
+        title: "Edge Gateway & Hạ Tầng Thu Thập Dữ Liệu IIoT",
+        summary: "Cầu nối chuyển đổi đa giao thức công nghiệp từ hiện trường lên tầng phần mềm MES/EMS/CMMS, đảm bảo truyền dữ liệu ổn định, mã hóa an toàn và lưu đệm cục bộ (Store & Forward) khi mất mạng.",
+        metricVal: "99,9%",
+        metricCap: "Độ tin cậy truyền dữ liệu nhờ cơ chế lưu đệm cục bộ Store & Forward",
+        tourValue: "DFS cung cấp cầu nối chuyển đổi đa giao thức công nghiệp có lưu đệm cục bộ Store & Forward, đảm bảo truyền dữ liệu an toàn, không thất thoát khi mất mạng.",
+        specs: { isa: "Level 2 – Edge", pilot: "1–3 tuần", infra: "DIN-Rail IIoT Gateway" },
+        features: [
+          "Chuyển đổi đa giao thức công nghiệp (OPC UA, Modbus RTU/TCP, Siemens S7, MC Protocol, FINS) sang MQTT/REST API.",
+          "Lưu đệm dữ liệu cục bộ (Store & Forward) trên bộ nhớ công nghiệp, tự động đồng bộ lại khi mạng khôi phục.",
+          "Quản trị cấu hình từ xa OTA, giám sát sức khỏe kết nối từng node và cảnh báo đứt tín hiệu máy.",
+          "Phân tách an toàn mạng điều khiển OT tại xưởng với mạng IT doanh nghiệp."
+        ],
+        protocols: ["OPC UA / MQTT / REST", "RS485 / Ethernet / 4G", "Store & Forward", "OT/IT Security"],
+        brands: ["Advantech", "Schneider Electric", "Siemens", "ABB", "Delta"]
+      },
+      en: {
+        shortName: "Edge Gateway & IIoT",
+        code: "EDGE / IIOT",
+        mapTitle: "EDGE GATEWAY & IIoT",
+        mapSub: "",
+        hudTitle: "EDGE GATEWAY & IIOT",
+        hudChannel: "LEVEL 2 · IIOT",
+        hudTelemetry: "MQTT · 0% LOSS",
+        title: "Edge Gateways & IIoT Telemetry Infrastructure",
+        summary: "Protocol-agnostic industrial bridge between shop-floor equipment and MES/EMS/CMMS software, featuring encrypted transport and local Store & Forward buffering during outages.",
+        metricVal: "99.9%",
+        metricCap: "Data delivery reliability backed by local Store & Forward buffering",
+        tourValue: "DFS delivers protocol-agnostic IIoT gateways with local Store & Forward buffering so shop-floor data stays secure and lossless during outages.",
+        specs: { isa: "Level 2 – Edge", pilot: "1–3 weeks", infra: "DIN-Rail IIoT Gateway" },
+        features: [
+          "Convert OPC UA, Modbus RTU/TCP, Siemens S7, MC Protocol, and FINS cleanly into MQTT/REST APIs.",
+          "Local Store & Forward buffering in industrial flash memory with zero data loss across network drops.",
+          "Remote OTA firmware updates, node health heartbeats, and instant machine disconnect alerts.",
+          "Strict OT/IT network segmentation protecting factory-floor control networks."
+        ],
+        protocols: ["OPC UA / MQTT / REST", "RS485 / Ethernet / 4G", "Store & Forward", "OT/IT Security"],
+        brands: ["Advantech", "Schneider Electric", "Siemens", "ABB", "Delta"]
+      }
+    },
+    hw_edge_ai: {
+      vi: {
+        shortName: "Thiết bị Edge AI",
+        code: "EDGE AI HW",
+        mapTitle: "THIẾT BỊ EDGE AI",
+        mapSub: "(IPC / GPU / CAMERA)",
+        hudTitle: "THIẾT BỊ EDGE AI (IPC / GPU / CAMERA)",
+        hudChannel: "EDGE AI · GPU",
+        hudTelemetry: "INF < 50ms · LOCAL",
+        title: "Thiết Bị Edge AI: Máy Tính Công Nghiệp IPC/GPU & Camera Vision",
+        summary: "Phần cứng suy luận AI chuyên dụng lắp đặt trực tiếp tại dây chuyền sản xuất (Edge IPC/GPU không quạt, camera công nghiệp tốc độ cao), xử lý hình ảnh và chuỗi thời gian với độ trễ cực thấp.",
+        metricVal: "< 50ms",
+        metricCap: "Độ trễ suy luận AI ngay tại biên, đảm bảo dữ liệu nhà máy không rời xưởng",
+        tourValue: "DFS triển khai máy tính công nghiệp IPC/GPU không quạt và camera tốc độ cao xử lý AI ngay tại chuyền (< 50ms), giữ toàn bộ dữ liệu nhà máy tại chỗ.",
+        specs: { isa: "Level 2 – Edge AI", pilot: "2–4 tuần", infra: "Edge IPC / GPU / Vision Cam" },
+        features: [
+          "Máy tính công nghiệp IPC/GPU thiết kế không quạt (Fanless), chống bụi và vận hành bền bỉ 24/7 ở nhiệt độ xưởng.",
+          "Camera công nghiệp GigE/USB3/RTSP kết hợp ống kính và đèn chuyên dụng cho kiểm tra ngoại quan AOI & đọc mã.",
+          "Chạy đồng thời mô hình thị giác máy và phân tích bất thường rung/nhiệt đa biến không phụ thuộc Internet.",
+          "Xuất tín hiệu kích loại trực tiếp xuống PLC/xy-lanh khi phát hiện sản phẩm lỗi trên băng chuyền."
+        ],
+        protocols: ["Industrial Edge IPC / GPU", "GigE / RTSP / ONVIF", "TensorRT / ONNX Runtime", "PLC Reject Trigger I/O"],
+        brands: ["Advantech", "Cognex"]
+      },
+      en: {
+        shortName: "Edge AI Hardware",
+        code: "EDGE AI HW",
+        mapTitle: "EDGE AI HARDWARE",
+        mapSub: "(IPC / GPU / CAMERA)",
+        hudTitle: "EDGE AI HARDWARE (IPC / GPU / CAM)",
+        hudChannel: "EDGE AI · GPU",
+        hudTelemetry: "INF < 50ms · LOCAL",
+        title: "Edge AI Hardware: Industrial IPC/GPU & Machine Vision Cameras",
+        summary: "Dedicated shop-floor AI inference hardware combining fanless industrial IPC/GPU boxes and high-speed vision cameras for ultra-low-latency inspection right on the line.",
+        metricVal: "< 50ms",
+        metricCap: "On-line edge inference latency keeping all sensitive plant data on-premise",
+        tourValue: "DFS deploys fanless Edge IPC/GPU hardware and high-speed vision cameras for <50ms inline AI inference while keeping all data on-premise.",
+        specs: { isa: "Level 2 – Edge AI", pilot: "2–4 weeks", infra: "Edge IPC / GPU / Vision Cam" },
+        features: [
+          "Rugged fanless industrial Edge IPC/GPU hardware engineered for 24/7 heat and dust conditions.",
+          "High-speed GigE/USB3/RTSP vision cameras with tailored optics and industrial lighting for AOI & OCR.",
+          "Run computer vision and multivariate vibration/thermal anomaly models offline without Internet.",
+          "Direct PLC/IO reject triggers to divert defective units cleanly off high-speed conveyors."
+        ],
+        protocols: ["Industrial Edge IPC / GPU", "GigE / RTSP / ONVIF", "TensorRT / ONNX Runtime", "PLC Reject Trigger I/O"],
+        brands: ["Advantech", "Cognex"]
+      }
+    },
+    hw_aidc: {
+      vi: {
+        shortName: "Thiết bị AIDC",
+        code: "AIDC DEVICES",
+        mapTitle: "THIẾT BỊ AIDC",
+        mapSub: "(IN TEM, QUÉT MÃ, RFID, PDA)",
+        hudTitle: "THIẾT BỊ AIDC (IN TEM, QUÉT MÃ, RFID, PDA)",
+        hudChannel: "AIDC · GS1/RFID",
+        hudTelemetry: "SCAN 99.9% · SYNC",
+        title: "Thiết Bị Định Danh Tự Động AIDC: In Tem, Quét Mã, RFID & PDA",
+        summary: "Đồng bộ trọn bộ phần cứng thu thập dữ liệu định danh tại chuyền và kho vận: máy in tem nhãn công nghiệp, đầu đọc mã vạch cố định/cầm tay, cổng RFID và thiết bị PDA kiểm kho.",
+        metricVal: "5×",
+        metricCap: "Tốc độ ghi nhận nhập – xuất kho và định danh công đoạn so với ghi chép tay",
+        tourValue: "DFS đồng bộ trọn bộ máy in tem, đầu đọc mã vạch, cổng RFID và PDA công nghiệp — tăng gấp 5 lần tốc độ định danh công đoạn và nhập xuất kho.",
+        specs: { isa: "Level 1–2 – AIDC", pilot: "1–2 tuần", infra: "Printer / Scanner / RFID / PDA" },
+        features: [
+          "Máy in nhãn mã vạch công nghiệp & cụm dán nhãn tự động chuẩn GS1-128, QR Code, DataMatrix sắc nét.",
+          "Máy quét 1D/2D cầm tay không dây và đầu đọc cố định tốc độ cao lắp trên băng tải đóng gói.",
+          "Cổng đọc thẻ RFID UHF/HF kiểm đếm tự động hàng loạt pallet/thùng khi đi qua cửa kho.",
+          "Thiết bị kiểm kho PDA công nghiệp chuẩn IP65 kết nối Wi-Fi/4G đồng bộ tức thời với MES & WMS."
+        ],
+        protocols: ["GS1 Barcode / QR / DPM", "RFID UHF / HF Gate", "Industrial Label Printer", "Rugged Android PDA"],
+        brands: ["TSC", "Zebra", "Honeywell", "Cognex"]
+      },
+      en: {
+        shortName: "AIDC Devices",
+        code: "AIDC DEVICES",
+        mapTitle: "AIDC DEVICES",
+        mapSub: "(PRINTER, SCANNER, RFID, PDA)",
+        hudTitle: "AIDC DEVICES (PRINTER, SCANNER, RFID, PDA)",
+        hudChannel: "AIDC · GS1/RFID",
+        hudTelemetry: "SCAN 99.9% · SYNC",
+        title: "AIDC Auto-ID Hardware: Label Printers, Scanners, RFID & PDAs",
+        summary: "Unified identification hardware for shop floors and warehouses: industrial thermal label printers, fixed/handheld barcode readers, RFID portals, and rugged warehouse PDAs.",
+        metricVal: "5×",
+        metricCap: "Faster inbound/outbound stock capture and WIP serialization vs manual logs",
+        tourValue: "DFS unifies industrial printers, scanners, RFID gates, and rugged PDAs — accelerating WIP serialization and warehouse transactions 5×.",
+        specs: { isa: "Level 1–2 – AIDC", pilot: "1–2 weeks", infra: "Printer / Scanner / RFID / PDA" },
+        features: [
+          "Industrial label printers and automated print-and-apply applicators for GS1-128, QR, and DataMatrix.",
+          "Rugged wireless 1D/2D handheld scanners and high-speed fixed conveyor barcode readers.",
+          "RFID UHF/HF dock gates for hands-free bulk pallet scanning during inbound and outbound dispatch.",
+          "IP65 industrial Android PDAs syncing real-time bin transfers directly with MES & WMS."
+        ],
+        protocols: ["GS1 Barcode / QR / DPM", "RFID UHF / HF Gate", "Industrial Label Printer", "Rugged Android PDA"],
+        brands: ["TSC", "Zebra", "Honeywell", "Cognex"]
+      }
+    },
+    hw_robot: {
+      vi: {
+        shortName: "ROBOT / COBOT / AMR",
+        code: "ROBOT / COBOT / AMR",
+        mapTitle: "ROBOT / COBOT / AMR",
+        mapSub: "",
+        hudTitle: "ROBOT / COBOT / AMR",
+        hudChannel: "LEVEL 1–2 · ROBOTICS",
+        hudTelemetry: "COBOT · AMR SYNC",
+        title: "Tự Động Hóa Robot: Cobot, Delta Robot & Xe Tự Hành AMR",
+        summary: "Tích hợp robot cộng tác có thị giác AI (Techman Cobot), robot công nghiệp tốc độ cao (Delta Robot) và xe tự hành AMR vận chuyển vật tư nội bộ, kết nối liền mạch với MES, QMS và WMS/ASRS.",
+        metricVal: "24/7",
+        metricCap: "Vận hành tự động hóa liên tục cho gắp – đặt, kiểm tra ngoại quan AOI và cấp liệu nội bộ",
+        tourValue: "DFS tích hợp Cobot có AI Vision, Delta Robot tốc độ cao và xe tự hành AMR kết nối trực tiếp MES/WMS — tự động hóa gắp đặt và cấp liệu liên tục 24/7.",
+        specs: { isa: "Level 1–2 – Robotics", pilot: "3–6 tuần", infra: "Cobot / Delta Robot / AMR" },
+        features: [
+          "Robot cộng tác Techman Cobot tích hợp sẵn AI Vision cho machine tending, lắp ráp và kiểm tra AOI linh hoạt.",
+          "Robot công nghiệp Delta Robot tốc độ cao cho các công đoạn gắp – đặt (Pick & Place) và đóng gói trên băng tải.",
+          "Xe tự hành AMR điều phối vận chuyển bán thành phẩm, pallet và cấp liệu đúng lúc (JIT) giữa các chuyền & kho.",
+          "Đồng bộ lệnh công việc, trạng thái nhiệm vụ và cảnh báo an toàn ISO/TS 15066 về thẳng hệ thống MES/WMS."
+        ],
+        protocols: ["Techman AI Vision Cobot", "OPC UA / Modbus TCP / I/O", "Fleet Manager / WMS Sync", "ISO/TS 15066 Safety"],
+        brands: ["Techman Cobot", "Delta Robot", "AMR"]
+      },
+      en: {
+        shortName: "ROBOT / COBOT / AMR",
+        code: "ROBOT / COBOT / AMR",
+        mapTitle: "ROBOT / COBOT / AMR",
+        mapSub: "",
+        hudTitle: "ROBOT / COBOT / AMR",
+        hudChannel: "LEVEL 1–2 · ROBOTICS",
+        hudTelemetry: "COBOT · AMR SYNC",
+        title: "Robotics Automation: Cobots, Delta Robots & Mobile AMRs",
+        summary: "Integrate vision-enabled collaborative robots (Techman Cobot), high-speed Delta industrial robots, and autonomous mobile robots (AMR) connected seamlessly to MES, QMS, and WMS/ASRS.",
+        metricVal: "24/7",
+        metricCap: "Continuous autonomous pick-and-place, inline AOI inspection, and intralogistics handling",
+        tourValue: "DFS integrates AI-vision Cobots, high-speed Delta Robots, and AMRs directly with MES/WMS for continuous 24/7 pick-and-place and JIT logistics.",
+        specs: { isa: "Level 1–2 – Robotics", pilot: "3–6 weeks", infra: "Cobot / Delta Robot / AMR" },
+        features: [
+          "Techman Cobot with built-in AI Vision for flexible machine tending, assembly, and inline AOI inspection.",
+          "High-speed Delta industrial robots engineered for rapid conveyor pick-and-place and secondary packaging.",
+          "Autonomous Mobile Robots (AMR) automating JIT material replenishment and pallet transfers between lines and WMS.",
+          "Live task dispatching, fleet telemetry, and ISO/TS 15066 safety interlocking integrated with MES & WMS."
+        ],
+        protocols: ["Techman AI Vision Cobot", "OPC UA / Modbus TCP / I/O", "Fleet Manager / WMS Sync", "ISO/TS 15066 Safety"],
+        brands: ["Techman Cobot", "Delta Robot", "AMR"]
       }
     }
   },

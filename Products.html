@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sản phẩm | DFS: Thiết bị IIoT, Auto-ID, Andon & Phần mềm Smart Factory</title>
   <meta name="description" content="Khám phá danh mục sản phẩm và thiết bị công nghiệp chuẩn mở của DFS: Bộ thu thập dữ liệu IIoT, máy quét mã vạch & PDA, màn hình Panel PC, bảng Andon, máy in nhãn GS1 và phần mềm MES." />
-  <link rel="icon" href="favicon.ico?v=20261119" sizes="32x32" />
-  <link rel="icon" href="assets/favicon-32x32.png?v=20261119" type="image/png" sizes="32x32" />
-  <link rel="icon" href="assets/favicon.svg?v=20261119" type="image/svg+xml" sizes="any" />
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261119" />
+  <link rel="icon" href="assets/favicon.svg?v=20261127" type="image/svg+xml" sizes="any" />
+  <link rel="icon" href="assets/favicon-32x32.png?v=20261127" type="image/png" sizes="32x32" />
+  <link rel="icon" href="favicon.ico?v=20261127" sizes="32x32" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261127" />
   <meta name="theme-color" content="#262626" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,16 +139,12 @@
       color: var(--nx-text); font-family: var(--nx-ff-display); flex-shrink: 0;
     }
     .nx-logo-lockup {
-      display: inline-flex; flex-direction: column; align-items: flex-start; gap: 3px;
+      display: inline-flex; align-items: center;
     }
     .nx-logo-svg {
-      height: 24px; width: auto; display: block;
+      height: 34px; width: auto; display: block; transition: opacity 0.18s ease;
     }
-    .nx-logo small {
-      display: block; font-family: var(--nx-ff-mono); font-size: 0.56rem; font-weight: 600;
-      letter-spacing: 0.10em; text-transform: uppercase; color: var(--nx-text-muted); line-height: 1;
-      white-space: nowrap;
-    }
+    .nx-logo:hover .nx-logo-svg { opacity: 0.9; }
 
     .nx-nav { display: none; align-items: center; height: 100%; gap: 0.35rem; }
     @media (min-width: 1000px) { .nx-nav { display: flex; } }
@@ -183,20 +179,38 @@
     .nx-link:hover::after, .nx-link:focus-visible::after { transform: scaleX(1); }
 
     .nx-header-utils { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+    @media (min-width: 640px) { .nx-header-utils { gap: 0.85rem; } }
     .nx-lang-switch {
-      display: inline-flex; align-items: center;
-      border: 1px solid var(--nx-border-strong); border-radius: var(--nx-radius-s);
-      background: var(--nx-surface-alt); padding: 2px; gap: 2px; height: 34px;
+      display: inline-flex; align-items: center; gap: 0.28rem;
+      border: none; background: transparent; padding: 0; height: 34px;
+    }
+    .nx-lang-globe {
+      color: var(--nx-text-muted); flex-shrink: 0; margin-right: 0.1rem;
+      transition: color 0.18s ease;
+    }
+    .nx-lang-switch:hover .nx-lang-globe { color: var(--nx-brand); }
+    .nx-lang-sep {
+      font-family: var(--nx-ff-mono); font-size: 0.72rem; font-weight: 500;
+      color: rgba(38, 38, 38, 0.24); user-select: none; line-height: 1;
     }
     .nx-lang-btn {
       border: none; background: transparent; color: var(--nx-text-muted);
-      font-family: var(--nx-ff-mono); font-size: 0.72rem; font-weight: 700;
-      padding: 0 0.45rem; height: 100%; border-radius: var(--nx-radius-xs);
-      cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease;
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; letter-spacing: 0.03em; white-space: nowrap;
+      font-family: var(--nx-ff-mono); font-size: 0.78rem; font-weight: 600;
+      padding: 0.25rem 0.18rem; height: 28px; position: relative;
+      cursor: pointer; transition: color 0.18s ease;
+      display: inline-flex; align-items: center; justify-content: center;
+      letter-spacing: 0.04em; white-space: nowrap;
     }
-    .nx-lang-btn:hover { color: var(--nx-text); }
-    .nx-lang-btn.is-active { background: var(--nx-steel-900); color: var(--nx-brand-on-dark); }
+    .nx-lang-btn::after {
+      content: ""; position: absolute; left: 0.12rem; right: 0.12rem; bottom: 1px;
+      height: 2px; background: var(--nx-brand);
+      transform: scaleX(0); transform-origin: left center;
+      transition: transform 0.2s ease;
+    }
+    .nx-lang-btn:hover, .nx-lang-btn:focus-visible { color: var(--nx-text); outline: none; }
+    .nx-lang-btn:hover::after, .nx-lang-btn:focus-visible::after { transform: scaleX(1); }
+    .nx-lang-btn.is-active { background: transparent; color: var(--nx-brand); font-weight: 700; }
+    .nx-lang-btn.is-active::after { transform: scaleX(1); }
     .nx-cta-short { display: none; }
     @media (max-width: 439px) {
       .nx-cta-full { display: none; }
@@ -230,19 +244,18 @@
 
     @media (max-width: 479px) {
       .nx-header-inner { padding: 0 0.6rem; gap: 0.3rem; }
-      .nx-header-utils { gap: 0.28rem; }
+      .nx-header-utils { gap: 0.35rem; }
       .nx-header-utils .nx-btn--sm { padding: 0.36rem 0.85rem 0.36rem 0.52rem; font-size: 0.7rem; }
       .nx-menu-toggle { width: 34px; height: 34px; }
-      .nx-lang-switch { height: 30px; padding: 1px; gap: 1px; }
-      .nx-lang-btn { padding: 0 0.3rem; font-size: 0.64rem; }
-      .nx-logo-lockup { gap: 2px; }
-      .nx-logo-svg { height: 18px; }
-      .nx-logo small { font-size: 0.44rem; letter-spacing: 0.03em; }
+      .nx-lang-switch { height: 30px; gap: 0.2rem; }
+      .nx-lang-globe { width: 13px; height: 13px; margin-right: 0.05rem; }
+      .nx-lang-btn { padding: 0.2rem 0.12rem; height: 26px; font-size: 0.72rem; }
+      .nx-lang-sep { font-size: 0.66rem; }
+      .nx-logo-svg { height: 26px; }
     }
     @media (max-width: 379px) {
       .nx-header-inner { padding: 0 0.45rem; gap: 0.22rem; }
-      .nx-header-utils { gap: 0.2rem; }
-      .nx-logo small { font-size: 0.40rem; letter-spacing: 0.01em; }
+      .nx-header-utils { gap: 0.24rem; }
     }
 
     @keyframes mobSlide { from { transform: translateY(-4px); } to { transform: none; } }
@@ -801,9 +814,9 @@
   <!-- HEADER -->
   <header class="nx-header">
     <div class="nx-header-inner">
-      <a href="index.html" class="nx-logo" aria-label="DFS - Digital Factory Solutions - Trang chủ">
+      <a href="index.html" class="nx-logo" aria-label="DFS - Digital Factory Solutions - Trang chủ" title="DFS — Digital Factory Solutions">
         <span class="nx-logo-lockup">
-          <svg class="nx-logo-svg" viewBox="0 0 734 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DFS">
+          <svg class="nx-logo-svg" viewBox="0 0 734 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DFS">
             <defs>
               <linearGradient id="dfs-hdr-grad" x1="0%" y1="60%" x2="100%" y2="40%">
                 <stop offset="0%" style="stop-color: var(--nx-brand-alt);" />
@@ -815,9 +828,9 @@
               <path fill-rule="evenodd" d="M55 0.5 H224 L266 54.5 L235 201.5 L169.5 255.5 H1 Z M105 63.5 H182 L197 82.5 L177 174 L155 192.5 H78 Z" />
               <path d="M306 0.5 H494.5 L481 63.5 H355.5 L348 99.5 H445 L432.5 158.5 H335.5 L315 255.5 H252 Z" />
               <path d="M569 0.5 H732.5 L719 63.5 H582 L571 73.5 L568 87.5 L575 96.5 H672.5 L707.5 142 L693 210 L638.5 255.5 H469.5 L483 192.5 H626 L636 183.5 L639 168 L632 159.5 H534.5 L499.5 114 L514 46 Z" />
+              <path d="M6 278 H733 L728 300 H1 Z" />
             </g>
           </svg>
-          <small>Digital Factory Solutions</small>
         </span>
       </a>
 
@@ -838,7 +851,13 @@
 
       <div class="nx-header-utils">
         <div class="nx-lang-switch" role="group" aria-label="Language switcher">
+          <svg class="nx-lang-globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
           <button type="button" class="nx-lang-btn is-active" data-lang-btn="vi" aria-pressed="true">VI</button>
+          <span class="nx-lang-sep" aria-hidden="true">/</span>
           <button type="button" class="nx-lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
         </div>
         <button type="button" class="nx-btn nx-btn--primary nx-btn--sm" data-quote-item="Tư vấn & Báo giá tổng thể danh mục DFS">
@@ -1073,7 +1092,7 @@
     <div class="nx-container">
       <h2 class="ac-collection-title">
         <strong>Danh mục sản phẩm</strong>
-        <span>12 nhóm sản phẩm & thiết bị công nghiệp</span>
+        <span>13 nhóm sản phẩm & thiết bị công nghiệp</span>
       </h2>
 
       <div class="ac-deck-grid">
@@ -1254,6 +1273,21 @@
           <div class="ac-deck-body">
             <h3>Phụ kiện & Tủ rack công nghiệp</h3>
             <p>Mọi phụ kiện cần thiết để hoàn thiện hệ thống: tay đỡ VESA, cáp M12, nguồn 24VDC và tem nhãn.</p>
+          </div>
+        </a>
+
+        <!-- 13 -->
+        <a href="#new-products" class="ac-deck-card" id="cat-robot" data-quote-item="Danh mục: ROBOT / COBOT / AMR">
+          <div class="ac-deck-media">
+            <img src="assets/images/card-mes-assembly.jpg" alt="Robot cộng tác Techman Cobot, Delta Robot và xe tự hành AMR" loading="lazy" />
+            <div class="ac-deck-icon">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20h14"></path><path d="M8 20v-4l4-6 4 2 2-5"></path><circle cx="12" cy="10" r="1.5"></circle><circle cx="18" cy="7" r="1.5"></circle><path d="M18 8.5v2.5l-1.5 1.5M18 11l1.5 1.5"></path></svg>
+            </div>
+            <span class="ac-deck-count">Cobot · AMR</span>
+          </div>
+          <div class="ac-deck-body">
+            <h3>ROBOT / COBOT / AMR</h3>
+            <p>Techman Cobot tích hợp AI Vision, Delta Robot tốc độ cao và xe tự hành AMR đồng bộ trực tiếp với MES &amp; WMS.</p>
           </div>
         </a>
       </div>
