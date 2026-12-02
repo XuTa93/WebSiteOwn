@@ -11,7 +11,7 @@
  *    - Nếu điền đường dẫn (VD: "assets/images/solutions/detail/ems.webp"): tự động thay thế bằng ảnh của bạn.
  */
 window.DFS_ECO_MEDIA = {
-  background: "assets/images/solutions/factory-bg.jpg?v=20261205",
+  background: "assets/images/solutions/factory-clean-bg.jpg?v=20261210",
   modules: {
     // Tầng trên · 5 Trụ cột Giải pháp
     production:    { cardImage: "assets/images/solutions/modules/production.svg?v=20261207",    detailImage: "" },
