@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 116" fill="none">
+  <circle cx="62" cy="58" r="24" fill="#E6F4F6" stroke="#026A74" stroke-width="1.8"/>
+  <circle cx="62" cy="58" r="10" fill="#FFFFFF" stroke="#0699A8" stroke-width="2"/>
+  <rect x="58" y="26" width="8" height="8" rx="1.5" fill="#026A74"/>
+  <rect x="58" y="82" width="8" height="8" rx="1.5" fill="#026A74"/>
+  <rect x="30" y="54" width="8" height="8" rx="1.5" fill="#026A74"/>
+  <rect x="86" y="54" width="8" height="8" rx="1.5" fill="#026A74"/>
+  <rect x="38" y="34" width="7" height="7" rx="1.2" transform="rotate(45 41.5 37.5)" fill="#0699A8"/>
+  <rect x="78" y="74" width="7" height="7" rx="1.2" transform="rotate(45 81.5 77.5)" fill="#0699A8"/>
+  <rect x="78" y="34" width="7" height="7" rx="1.2" transform="rotate(-45 81.5 37.5)" fill="#0699A8"/>
+  <rect x="38" y="74" width="7" height="7" rx="1.2" transform="rotate(-45 41.5 77.5)" fill="#0699A8"/>
+  <line x1="100" y1="58" x2="122" y2="58" stroke="#026A74" stroke-width="2.2" stroke-linecap="round"/>
+  <polyline points="116,52 124,58 116,64" stroke="#026A74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="128" y="26" width="110" height="64" rx="5" fill="#FFFFFF" stroke="#026A74" stroke-width="1.8"/>
+  <polyline points="138,62 152,62 160,40 168,78 176,48 184,66 194,58 228,58" stroke="#026A74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="160" cy="40" r="3.5" fill="#F5A524"/>
+  <circle cx="220" cy="40" r="9" fill="#E6F4F6" stroke="#18C96E" stroke-width="1.6"/>
+  <polyline points="216,40 219,43 225,37" stroke="#026A74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="183" y="82" text-anchor="middle" fill="#01535B" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="800">VIB · TEMP · PdM</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 116" fill="none">
+  <rect x="24" y="28" width="60" height="60" rx="4" fill="#FFFFFF" stroke="#026A74" stroke-width="1.8"/>
+  <rect x="32" y="36" width="14" height="14" rx="1.5" stroke="#262626" stroke-width="2"/>
+  <rect x="36" y="40" width="6" height="6" fill="#026A74"/>
+  <rect x="62" y="36" width="14" height="14" rx="1.5" stroke="#262626" stroke-width="2"/>
+  <rect x="66" y="40" width="6" height="6" fill="#026A74"/>
+  <rect x="32" y="66" width="14" height="14" rx="1.5" stroke="#262626" stroke-width="2"/>
+  <rect x="36" y="70" width="6" height="6" fill="#026A74"/>
+  <rect x="52" y="54" width="9" height="9" fill="#0699A8"/>
+  <rect x="64" y="66" width="12" height="12" rx="1.5" fill="#F5A524"/>
+  <line x1="27" y1="58" x2="81" y2="58" stroke="#0699A8" stroke-width="2" stroke-linecap="round"/>
+  <line x1="90" y1="58" x2="112" y2="58" stroke="#026A74" stroke-width="2.2" stroke-linecap="round"/>
+  <polyline points="107,53 114,58 107,63" stroke="#026A74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="58" r="22" fill="#E6F4F6" stroke="#026A74" stroke-width="1.8"/>
+  <circle cx="144" cy="58" r="9" fill="#0699A8"/>
+  <text x="144" y="92" text-anchor="middle" fill="#026A74" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="800">RFID · QR</text>
+  <line x1="172" y1="58" x2="192" y2="58" stroke="#026A74" stroke-width="2" stroke-linecap="round"/>
+  <line x1="192" y1="38" x2="192" y2="78" stroke="#0699A8" stroke-width="2" stroke-linecap="round"/>
+  <rect x="196" y="28" width="42" height="18" rx="3" fill="#E6F4F6" stroke="#026A74" stroke-width="1.5"/>
+  <text x="217" y="40" text-anchor="middle" fill="#026A74" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="800">LOT</text>
+  <rect x="196" y="50" width="42" height="18" rx="3" fill="#026A74"/>
+  <text x="217" y="62" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="800">GS1</text>
+  <rect x="196" y="72" width="42" height="18" rx="3" fill="#FEF3E2" stroke="#D97706" stroke-width="1.5"/>
+  <text x="217" y="84" text-anchor="middle" fill="#B54708" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="800">SERIAL</text>
+</svg>

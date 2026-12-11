@@ -3,8 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sản phẩm | DFS: Thiết bị IIoT, Auto-ID, Andon & Phần mềm Smart Factory</title>
-  <meta name="description" content="Khám phá danh mục sản phẩm và thiết bị công nghiệp chuẩn mở của DFS: Bộ thu thập dữ liệu IIoT, máy quét mã vạch & PDA, màn hình Panel PC, bảng Andon, máy in nhãn GS1 và phần mềm MES." />
+  <title>Sản phẩm &amp; Thiết bị Đối tác | DFS — Smart Factory Turnkey Solutions</title>
+  <meta name="description" content="Danh mục Phần mềm DFS Smart Factory (MES, Traceability GS1, EMS, CMMS, WMS) và thiết bị công nghiệp chính hãng từ Advantech, Cognex, Honeywell, TSC, Siemens, Schneider Electric và ABB." />
+  <link rel="canonical" href="https://dfs.vn/Products.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="DFS — Digital Factory Solutions" />
+  <meta property="og:url" content="https://dfs.vn/Products.html" />
+  <meta property="og:title" content="Sản phẩm &amp; Thiết bị Đối tác | DFS — Digital Factory Solutions" />
+  <meta property="og:description" content="Phần mềm DFS MES, Truy xuất GS1, EMS năng lượng tích hợp đồng bộ cùng thiết bị chính hãng Advantech, Cognex, Honeywell, TSC, Siemens, Schneider Electric và ABB." />
+  <meta property="og:image" content="https://dfs.vn/assets/images/hero-smart-factory.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Danh mục Phần mềm & Thiết bị Đối tác DFS",
+    "url": "https://dfs.vn/Products.html",
+    "description": "Catalog phần mềm điều hành nhà máy thông minh DFS và thiết bị công nghiệp chính hãng từ 7 đối tác chiến lược.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "DFS — Digital Factory Solutions",
+      "url": "https://dfs.vn/"
+    }
+  }
+  </script>
   <link rel="icon" href="assets/favicon.svg?v=20261127" type="image/svg+xml" sizes="any" />
   <link rel="icon" href="assets/favicon-32x32.png?v=20261127" type="image/png" sizes="32x32" />
   <link rel="icon" href="favicon.ico?v=20261127" sizes="32x32" />
@@ -12,21 +35,21 @@
   <meta name="theme-color" content="#262626" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* ==========================================================================
-       DFS Design System — tokens (xem docs/BrandGuide_ThietKe.md)
+       DFS Design System — Tokens (SSOT: BrandSystem.html)
        ========================================================================== */
     :root {
       --nx-header-height: 72px;
       --nx-container-max: 1300px;
 
-      /* Typography — Inter + IBM Plex Mono */
+      /* Typography */
       --nx-ff-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --nx-ff-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
       --nx-ff-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 
-      /* Brand — Tông màu Xanh lục bảo chủ đạo (Teal) */
+      /* Brand Palette — Teal */
       --nx-brand: #026A74;
       --nx-brand-alt: #01535B;
       --nx-brand-secondary: #0699A8;
@@ -42,8 +65,9 @@
       --nx-brand-gradient: linear-gradient(135deg, #026A74 0%, #0699A8 100%);
       --nx-ghost-dark-bg: #182628;
       --nx-ghost-dark-hover: #1E3236;
+      --nx-cta-end: #024249;
 
-      /* Industrial neutrals — Đen mờ #262626 & Trắng ngà #F5F5F5 */
+      /* Industrial Neutrals */
       --nx-steel-900: #262626;
       --nx-steel-800: #303030;
       --nx-steel-700: #3D3D3D;
@@ -51,7 +75,6 @@
       --nx-surface-alt: #F5F5F5;
       --nx-border: rgba(38, 38, 38, 0.10);
       --nx-border-strong: rgba(38, 38, 38, 0.18);
-      --nx-border-rule: #CCCCCC;
 
       /* Text */
       --nx-text: #262626;
@@ -59,32 +82,34 @@
       --nx-text-inverse: #FFFFFF;
       --nx-text-brand: #026A74;
 
-      /* Semantic Shop-floor Status (Andon / MES) */
+      /* Status */
       --nx-status-run: #026A74;
       --nx-status-run-bg: #E6F4F6;
       --nx-status-run-text: #01535B;
       --nx-status-idle: #F5A524;
       --nx-status-idle-bg: #FEF3E2;
       --nx-status-idle-text: #B54708;
-      --nx-status-down: #D92D20;
-      --nx-status-down-bg: #FEE4E2;
-      --nx-status-down-text: #B42318;
-      --nx-status-info: #2E90FA;
-      --nx-status-info-bg: #EFF8FF;
-      --nx-status-info-text: #175CD3;
 
-      /* Radius & Elevation */
+      /* Spacing & Radius */
+      --nx-sp-xs: 0.5rem;
+      --nx-sp-s: 0.75rem;
+      --nx-sp-m: 1rem;
+      --nx-sp-l: 1.5rem;
+      --nx-sp-xl: 2rem;
+      --nx-sp-2xl: 2.5rem;
+      --nx-sp-3xl: 3.5rem;
+      --nx-sp-4xl: 4rem;
       --nx-radius-xs: 2px;
       --nx-radius-s: 3px;
       --nx-radius-m: 4px;
       --nx-radius-l: 6px;
       --nx-radius-tag: 2px;
-      --nx-elev-1: 0 2px 6px rgba(38, 38, 38, 0.10);
-      --nx-elev-2: 0 4px 16px rgba(38, 38, 38, 0.12);
+      --nx-elev-1: 0 0.125rem 0.25rem rgba(38, 38, 38, 0.10), 0 0 0.125rem rgba(38, 38, 38, 0.08);
+      --nx-elev-2: 0 0.25rem 1rem rgba(38, 38, 38, 0.12), 0 0 0.125rem rgba(38, 38, 38, 0.10);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nx-header-height) + 16px); overflow-x: clip; }
     body {
       font-family: var(--nx-ff-body);
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -94,38 +119,21 @@
       background: var(--nx-surface);
       margin: 0;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
     img { max-width: 100%; height: auto; display: block; }
-    h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.02em; margin-top: 0; }
+    h1, h2, h3, h4 { line-height: 1.24; letter-spacing: -0.02em; margin-top: 0; }
 
     .nx-container { max-width: var(--nx-container-max); margin: 0 auto; padding: 0 1.5rem; }
     @media (min-width: 1024px) { .nx-container { padding: 0 3rem; } }
 
-    /* ---------- Utility Topbar ---------- */
-    .nx-topbar { background: var(--nx-steel-900); color: rgba(255,255,255,0.78); font-size: 0.8125rem; }
-    .nx-topbar .nx-container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding-top: 0.45rem; padding-bottom: 0.45rem; }
-    @media (max-width: 767px) {
-      .nx-topbar { font-size: 0.78rem; }
-      .nx-topbar-tagline { display: none; }
-      .nx-topbar .nx-container { justify-content: flex-end; }
-    }
-    .nx-topbar a { color: #fff; text-decoration: none; font-weight: 600; position: relative; display: inline-block; }
-    .nx-topbar a::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
-      height: 2px; background: var(--nx-brand);
-      transform: scaleX(0); transform-origin: left center; transition: transform 0.2s ease;
-    }
-    .nx-topbar a:hover, .nx-topbar a:focus-visible { color: var(--nx-brand); }
-    .nx-topbar a:hover::after, .nx-topbar a:focus-visible::after { transform: scaleX(1); }
-
-    /* ---------- Header ---------- */
+    /* ---------- Header (Exact Parity with index.html) ---------- */
     .nx-header {
       height: var(--nx-header-height);
-      background: rgba(255, 255, 255, 0.56);
-      backdrop-filter: blur(8px) brightness(1.18) saturate(1.25);
-      -webkit-backdrop-filter: blur(8px) brightness(1.18) saturate(1.25);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px) brightness(1.15) saturate(1.2);
+      -webkit-backdrop-filter: blur(8px) brightness(1.15) saturate(1.2);
+      border-bottom: 1px solid rgba(38, 38, 38, 0.08);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 4px 16px rgba(16, 23, 20, 0.08);
       position: sticky; top: 0; z-index: 200;
     }
@@ -134,112 +142,76 @@
       display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
     }
     @media (min-width: 640px) { .nx-header-inner { padding: 0 1.5rem; gap: 1rem; } }
+    @media (min-width: 1000px) {
+      .nx-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 0 1.5rem; }
+    }
     @media (min-width: 1024px) { .nx-header-inner { padding: 0 3rem; } }
 
     .nx-logo {
       display: inline-flex; align-items: center; text-decoration: none;
       color: var(--nx-text); font-family: var(--nx-ff-display); flex-shrink: 0;
     }
-    .nx-logo-lockup {
-      display: inline-flex; align-items: center;
-    }
-    .nx-logo-svg {
-      height: 34px; width: auto; display: block; transition: opacity 0.18s ease;
-    }
+    .nx-logo-lockup { display: inline-flex; align-items: center; }
+    .nx-logo-svg { height: 34px; width: auto; display: block; transition: opacity 0.18s ease; }
     .nx-logo:hover .nx-logo-svg { opacity: 0.9; }
 
-    .nx-nav { display: none; align-items: center; height: 100%; gap: 0.35rem; }
-    @media (min-width: 1000px) { .nx-nav { display: flex; } }
+    .nx-nav { display: none; align-items: center; height: 100%; gap: 0.15rem; }
+    @media (min-width: 1000px) { .nx-nav { display: flex; flex: 1; justify-content: center; min-width: 0; } }
     .nx-nav-btn {
-      background: none; border: none; height: 100%; padding: 0 0.85rem;
+      background: none; border: none; height: 100%; padding: 0 0.72rem;
       font-family: var(--nx-ff-body); font-size: 0.9375rem; font-weight: 600; color: var(--nx-text);
       cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;
-      text-decoration: none; position: relative;
-      transition: color 0.2s ease;
-      white-space: nowrap;
+      text-decoration: none; position: relative; transition: color 0.2s ease; white-space: nowrap;
     }
-    /* Crisp 2px bottom bar in active Brand Color */
     .nx-nav-btn::after {
-      content: ""; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 14px;
+      content: ""; position: absolute; left: 0.72rem; right: 0.72rem; bottom: 14px;
       height: 2px; background: var(--nx-brand); border-radius: 0;
-      transform: scaleX(0); transform-origin: left center;
-      transition: transform 0.2s ease;
+      transform: scaleX(0); transform-origin: left center; transition: transform 0.2s ease;
     }
     .nx-nav-btn:hover, .nx-nav-btn.is-active, .nx-nav-btn.is-current-page { color: var(--nx-text); }
     .nx-nav-btn:hover::after, .nx-nav-btn.is-active::after, .nx-nav-btn.is-current-page::after { transform: scaleX(1); }
 
-    .nx-link {
-      display: inline-flex; align-items: center; align-self: flex-start; gap: 0.375rem; font-weight: 600; font-size: 0.9375rem;
-      color: var(--nx-text-brand); text-decoration: none; background: none; border: none; padding: 0 0 2px;
-      cursor: pointer; font-family: var(--nx-ff-body); position: relative;
-    }
-    .nx-link::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
-      height: 2px; background: var(--nx-brand);
-      transform: scaleX(0); transform-origin: left center; transition: transform 0.22s ease;
-    }
-    .nx-link:hover::after, .nx-link:focus-visible::after { transform: scaleX(1); }
-
-    .nx-header-utils { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
-    @media (min-width: 640px) { .nx-header-utils { gap: 0.85rem; } }
-    .nx-lang-switch {
-      display: inline-flex; align-items: center; gap: 0.28rem;
-      border: none; background: transparent; padding: 0; height: 34px;
-    }
-    .nx-lang-globe {
-      color: var(--nx-text-muted); flex-shrink: 0; margin-right: 0.1rem;
-      transition: color 0.18s ease;
-    }
+    .nx-header-utils { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; justify-self: end; }
+    .nx-lang-switch { display: inline-flex; align-items: center; gap: 0.28rem; border: none; background: transparent; padding: 0; height: 34px; }
+    .nx-lang-globe { color: var(--nx-text-muted); flex-shrink: 0; margin-right: 0.1rem; transition: color 0.18s ease; }
     .nx-lang-switch:hover .nx-lang-globe { color: var(--nx-brand); }
-    .nx-lang-sep {
-      font-family: var(--nx-ff-mono); font-size: 0.72rem; font-weight: 500;
-      color: rgba(38, 38, 38, 0.24); user-select: none; line-height: 1;
-    }
+    .nx-lang-sep { font-family: var(--nx-ff-mono); font-size: 0.72rem; font-weight: 500; color: rgba(38, 38, 38, 0.24); user-select: none; line-height: 1; }
     .nx-lang-btn {
       border: none; background: transparent; color: var(--nx-text-muted);
       font-family: var(--nx-ff-mono); font-size: 0.78rem; font-weight: 600;
       padding: 0.25rem 0.18rem; height: 28px; position: relative;
       cursor: pointer; transition: color 0.18s ease;
-      display: inline-flex; align-items: center; justify-content: center;
-      letter-spacing: 0.04em; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; letter-spacing: 0.04em; white-space: nowrap;
     }
     .nx-lang-btn::after {
       content: ""; position: absolute; left: 0.12rem; right: 0.12rem; bottom: 1px;
-      height: 2px; background: var(--nx-brand);
-      transform: scaleX(0); transform-origin: left center;
-      transition: transform 0.2s ease;
+      height: 2px; background: var(--nx-brand); transform: scaleX(0); transform-origin: left center; transition: transform 0.2s ease;
     }
     .nx-lang-btn:hover, .nx-lang-btn:focus-visible { color: var(--nx-text); outline: none; }
     .nx-lang-btn:hover::after, .nx-lang-btn:focus-visible::after { transform: scaleX(1); }
     .nx-lang-btn.is-active { background: transparent; color: var(--nx-brand); font-weight: 700; }
     .nx-lang-btn.is-active::after { transform: scaleX(1); }
     .nx-cta-short { display: none; }
-    @media (max-width: 439px) {
-      .nx-cta-full { display: none; }
-      .nx-cta-short { display: inline; }
-    }
-    .nx-icon-btn {
-      width: 38px; height: 38px; border-radius: var(--nx-radius-s); border: none; background: transparent; color: var(--nx-text);
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-    .nx-icon-btn:hover { background: var(--nx-surface-alt); color: var(--nx-text-brand); }
+    @media (max-width: 439px) { .nx-cta-full { display: none; } .nx-cta-short { display: inline; } }
 
-    /* ---------- Mobile Navigation Toggle & Drawer (< 1000px) ---------- */
+    .nx-icon-btn {
+      width: 36px; height: 36px; border-radius: var(--nx-radius-s); border: 1px solid var(--nx-border);
+      background: var(--nx-surface-alt); color: var(--nx-text);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .nx-icon-btn:hover { background: var(--nx-brand-subtle); color: var(--nx-text-brand); border-color: var(--nx-brand); }
+
+    /* Mobile Toggle & Drawer (< 1000px) */
     .nx-menu-toggle {
       width: 40px; height: 40px; padding: 0; border-radius: var(--nx-radius-s);
-      border: 1px solid var(--nx-border-strong);
-      background: var(--nx-surface-alt); color: var(--nx-steel-900);
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; flex-shrink: 0; position: relative;
+      border: 1px solid var(--nx-border-strong); background: var(--nx-surface-alt); color: var(--nx-steel-900);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
       transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
     .nx-menu-toggle:hover, .nx-menu-toggle:focus-visible { border-color: var(--nx-brand); color: var(--nx-text-brand); outline: none; }
     .nx-menu-toggle .nx-ico-close { display: none; }
-    .nx-menu-toggle.is-open {
-      background: var(--nx-steel-900); border-color: var(--nx-steel-900);
-      border-top-color: var(--nx-brand); color: var(--nx-brand-on-dark);
-    }
+    .nx-menu-toggle.is-open { background: var(--nx-steel-900); border-color: var(--nx-steel-900); border-top-color: var(--nx-brand); color: var(--nx-brand-on-dark); }
     .nx-menu-toggle.is-open .nx-ico-menu { display: none; }
     .nx-menu-toggle.is-open .nx-ico-close { display: block; }
     @media (min-width: 1000px) { .nx-menu-toggle { display: none; } }
@@ -255,25 +227,19 @@
       .nx-lang-sep { font-size: 0.66rem; }
       .nx-logo-svg { height: 26px; }
     }
-    @media (max-width: 379px) {
-      .nx-header-inner { padding: 0 0.45rem; gap: 0.22rem; }
-      .nx-header-utils { gap: 0.24rem; }
-    }
 
     @keyframes mobSlide { from { transform: translateY(-4px); } to { transform: none; } }
     .nx-mobile-nav {
       display: none; position: absolute; top: var(--nx-header-height); left: 0; right: 0; z-index: 195;
       background: var(--nx-surface); border-top: 1px solid var(--nx-border); border-bottom: 2px solid var(--nx-brand);
       box-shadow: 0 18px 40px rgba(16, 23, 20, 0.22);
-      max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px);
-      overflow-y: auto; overscroll-behavior: contain;
+      max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain;
     }
     .nx-mobile-nav.is-open { display: block; animation: mobSlide 0.14s ease-out; }
     @media (min-width: 1000px) { .nx-mobile-nav, .nx-mobile-nav.is-open { display: none !important; } }
 
     .nx-mob-inner { padding: 0.5rem 1rem 0.75rem; display: grid; gap: 0.125rem; }
     @media (min-width: 640px) { .nx-mob-inner { padding: 0.75rem 1.5rem 0.9rem; } }
-
     .nx-mob-group { border-bottom: 1px solid rgba(16, 23, 20, 0.08); }
     .nx-mob-trigger {
       width: 100%; background: none; border: none; padding: 0.9rem 0.25rem;
@@ -282,57 +248,38 @@
       cursor: pointer; text-align: left; position: relative; transition: color 0.15s ease;
     }
     .nx-mob-trigger::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2.5px;
-      background: var(--nx-brand); transform: scaleX(0); transform-origin: left center;
-      transition: transform 0.2s ease;
+      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+      background: var(--nx-brand); transform: scaleX(0); transform-origin: left center; transition: transform 0.2s ease;
     }
     .nx-mob-trigger[aria-expanded="true"], .nx-mob-trigger:hover, .nx-mob-trigger.is-current-page { color: var(--nx-text-brand); }
     .nx-mob-trigger[aria-expanded="true"]::after, .nx-mob-trigger.is-current-page::after { transform: scaleX(1); }
     .nx-mob-trigger svg { transition: transform 0.18s ease; flex-shrink: 0; }
     .nx-mob-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
-
     .nx-mob-sub {
       display: none; padding: 0.35rem 0.75rem 0.95rem 0.9rem; margin-bottom: 0.45rem;
       background: var(--nx-surface-alt); border-left: 2px solid var(--nx-brand);
       border-radius: 0 var(--nx-radius-s) var(--nx-radius-s) 0;
     }
     .nx-mob-sub.is-open { display: grid; gap: 0.65rem; }
-    .nx-mob-sub-title {
-      font-family: var(--nx-ff-mono); font-size: 0.7rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--nx-text-muted);
-      margin: 0.25rem 0 0;
-    }
-    .nx-mob-sub ul {
-      list-style: none; padding: 0; margin: 0;
-      display: grid; grid-template-columns: 1fr; gap: 0.35rem;
-    }
+    .nx-mob-sub-title { font-family: var(--nx-ff-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--nx-text-muted); margin: 0.25rem 0 0; }
+    .nx-mob-sub ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 0.35rem; }
     @media (min-width: 560px) { .nx-mob-sub ul { grid-template-columns: repeat(2, 1fr); gap: 0.4rem 1.25rem; } }
-    .nx-mob-sub a {
-      display: inline-block; padding: 0.28rem 0; color: var(--nx-text); text-decoration: none;
-      font-size: 0.875rem; font-weight: 600; transition: color 0.15s ease;
-    }
+    .nx-mob-sub a { display: inline-block; padding: 0.28rem 0; color: var(--nx-text); text-decoration: none; font-size: 0.875rem; font-weight: 600; transition: color 0.15s ease; }
     .nx-mob-sub a:hover, .nx-mob-sub a:focus-visible { color: var(--nx-text-brand); }
-    .nx-mob-all {
-      margin-top: 0.2rem; padding-top: 0.55rem; border-top: 1px dashed rgba(16, 23, 20, 0.14);
-      font-size: 0.85rem !important; font-weight: 700 !important; color: var(--nx-text-brand) !important;
-    }
-
+    .nx-mob-all { margin-top: 0.2rem; padding-top: 0.55rem; border-top: 1px dashed rgba(16, 23, 20, 0.14); font-size: 0.85rem !important; font-weight: 700 !important; color: var(--nx-text-brand) !important; }
     .nx-mob-link {
-      display: flex; align-items: center;
-      padding: 0.88rem 0.25rem; border-bottom: 1px solid rgba(16, 23, 20, 0.08);
-      text-decoration: none; font-size: 1rem; font-weight: 600; color: var(--nx-text);
-      position: relative; transition: color 0.15s ease;
+      display: flex; align-items: center; padding: 0.88rem 0.25rem; border-bottom: 1px solid rgba(16, 23, 20, 0.08);
+      text-decoration: none; font-size: 1rem; font-weight: 600; color: var(--nx-text); position: relative; transition: color 0.15s ease;
     }
     .nx-mob-link:last-child { border-bottom: none; }
     .nx-mob-link::after {
       content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
-      background: var(--nx-brand); transform: scaleX(0); transform-origin: left center;
-      transition: transform 0.2s ease;
+      background: var(--nx-brand); transform: scaleX(0); transform-origin: left center; transition: transform 0.2s ease;
     }
     .nx-mob-link:hover, .nx-mob-link:focus-visible { color: var(--nx-text-brand); }
     .nx-mob-link:hover::after, .nx-mob-link:focus-visible::after { transform: scaleX(1); }
 
-    /* ---------- Buttons ---------- */
+    /* ---------- 8C Speed Chevron Buttons ---------- */
     .nx-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
       font-family: var(--nx-ff-body); font-size: 0.9375rem; font-weight: 700; line-height: 1.45;
@@ -352,19 +299,12 @@
       transition: background-color 0.16s ease, color 0.16s ease, padding-right 0.16s ease, margin-right 0.16s ease;
     }
     .nx-btn--secondary::before {
-      content: ""; position: absolute;
-      top: 1px; bottom: 1px; left: 1.2px; right: 1.2px; z-index: -1;
-      background: #FFFFFF;
-      clip-path: polygon(0 0, calc(100% - 11.4px) 0, 100% 50%, calc(100% - 11.4px) 100%, 0 100%, 8.7px 50%);
+      content: ""; position: absolute; top: 1px; bottom: 1px; left: 1.2px; right: 1.2px; z-index: -1;
+      background: #FFFFFF; clip-path: polygon(0 0, calc(100% - 11.4px) 0, 100% 50%, calc(100% - 11.4px) 100%, 0 100%, 8.7px 50%);
       transition: background-color 0.16s ease;
     }
-    .nx-btn--secondary:hover {
-      background: var(--nx-brand); color: var(--nx-text-brand);
-      padding-right: 2.05rem; margin-right: -0.2rem;
-    }
+    .nx-btn--secondary:hover { background: var(--nx-brand); color: var(--nx-text-brand); padding-right: 2.05rem; margin-right: -0.2rem; }
     .nx-btn--secondary:hover::before { background: var(--nx-brand-subtle); }
-    .nx-btn--secondary:active { background: var(--nx-brand-pressed); color: var(--nx-brand-pressed); }
-    .nx-btn--secondary:active::before { background: var(--nx-brand-subtle-active); }
     .nx-btn--ghost-light {
       color: #fff; background: rgba(255, 255, 255, 0.45); font-weight: 600;
       padding: 0.72rem 1.85rem 0.72rem 1.65rem; isolation: isolate;
@@ -372,25 +312,31 @@
       transition: background-color 0.16s ease, color 0.16s ease, padding-right 0.16s ease, margin-right 0.16s ease;
     }
     .nx-btn--ghost-light::before {
-      content: ""; position: absolute;
-      top: 1px; bottom: 1px; left: 1.2px; right: 1.2px; z-index: -1;
-      background: var(--nx-ghost-dark-bg);
-      clip-path: polygon(0 0, calc(100% - 11.4px) 0, 100% 50%, calc(100% - 11.4px) 100%, 0 100%, 8.7px 50%);
+      content: ""; position: absolute; top: 1px; bottom: 1px; left: 1.2px; right: 1.2px; z-index: -1;
+      background: var(--nx-ghost-dark-bg); clip-path: polygon(0 0, calc(100% - 11.4px) 0, 100% 50%, calc(100% - 11.4px) 100%, 0 100%, 8.7px 50%);
       transition: background-color 0.16s ease;
     }
-    .nx-btn--ghost-light:hover {
-      background: var(--nx-brand-on-dark); color: var(--nx-brand-on-dark);
-      padding-right: 2.05rem; margin-right: -0.2rem;
-    }
+    .nx-btn--ghost-light:hover { background: var(--nx-brand-on-dark); color: var(--nx-brand-on-dark); padding-right: 2.05rem; margin-right: -0.2rem; }
     .nx-btn--ghost-light:hover::before { background: var(--nx-ghost-dark-hover); }
     .nx-btn--sm {
       padding: 0.45rem 1.35rem 0.45rem 0.85rem; font-size: 0.8rem;
       clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
     }
-    @media (min-width: 480px) {
-      .nx-btn--sm { padding: 0.52rem 1.65rem 0.52rem 1.05rem; font-size: 0.85rem; }
-    }
+    @media (min-width: 480px) { .nx-btn--sm { padding: 0.52rem 1.65rem 0.52rem 1.05rem; font-size: 0.85rem; } }
     .nx-btn--sm:hover { padding-right: 1.85rem; margin-right: -0.2rem; }
+    .nx-btn--compact { padding: 0.48rem 1.2rem 0.48rem 0.85rem; font-size: 0.8rem; }
+    .nx-btn--compact:hover { padding-right: 1.35rem; margin-right: -0.15rem; }
+
+    .nx-link {
+      display: inline-flex; align-items: center; align-self: flex-start; gap: 0.375rem; font-weight: 600; font-size: 0.9375rem;
+      color: var(--nx-text-brand); text-decoration: none; background: none; border: none; padding: 0 0 2px;
+      cursor: pointer; font-family: var(--nx-ff-body); position: relative;
+    }
+    .nx-link::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+      background: var(--nx-brand); transform: scaleX(0); transform-origin: left center; transition: transform 0.22s ease;
+    }
+    .nx-link:hover::after, .nx-link:focus-visible::after { transform: scaleX(1); }
 
     /* ---------- Full-Bleed Split Mega Menu ---------- */
     .nx-mega {
@@ -400,401 +346,374 @@
     }
     .nx-mega.is-open { display: block; animation: fadeDown 0.18s ease-out; }
     @keyframes fadeDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-
     @media (min-width: 900px) {
-      .nx-mega--split {
-        background: linear-gradient(90deg, var(--nx-surface-alt) 0%, var(--nx-surface-alt) 50%, var(--nx-surface) 50%, var(--nx-surface) 100%);
-      }
+      .nx-mega--split { background: linear-gradient(90deg, var(--nx-surface-alt) 0%, var(--nx-surface-alt) 50%, var(--nx-surface) 50%, var(--nx-surface) 100%); }
     }
-
-    .nx-axis-mega { display: grid; grid-template-columns: 1fr; min-height: 410px; }
-    @media (min-width: 900px) {
-      .nx-axis-mega { grid-template-columns: 270px 1fr; }
-    }
+    .nx-axis-mega { display: grid; grid-template-columns: 1fr; min-height: 390px; }
+    @media (min-width: 900px) { .nx-axis-mega { grid-template-columns: 270px 1fr; } }
     .nx-axis-sidebar {
-      background: var(--nx-surface-alt);
-      padding: 2rem 1.5rem;
-      display: flex; flex-direction: column; gap: 0.9rem;
-      position: relative; border-right: 1px solid rgba(16, 23, 20, 0.08);
-      --notch-top: 2.25rem;
+      background: var(--nx-surface-alt); padding: 2rem 1.5rem; display: flex; flex-direction: column; gap: 0.9rem;
+      position: relative; border-right: 1px solid rgba(16, 23, 20, 0.08); --notch-top: 2.25rem;
     }
-    @media (min-width: 900px) {
-      .nx-axis-sidebar { padding: 2.35rem 2rem 2.25rem 0; }
-    }
+    @media (min-width: 900px) { .nx-axis-sidebar { padding: 2.35rem 2rem 2.25rem 0; } }
     .nx-axis-tab {
-      background: none; border: none; padding: 0.35rem 0;
-      font-family: var(--nx-ff-body); font-size: 0.9375rem; font-weight: 600;
-      color: var(--nx-text-muted); text-align: left; cursor: pointer;
-      position: relative; align-self: flex-start; transition: color 0.15s ease;
+      background: none; border: none; padding: 0.35rem 0; font-family: var(--nx-ff-body); font-size: 0.9375rem; font-weight: 600;
+      color: var(--nx-text-muted); text-align: left; cursor: pointer; position: relative; align-self: flex-start; transition: color 0.15s ease;
     }
     .nx-axis-tab::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
-      height: 2.5px; background: var(--nx-brand); border-radius: 0;
-      transform: scaleX(0); transform-origin: left center; transition: transform 0.2s ease;
+      content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+      background: var(--nx-brand); transform: scaleX(0); transform-origin: left center; transition: transform 0.2s ease;
     }
-    .nx-axis-tab:hover, .nx-axis-tab:focus-visible { color: var(--nx-text); }
-    .nx-axis-tab.is-active { color: var(--nx-text); font-weight: 700; }
+    .nx-axis-tab:hover, .nx-axis-tab:focus-visible, .nx-axis-tab.is-active { color: var(--nx-text); }
+    .nx-axis-tab.is-active { font-weight: 700; }
     .nx-axis-tab:hover::after, .nx-axis-tab:focus-visible::after, .nx-axis-tab.is-active::after { transform: scaleX(1); }
-
-    /* Pointer notch from white right panel into gray left sidebar */
     .nx-axis-sidebar::after {
       content: ""; display: none; position: absolute; right: -8px; top: var(--notch-top);
       width: 15px; height: 15px; background: var(--nx-surface);
       border-left: 1px solid rgba(16, 23, 20, 0.08); border-bottom: 1px solid rgba(16, 23, 20, 0.08);
-      box-shadow: -2px 2px 5px rgba(16, 23, 20, 0.04);
-      transform: rotate(45deg); z-index: 2;
-      transition: top 0.18s ease;
+      transform: rotate(45deg); z-index: 2; transition: top 0.18s ease;
     }
     @media (min-width: 900px) { .nx-axis-sidebar::after { display: block; } }
-
-    .nx-axis-main {
-      background: var(--nx-surface);
-      padding: 2rem 1.5rem;
-      display: flex; flex-direction: column; justify-content: space-between;
-      position: relative; z-index: 1;
-    }
-    @media (min-width: 900px) {
-      .nx-axis-main { padding: 2.35rem 0 2.25rem 3rem; }
-    }
+    .nx-axis-main { background: var(--nx-surface); padding: 2rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; position: relative; z-index: 1; }
+    @media (min-width: 900px) { .nx-axis-main { padding: 2.35rem 0 2.25rem 3rem; } }
     .nx-axis-pane { display: none; }
     .nx-axis-pane.is-active { display: block; }
-    .nx-axis-pane-header h3 { font-size: 1.5rem; font-weight: 700; margin: 0 0 0.25rem; color: var(--nx-text); }
-    .nx-axis-pane-header p { font-size: 0.875rem; color: var(--nx-text-muted); margin: 0 0 1.5rem; }
-
-    .nx-axis-cats {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem 2rem;
-      list-style: none; padding: 0; margin: 0 0 2rem;
-    }
+    .nx-axis-pane-header h3 { font-size: 1.45rem; font-weight: 700; margin: 0 0 0.25rem; }
+    .nx-axis-pane-header p { font-size: 0.875rem; color: var(--nx-text-muted); margin: 0 0 1.4rem; }
+    .nx-axis-cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem 2rem; list-style: none; padding: 0; margin: 0 0 1.75rem; }
     @media (min-width: 768px) { .nx-axis-cats { grid-template-columns: repeat(3, 1fr); } }
-    .nx-axis-cats a {
-      color: var(--nx-text); text-decoration: none; font-weight: 600; font-size: 0.9375rem;
-      display: inline-block; padding: 0.2rem 0; position: relative; transition: color 0.15s ease;
-    }
-    .nx-axis-cats a::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
-      height: 2px; background: var(--nx-brand);
-      transform: scaleX(0); transform-origin: left center; transition: transform 0.18s ease;
-    }
+    .nx-axis-cats a { color: var(--nx-text); text-decoration: none; font-weight: 600; font-size: 0.9375rem; display: inline-block; padding: 0.2rem 0; position: relative; transition: color 0.15s ease; }
+    .nx-axis-cats a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--nx-brand); transform: scaleX(0); transform-origin: left center; transition: transform 0.18s ease; }
     .nx-axis-cats a:hover, .nx-axis-cats a:focus-visible { color: var(--nx-text-brand); }
     .nx-axis-cats a:hover::after, .nx-axis-cats a:focus-visible::after { transform: scaleX(1); }
-
-    .nx-axis-bottom {
-      border-top: 1px solid var(--nx-border); padding-top: 1.5rem;
-      display: grid; grid-template-columns: 1fr; gap: 1.25rem;
-    }
+    .nx-axis-bottom { border-top: 1px solid var(--nx-border); padding-top: 1.35rem; display: grid; grid-template-columns: 1fr; gap: 1.15rem; }
     @media (min-width: 768px) { .nx-axis-bottom { grid-template-columns: repeat(3, 1fr); } }
-    .nx-axis-spot {
-      display: flex; align-items: center; gap: 0.9rem; text-decoration: none; color: var(--nx-text);
-      padding: 0.4rem 0.45rem 0.65rem; border-radius: var(--nx-radius-m) var(--nx-radius-m) 0 0;
-      position: relative; transition: background-color 0.15s ease;
-    }
-    .nx-axis-spot::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px;
-      background: var(--nx-brand); transform: scaleX(0); transform-origin: left center;
-      transition: transform 0.22s ease;
-    }
-    .nx-axis-spot:hover, .nx-axis-spot:focus-visible { background: var(--nx-surface-alt); }
-    .nx-axis-spot:hover::after, .nx-axis-spot:focus-visible::after { transform: scaleX(1); }
-    .nx-axis-spot-thumb {
-      width: 60px; height: 60px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
-      background: var(--nx-steel-900); border: 1px solid var(--nx-brand);
-      box-shadow: 0 0 0 1px rgba(var(--nx-brand-rgb), 0.18), 0 2px 6px rgba(38, 38, 38, 0.08);
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-    .nx-axis-spot:hover .nx-axis-spot-thumb {
-      border-color: var(--nx-brand-hover);
-      box-shadow: 0 0 0 1px var(--nx-brand), 0 4px 12px rgba(var(--nx-brand-rgb), 0.25);
-    }
+    .nx-axis-spot { display: flex; align-items: center; gap: 0.9rem; text-decoration: none; color: var(--nx-text); padding: 0.4rem 0.45rem 0.65rem; border-radius: var(--nx-radius-m) var(--nx-radius-m) 0 0; position: relative; transition: background-color 0.15s ease; }
+    .nx-axis-spot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--nx-brand); transform: scaleX(0); transform-origin: left center; transition: transform 0.22s ease; }
+    .nx-axis-spot:hover { background: var(--nx-surface-alt); }
+    .nx-axis-spot:hover::after { transform: scaleX(1); }
+    .nx-axis-spot-thumb { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: var(--nx-steel-900); border: 1px solid var(--nx-brand); }
     .nx-axis-spot-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .nx-axis-spot strong { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.15rem; }
-    .nx-axis-spot span { display: block; font-size: 0.8rem; color: var(--nx-text-muted); line-height: 1.35; }
+    .nx-axis-spot strong { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.12rem; }
+    .nx-axis-spot span { display: block; font-size: 0.78rem; color: var(--nx-text-muted); line-height: 1.35; }
 
-    /* ==========================================================================
-       SECTION A: TWO-TIER PRODUCT HERO
-       1. 380px Dark Hardware Skyline Banner with brand-highlighted phrase
-       2. Clean White Page Title H1 + Light Preamble
-       ========================================================================== */
-    .ac-banner {
-      position: relative; height: 380px; background: var(--nx-steel-900);
-      display: flex; align-items: center; overflow: hidden; color: #fff;
+    /* ---------- Compact Hero & Partner Strip ---------- */
+    .dfs-cat-hero {
+      position: relative;
+      background: linear-gradient(120deg, #1E2424 0%, #262626 55%, #0D3A40 100%);
+      color: #FFFFFF;
+      padding: 3rem 0 2.25rem;
+      overflow: hidden;
     }
-    .ac-banner-bg {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      filter: brightness(0.65);
+    .dfs-cat-hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(28, 192, 209, 0.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(28, 192, 209, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
     }
-    .ac-banner-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(90deg, rgba(38,38,38,0.92) 0%, rgba(38,38,38,0.72) 55%, rgba(38,38,38,0.28) 100%);
+    .dfs-cat-hero-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: end;
     }
-    .ac-banner-content {
-      position: relative; z-index: 2; max-width: 740px;
+    @media (min-width: 960px) { .dfs-cat-hero-grid { grid-template-columns: 1.5fr 1fr; } }
+    .nx-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      color: var(--nx-brand-on-dark); font-family: var(--nx-ff-mono); font-size: 0.75rem;
+      font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem;
     }
-    .ac-banner-selling {
-      font-size: clamp(2.1rem, 3.8vw, 2.85rem);
-      font-weight: 600; line-height: 1.3; margin: 0; letter-spacing: -0.02em;
+    .nx-eyebrow-tip {
+      display: inline-flex; align-items: center; background: var(--nx-brand); color: var(--nx-on-brand);
+      font-weight: 800; padding: 0.2rem 0.9rem 0.2rem 0.55rem;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
     }
-    .ac-banner-selling em {
-      font-style: normal; font-weight: 800; color: var(--nx-brand-on-dark);
-    }
+    .dfs-cat-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.55rem); font-weight: 700; margin: 0 0 0.75rem; color: #FFFFFF; }
+    .dfs-cat-hero h1 .hl { color: var(--nx-brand-on-dark); }
+    .dfs-cat-hero p { font-size: 0.96rem; color: rgba(255,255,255,0.84); margin: 0; max-width: 660px; }
+    .dfs-cat-hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-start; }
+    @media (min-width: 960px) { .dfs-cat-hero-actions { justify-content: flex-end; } }
 
-    .ac-intro {
-      background: var(--nx-surface);
-      padding: 3.25rem 0 2.75rem;
+    .dfs-partner-strip-wrap {
+      background: var(--nx-surface-alt);
+      border-bottom: 1px solid var(--nx-border);
+      padding: 1.35rem 0;
     }
-    .ac-intro h1 {
-      font-size: clamp(2.25rem, 3.8vw, 2.75rem);
-      font-weight: 700; line-height: 1.25; margin: 0 0 1rem; color: var(--nx-text);
+    .dfs-partner-strip-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.9rem;
     }
-    .ac-preamble {
-      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
-      font-weight: 300; line-height: 1.55; max-width: 880px; margin: 0; color: var(--nx-text);
+    .dfs-partner-strip-label {
+      font-family: var(--nx-ff-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--nx-text-brand);
     }
+    .dfs-partner-strip-hint { font-size: 0.8rem; color: var(--nx-text-muted); }
+    .dfs-partner-strip {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem;
+    }
+    @media (min-width: 720px) { .dfs-partner-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 1120px) { .dfs-partner-strip { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.75rem; } }
+    .dfs-partner-pill-card {
+      background: var(--nx-surface); border: none; border-radius: var(--nx-radius-m);
+      padding: 0.75rem 0.85rem; text-align: left; cursor: pointer; position: relative;
+      display: flex; flex-direction: column; gap: 0.42rem; min-width: 0; overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 0 0 1px rgba(38,38,38,0.06), 0 2px 8px rgba(38,38,38,0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .dfs-partner-pill-card::after {
+      content: ""; position: absolute; top: 0; left: 0; width: 42px; height: 2px;
+      background: var(--nx-brand); clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+      transition: width 0.24s ease;
+    }
+    .dfs-partner-pill-card:hover, .dfs-partner-pill-card:focus-visible {
+      transform: translateY(-2px); outline: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 0 0 1px rgba(var(--nx-brand-rgb), 0.32), 0 6px 14px rgba(38,38,38,0.08);
+    }
+    .dfs-partner-pill-card:hover::after, .dfs-partner-pill-card.is-active::after { width: 100%; }
+    .dfs-partner-pill-card.is-active {
+      background: var(--nx-brand-subtle);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 0 0 1px var(--nx-brand), 0 4px 12px rgba(var(--nx-brand-rgb), 0.14);
+    }
+    .dfs-partner-pill-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 0.45rem; }
+    .dfs-partner-pill-top img { height: 19px; width: auto; max-width: 88px; object-fit: contain; display: block; }
+    .dfs-partner-pill-tier {
+      font-family: var(--nx-ff-mono); font-size: 0.6rem; font-weight: 700; text-transform: uppercase;
+      color: var(--nx-brand-alt); background: rgba(var(--nx-brand-rgb), 0.09); padding: 0.12rem 0.36rem; border-radius: 2px;
+      white-space: nowrap; max-width: 100%;
+    }
+    .dfs-partner-pill-focus { font-size: 0.74rem; color: var(--nx-text-muted); line-height: 1.35; }
 
-    /* ==========================================================================
-       SECTION B: PRODUCT CATEGORIES (4-Column "Stacked Deck" Cards)
-       ========================================================================== */
-    .ac-section { padding: 1.5rem 0 4.5rem; }
-    .ac-section--gray { background: var(--nx-surface-alt); padding: 4.5rem 0; }
+    /* ---------- Sections ---------- */
+    .nx-section { padding: 3.5rem 0; }
+    .nx-section--alt { background: var(--nx-surface-alt); }
+    .nx-kicker {
+      display: inline-block; font-family: var(--nx-ff-mono); font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--nx-text-brand); margin-bottom: 0.4rem;
+    }
+    .nx-section-header { margin-bottom: 2rem; max-width: 780px; }
+    .nx-section-header h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); margin: 0 0 0.5rem; }
+    .nx-section-header p { margin: 0; color: var(--nx-text-muted); font-size: 0.96rem; }
 
-    /* Left-aligned underlined sub-heading */
-    .ac-collection-title {
-      font-size: 1.375rem; font-weight: 600; line-height: 1.45; color: var(--nx-text);
-      border-bottom: 1px solid var(--nx-border-rule);
-      padding-bottom: 0.9rem; margin: 0 0 2.5rem;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+    /* ---------- Catalog Filter Bar ---------- */
+    .dfs-filter-panel {
+      background: var(--nx-surface-alt); border-radius: var(--nx-radius-m);
+      padding: 1.25rem; margin-bottom: 1.75rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 0 0 1px rgba(38,38,38,0.06);
+      display: grid; gap: 1rem; min-width: 0;
     }
-    .ac-collection-title span { font-family: var(--nx-ff-mono); font-size: 0.8125rem; font-weight: 500; color: var(--nx-text-muted); }
+    .dfs-filter-row { display: grid; gap: 0.45rem; min-width: 0; }
+    .dfs-filter-label {
+      font-family: var(--nx-ff-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--nx-text-muted);
+    }
+    .dfs-chip-group { display: flex; flex-wrap: wrap; gap: 0.42rem; align-items: center; }
+    .dfs-chip {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.78rem; background: var(--nx-surface); border: 1px solid var(--nx-border-strong);
+      border-radius: var(--nx-radius-s); font-family: var(--nx-ff-body); font-size: 0.82rem; font-weight: 600;
+      color: var(--nx-text); cursor: pointer; position: relative; transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .dfs-chip::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+      background: var(--nx-brand); transform: scaleX(0); transform-origin: left center; transition: transform 0.18s ease;
+    }
+    .dfs-chip:hover, .dfs-chip:focus-visible { border-color: var(--nx-brand); color: var(--nx-text-brand); outline: none; }
+    .dfs-chip.is-active { background: var(--nx-brand); border-color: var(--nx-brand); color: #FFFFFF; font-weight: 700; }
+    .dfs-chip:hover::after { transform: scaleX(1); }
+    .dfs-chip.is-active::after { transform: scaleX(0); }
 
-    /* 4-column Category Deck Grid */
-    .ac-deck-grid {
-      display: grid; grid-template-columns: 1fr; gap: 2.75rem 2.25rem;
+    .dfs-search-bar-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding-top: 0.35rem; border-top: 1px solid var(--nx-border); min-width: 0;
     }
-    @media (min-width: 600px) { .ac-deck-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .ac-deck-grid { grid-template-columns: repeat(4, 1fr); } }
+    .dfs-search-input-wrap { position: relative; flex: 1; min-width: min(220px, 100%); max-width: 440px; }
+    .dfs-search-input-wrap svg {
+      position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%); color: var(--nx-text-muted); pointer-events: none;
+    }
+    .dfs-search-input {
+      width: 100%; padding: 0.56rem 0.9rem 0.56rem 2.35rem; border-radius: var(--nx-radius-s);
+      border: 1px solid var(--nx-border-strong); background: var(--nx-surface);
+      font-family: var(--nx-ff-body); font-size: 0.88rem; color: var(--nx-text); outline: none;
+    }
+    .dfs-search-input:focus { border-color: var(--nx-brand); }
+    .dfs-filter-status {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;
+      font-family: var(--nx-ff-mono); font-size: 0.78rem; color: var(--nx-text-muted);
+    }
+    .dfs-reset-btn {
+      background: none; border: 1px solid var(--nx-border-strong); border-radius: var(--nx-radius-s);
+      padding: 0.35rem 0.7rem; font-family: var(--nx-ff-mono); font-size: 0.74rem; font-weight: 600;
+      color: var(--nx-text-brand); cursor: pointer; background: var(--nx-surface);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .dfs-reset-btn:hover { border-color: var(--nx-brand); background: var(--nx-brand-subtle); }
 
-    /* Stacked Deck of Cards Effect */
-    .ac-deck-card {
-      position: relative; z-index: 1;
-      background: var(--nx-surface);
-      border-radius: var(--nx-radius-m);
-      box-shadow: 0 4px 12px rgba(38, 38, 38, 0.14);
-      display: flex; flex-direction: column;
-      text-decoration: none; color: var(--nx-text);
-      min-height: 320px;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    /* ---------- Product Grid (Zero-Thickness Optical Contour) ---------- */
+    .dfs-catalog-grid {
+      display: grid; grid-template-columns: 1fr; gap: 1.35rem;
     }
-    .ac-deck-card::before,
-    .ac-deck-card::after {
-      content: ""; position: absolute; inset: 0;
-      background: var(--nx-surface); border-radius: var(--nx-radius-m);
-      box-shadow: 0 1px 6px rgba(38, 38, 38, 0.14);
-      transition: transform 0.22s ease;
-    }
-    .ac-deck-card::before {
-      top: -1px; left: 4px; z-index: -1; transform: rotate(-1.6deg);
-    }
-    .ac-deck-card::after {
-      top: -1px; left: -4px; z-index: -2; transform: rotate(2deg);
-    }
-    .ac-deck-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 24px rgba(38, 38, 38, 0.18);
-    }
-    .ac-deck-card:hover::before { transform: rotate(-2.8deg) translate(2px, -2px); }
-    .ac-deck-card:hover::after { transform: rotate(3.2deg) translate(-2px, -2px); }
+    @media (min-width: 640px) { .dfs-catalog-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .dfs-catalog-grid { grid-template-columns: repeat(3, 1fr); } }
 
-    /* 5:3 Top Visual inside Category Card */
-    .ac-deck-media {
-      aspect-ratio: 5 / 3; width: 100%; overflow: hidden;
-      border-radius: var(--nx-radius-m) var(--nx-radius-m) 0 0; position: relative;
-      background: linear-gradient(145deg, var(--nx-steel-900) 0%, var(--nx-steel-800) 100%);
-      display: flex; align-items: center; justify-content: center;
+    .dfs-item-card {
+      background: var(--nx-surface); border: none; border-radius: var(--nx-radius-m); position: relative; min-width: 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 0 0 1px rgba(38,38,38,0.06), 0 3px 10px rgba(38,38,38,0.05);
+      padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .ac-deck-media::before {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 3;
-      background: var(--nx-steel-900);
-    }
-    .ac-deck-media::after {
-      content: ""; position: absolute; left: 0; bottom: 0; width: 84px; height: 3px; z-index: 4;
-      background: var(--nx-brand); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
-      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .ac-deck-card:hover .ac-deck-media::after, .ac-deck-card:focus-visible .ac-deck-media::after { width: 100%; }
-    .ac-deck-media img {
-      width: 100%; height: 100%; object-fit: cover; opacity: 0.42; position: absolute; inset: 0;
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-    .ac-deck-card:hover .ac-deck-media img { transform: scale(1.05); opacity: 0.55; }
-    .ac-deck-icon {
-      position: relative; z-index: 2; width: 64px; height: 64px; border-radius: var(--nx-radius-m);
-      background: rgba(38, 38, 38, 0.78); border: 1px solid var(--nx-brand-on-dark);
-      color: var(--nx-brand-on-dark); display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
-    }
-    .ac-deck-count {
-      position: absolute; bottom: 0.6rem; right: 0.75rem; z-index: 2;
-      font-family: var(--nx-ff-mono); font-size: 0.7rem; font-weight: 600;
-      color: #fff; background: rgba(38, 38, 38, 0.82); padding: 0.15rem 0.5rem; border-radius: var(--nx-radius-xs);
-    }
-
-    .ac-deck-body { padding: 1.1rem 1.15rem 1.25rem; flex: 1; display: flex; flex-direction: column; background: var(--nx-surface); border-radius: 0 0 var(--nx-radius-m) var(--nx-radius-m); }
-    .ac-deck-body h3 { font-size: clamp(0.98rem, 1.25vw, 1.125rem); font-weight: 600; line-height: 1.32; margin: 0 0 0.35rem; color: var(--nx-text); transition: color 0.15s ease; }
-    @media (min-width: 600px) { .ac-deck-body h3 { min-height: 2.7em; } }
-    .ac-deck-card:hover .ac-deck-body h3 { color: var(--nx-text-brand); }
-    .ac-deck-body p { font-size: 0.875rem; line-height: 1.55; color: var(--nx-text-muted); margin: 0; }
-
-    /* ==========================================================================
-       SECTION C: CROSS-CATEGORY COLLECTIONS (Centered Header + 3 Spotlight Cards)
-       ========================================================================== */
-    .ac-center-header { text-align: center; max-width: 760px; margin: 0 auto 3rem; }
-    .ac-center-header h2 { font-size: clamp(1.85rem, 3.2vw, 2.5rem); font-weight: 600; margin: 0 0 0.6rem; color: var(--nx-text); }
-    .ac-center-header p { font-size: 1.0625rem; color: var(--nx-text-muted); margin: 0; }
-
-    .ac-spotlights-grid {
-      display: grid; grid-template-columns: 1fr; gap: 2rem;
-    }
-    @media (min-width: 860px) { .ac-spotlights-grid { grid-template-columns: repeat(3, 1fr); } }
-
-    .ac-spot-card {
-      background: var(--nx-surface); border-radius: var(--nx-radius-m);
-      border: none; position: relative;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(38, 38, 38, 0.05), 0 3px 10px rgba(38, 38, 38, 0.05);
-      display: flex; flex-direction: column;
-      text-align: center; transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-    .ac-spot-card::after {
-      content: ""; position: absolute; top: 0; left: 0; width: 72px; height: 2px; z-index: 3;
+    .dfs-item-card::after {
+      content: ""; position: absolute; top: 0; left: 0; width: 64px; height: 2px;
       background: var(--nx-brand); clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
       transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .ac-spot-card:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 0 0 1px rgba(var(--nx-brand-rgb), 0.28), 0 6px 18px rgba(38, 38, 38, 0.08); }
-    .ac-spot-card:hover::after { width: 100%; }
-    .ac-spot-media { aspect-ratio: 3 / 2; overflow: hidden; background: var(--nx-steel-900); position: relative; }
-    .ac-spot-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-    .ac-spot-card:hover .ac-spot-media img { transform: scale(1.04); }
-    .ac-spot-body { padding: 1.75rem 1.5rem 2rem; display: flex; flex-direction: column; align-items: center; flex: 1; }
-    .ac-spot-body h3 { font-size: clamp(1.1rem, 1.5vw, 1.35rem); font-weight: 600; line-height: 1.32; margin: 0 0 0.6rem; }
-    @media (min-width: 860px) { .ac-spot-body h3 { min-height: 2.7em; } }
-    .ac-spot-body p { font-size: 0.95rem; color: var(--nx-text-muted); margin: 0 0 1.5rem; flex: 1; }
+    .dfs-item-card:hover {
+      transform: translateY(-3px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 0 0 1px rgba(var(--nx-brand-rgb), 0.30), 0 8px 22px rgba(38,38,38,0.09);
+    }
+    .dfs-item-card:hover::after { width: 100%; }
 
-    /* Editorial link CTA with left-to-right brand underline sweep */
-    .ac-link-cta {
-      display: inline-block; font-size: 0.84rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.08em; color: var(--nx-text);
-      text-decoration: none; padding-bottom: 0.35rem; position: relative;
-      background: none; border: none; cursor: pointer; font-family: var(--nx-ff-body);
-      transition: color 0.2s ease;
+    .dfs-item-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+    .dfs-item-brand { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.76rem; font-weight: 700; color: var(--nx-text); }
+    .dfs-item-brand img { height: 16px; width: auto; max-width: 78px; object-fit: contain; display: block; }
+    .dfs-tier-badge {
+      font-family: var(--nx-ff-mono); font-size: 0.64rem; font-weight: 700; text-transform: uppercase;
+      padding: 0.14rem 0.45rem; border-radius: 2px; background: var(--nx-brand-subtle); color: var(--nx-brand-alt);
+      border: 1px solid rgba(var(--nx-brand-rgb), 0.22); white-space: nowrap;
     }
-    .ac-link-cta::before {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
-      background: var(--nx-brand);
+    .dfs-item-media {
+      height: 132px; background: var(--nx-surface-alt); border-radius: var(--nx-radius-s);
+      display: flex; align-items: center; justify-content: center; padding: 0.5rem; position: relative; cursor: pointer;
     }
-    .ac-link-cta::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
-      background: var(--nx-brand-hover); transform: scaleX(0); transform-origin: left center;
-      transition: transform 0.24s ease;
-    }
-    .ac-link-cta:hover, .ac-link-cta:focus-visible { color: var(--nx-text-brand); }
-    .ac-link-cta:hover::after, .ac-link-cta:focus-visible::after { transform: scaleX(1); }
+    .dfs-item-media img { max-height: 100%; max-width: 100%; object-fit: contain; }
+    .dfs-tech-svg { width: 100%; height: 100%; max-width: 210px; }
+    .dfs-item-sku-row { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; }
+    .dfs-item-sku { font-family: var(--nx-ff-mono); font-size: 0.74rem; font-weight: 700; color: var(--nx-text-brand); }
+    .dfs-item-cat-tag { font-family: var(--nx-ff-mono); font-size: 0.66rem; color: var(--nx-text-muted); }
 
-    /* ==========================================================================
-       SECTION D: NEW PRODUCTS / LATEST HARDWARE LAUNCHES
-       ========================================================================== */
-    .ac-single-grid {
-      display: grid; grid-template-columns: 1fr; gap: 2rem;
+    .dfs-item-card h3 { font-size: 1.03rem; font-weight: 700; margin: 0; line-height: 1.32; cursor: pointer; transition: color 0.16s ease; }
+    .dfs-item-card:hover h3 { color: var(--nx-text-brand); }
+    .dfs-item-summary { font-size: 0.85rem; color: var(--nx-text-muted); margin: 0; line-height: 1.5; flex: 1; }
+    .dfs-item-specs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .dfs-item-spec {
+      font-family: var(--nx-ff-mono); font-size: 0.69rem; color: var(--nx-text);
+      background: var(--nx-surface-alt); border: 1px solid var(--nx-border); padding: 0.16rem 0.45rem; border-radius: 2px;
     }
-    @media (min-width: 600px) { .ac-single-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .ac-single-grid { grid-template-columns: repeat(4, 1fr); } }
+    .dfs-item-sols { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .dfs-item-sol {
+      font-family: var(--nx-ff-mono); font-size: 0.65rem; font-weight: 600; color: var(--nx-brand-alt);
+      background: var(--nx-brand-subtle); padding: 0.12rem 0.42rem; border-radius: 2px;
+    }
+    .dfs-item-footer {
+      padding-top: 0.75rem; border-top: 1px solid var(--nx-border);
+      display: grid; gap: 0.55rem;
+    }
+    .dfs-item-price-note {
+      font-family: var(--nx-ff-mono); font-size: 0.74rem; font-weight: 600; color: var(--nx-text-muted);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .dfs-item-price-note strong { color: var(--nx-text); }
+    .dfs-item-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .dfs-rfq-toggle-btn {
+      flex: 1; min-width: 120px; padding: 0.48rem 0.75rem; border-radius: var(--nx-radius-s);
+      border: 1px solid var(--nx-brand); background: var(--nx-surface); color: var(--nx-text-brand);
+      font-family: var(--nx-ff-body); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .dfs-rfq-toggle-btn:hover { background: var(--nx-brand-subtle); }
+    .dfs-rfq-toggle-btn.is-in-cart { background: var(--nx-steel-900); border-color: var(--nx-steel-900); color: #FFFFFF; }
+    .dfs-empty-state {
+      grid-column: 1 / -1; text-align: center; padding: 3rem 1.5rem;
+      background: var(--nx-surface-alt); border-radius: var(--nx-radius-m);
+      border: 1px dashed var(--nx-border-strong);
+    }
 
-    .ac-single-card {
-      position: relative; background: var(--nx-surface); border-radius: var(--nx-radius-m);
-      border: none;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(38, 38, 38, 0.05), 0 3px 10px rgba(38, 38, 38, 0.05);
-      padding: 1.35rem; display: flex; flex-direction: column;
-      text-decoration: none; color: var(--nx-text); min-height: 330px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer;
+    /* ---------- Bundles Section (#bundles) ---------- */
+    .dfs-bundles-grid { display: grid; grid-template-columns: 1fr; gap: 1.35rem; }
+    @media (min-width: 860px) { .dfs-bundles-grid { grid-template-columns: repeat(2, 1fr); } }
+    .dfs-bundle-card {
+      background: var(--nx-surface); border: none; border-radius: var(--nx-radius-m); position: relative; min-width: 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 0 0 1px rgba(38,38,38,0.06), 0 3px 10px rgba(38,38,38,0.05);
+      padding: 1.5rem; display: flex; flex-direction: column; gap: 0.85rem;
     }
-    .ac-single-card::after {
-      content: ""; position: absolute; top: 0; left: 0; width: 56px; height: 2px; z-index: 3;
+    .dfs-bundle-card::after {
+      content: ""; position: absolute; top: 0; left: 0; width: 78px; height: 2px;
       background: var(--nx-brand); clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
-      transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .ac-single-card:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 0 0 1px rgba(var(--nx-brand-rgb), 0.28), 0 6px 18px rgba(38, 38, 38, 0.08); }
-    .ac-single-card:hover::after, .ac-single-card:focus-visible::after { width: 100%; }
-
-    /* Chevron "NEW" Ribbon Badge */
-    .ac-badge-new {
-      position: absolute; top: 14px; left: 0; z-index: 3;
-      background: var(--nx-brand); color: var(--nx-on-brand);
-      font-family: var(--nx-ff-mono); font-size: 0.72rem; font-weight: 800;
-      text-transform: uppercase; letter-spacing: 0.08em;
-      padding: 0.26rem 1.15rem 0.26rem 0.85rem; border-radius: 0;
-      clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%);
-    }
-    .ac-single-media {
-      height: 145px; display: flex; align-items: center; justify-content: center;
-      margin: 0.5rem 0 1rem; background: var(--nx-surface-alt); border-radius: var(--nx-radius-s);
-      color: var(--nx-text-brand); position: relative;
-    }
-    .ac-single-sku {
-      position: absolute; bottom: 0.45rem; right: 0.6rem;
-      font-family: var(--nx-ff-mono); font-size: 0.68rem; color: var(--nx-text-muted);
-    }
-    .ac-single-card h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.4; margin: 0 0 0.4rem; }
-    @media (min-width: 600px) { .ac-single-card h3 { min-height: 2.8em; } }
-    .ac-single-card:hover h3 { color: var(--nx-text-brand); }
-    .ac-single-card p { font-size: 0.85rem; color: var(--nx-text-muted); margin: 0 0 1rem; flex: 1; }
-    .ac-single-meta {
+    .dfs-bundle-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .dfs-bundle-card h3 { font-size: 1.15rem; margin: 0; }
+    .dfs-bundle-card p { font-size: 0.9rem; color: var(--nx-text-muted); margin: 0; }
+    .dfs-bundle-highlights { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.3rem; font-size: 0.86rem; color: var(--nx-text); }
+    .dfs-bundle-skus { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .dfs-bundle-sku-btn {
       font-family: var(--nx-ff-mono); font-size: 0.72rem; font-weight: 600;
-      color: var(--nx-text-brand); border-top: 1px solid var(--nx-border); padding-top: 0.65rem;
-      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+      color: var(--nx-text); background: var(--nx-surface-alt); border: 1px solid var(--nx-border-strong);
+      padding: 0.24rem 0.55rem; border-radius: 2px; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
     }
-    .ac-single-meta span:last-child { white-space: nowrap; flex-shrink: 0; }
-    @media (min-width: 600px) and (max-width: 1279px) { .ac-single-meta { min-height: 2.85rem; } }
+    .dfs-bundle-sku-btn:hover { border-color: var(--nx-brand); color: var(--nx-text-brand); background: var(--nx-brand-subtle); }
+    .dfs-bundle-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; padding-top: 0.65rem; border-top: 1px solid var(--nx-border); margin-top: auto; }
 
-    /* ==========================================================================
-       SECTION E: RELATED RESOURCES (3-Column Flat Editorial Blocks)
-       ========================================================================== */
-    .ac-editorial-grid {
-      display: grid; grid-template-columns: 1fr; gap: 2.25rem;
+    /* ---------- Slide-Over Technical Detail Drawer ---------- */
+    .dfs-detail-backdrop {
+      position: fixed; inset: 0; z-index: 250; background: rgba(16, 23, 20, 0.62);
+      backdrop-filter: blur(4px); display: none; justify-content: flex-end;
     }
-    @media (min-width: 860px) { .ac-editorial-grid { grid-template-columns: repeat(3, 1fr); } }
-    .ac-editorial-item { display: flex; flex-direction: column; align-items: flex-start; }
-    .ac-editorial-media { aspect-ratio: 3 / 2; width: 100%; overflow: hidden; border-radius: 4px; margin-bottom: 1.15rem; background: var(--nx-steel-900); }
-    .ac-editorial-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-    .ac-editorial-item:hover .ac-editorial-media img { transform: scale(1.03); }
-    .ac-editorial-item h3 { font-size: clamp(1.08rem, 1.5vw, 1.35rem); font-weight: 600; line-height: 1.32; margin: 0 0 0.5rem; }
-    @media (min-width: 860px) and (max-width: 1179px) { .ac-editorial-item h3 { min-height: 2.65em; } }
-    .ac-editorial-item p { font-size: 0.95rem; color: var(--nx-text-muted); margin: 0 0 1.25rem; flex: 1; }
+    .dfs-detail-backdrop.is-open { display: flex; }
+    .dfs-detail-drawer {
+      width: min(640px, 100%); height: 100%; background: var(--nx-surface); color: var(--nx-text);
+      display: flex; flex-direction: column; box-shadow: -12px 0 36px rgba(16, 23, 20, 0.28);
+      border-left: 2px solid var(--nx-brand); animation: drawerSlide 0.2s ease-out;
+    }
+    @keyframes drawerSlide { from { transform: translateX(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .dfs-detail-head {
+      padding: 1.15rem 1.35rem; background: var(--nx-steel-900); color: #FFFFFF;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+    }
+    .dfs-detail-head h2 { font-size: 1.2rem; margin: 0.35rem 0 0; color: #FFFFFF; }
+    .dfs-detail-body { flex: 1; overflow-y: auto; padding: 1.35rem; display: grid; gap: 1.15rem; align-content: start; }
+    .dfs-detail-media {
+      background: var(--nx-surface-alt); border-radius: var(--nx-radius-m); border: 1px solid var(--nx-border);
+      min-height: 160px; display: flex; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .dfs-detail-media img { max-height: 190px; object-fit: contain; }
+    .dfs-detail-integration {
+      background: var(--nx-brand-subtle); border-left: 2px solid var(--nx-brand);
+      padding: 0.85rem 1rem; border-radius: var(--nx-radius-s); font-size: 0.88rem;
+    }
+    .dfs-detail-integration strong { display: block; color: var(--nx-brand-alt); margin-bottom: 0.25rem; font-size: 0.8rem; text-transform: uppercase; font-family: var(--nx-ff-mono); }
+    .dfs-spec-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .dfs-spec-table th, .dfs-spec-table td { text-align: left; padding: 0.55rem 0.65rem; border-bottom: 1px solid var(--nx-border); }
+    .dfs-spec-table th { width: 38%; font-family: var(--nx-ff-mono); font-size: 0.74rem; color: var(--nx-text-muted); background: var(--nx-surface-alt); }
+    .dfs-detail-foot {
+      padding: 1rem 1.35rem; background: var(--nx-surface-alt); border-top: 1px solid var(--nx-border);
+      display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; justify-content: space-between;
+    }
 
-    /* ---------- Footer ---------- */
+    /* ---------- CTA Band & Footer ---------- */
+    .nx-cta {
+      background: linear-gradient(120deg, var(--nx-steel-900) 0%, var(--nx-steel-800) 60%, var(--nx-cta-end) 100%);
+      color: #fff; border-radius: var(--nx-radius-l); padding: 2.25rem; border: none; position: relative;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 18px 48px rgba(38, 38, 38, 0.30);
+      display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: center;
+    }
+    .nx-cta::after {
+      content: ""; position: absolute; top: 0; left: 0; width: 110px; height: 2px;
+      background: var(--nx-brand-on-dark); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+    @media (min-width: 900px) { .nx-cta { grid-template-columns: 1.5fr 1fr; padding: 3rem; } }
+    .nx-cta h2 { margin: 0 0 0.5rem; font-size: clamp(1.45rem, 2.5vw, 1.95rem); }
+    .nx-cta p { margin: 0; color: rgba(255,255,255,0.80); }
+    .nx-cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-start; }
+    @media (min-width: 900px) { .nx-cta-actions { justify-content: flex-end; } }
+
     .nx-footer { background: var(--nx-brand); color: var(--nx-on-brand); padding: 3.5rem 0 2rem; }
-    .nx-footer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2.5rem; }
-    @media (min-width: 768px) { .nx-footer-grid { grid-template-columns: repeat(5, 1fr); } }
+    .nx-footer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; margin-bottom: 2.5rem; }
+    @media (min-width: 768px) { .nx-footer-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem; } }
+    .nx-footer-grid > div { min-width: 0; overflow-wrap: anywhere; }
     .nx-footer h4 { font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.22); }
     .nx-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
     .nx-footer a { color: inherit; text-decoration: none; font-size: 0.9375rem; font-weight: 500; opacity: 0.92; position: relative; display: inline-block; }
-    .nx-footer a::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
-      background: var(--nx-on-brand); transform: scaleX(0); transform-origin: left center; transition: transform 0.2s ease;
-    }
+    .nx-footer a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--nx-on-brand); transform: scaleX(0); transform-origin: left center; transition: transform 0.2s ease; }
     .nx-footer a:hover, .nx-footer a:focus-visible { opacity: 1; }
     .nx-footer a:hover::after, .nx-footer a:focus-visible::after { transform: scaleX(1); }
     .nx-footer-bottom { padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.22); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.875rem; }
 
-    /* ---------- Modal & Toast ---------- */
-    .nx-modal-backdrop { position: fixed; inset: 0; background: rgba(38,38,38,0.65); display: none; align-items: center; justify-content: center; padding: 1.5rem; z-index: 500; }
-    .nx-modal-backdrop.is-open { display: flex; }
-    .nx-modal {
-      background: linear-gradient(122deg, var(--nx-brand) 124px, var(--nx-steel-900) 125px) top left / 100% 4px no-repeat, var(--nx-surface);
-      border-radius: var(--nx-radius-l); max-width: 600px; width: 100%; padding: calc(2rem + 4px) 2rem 2rem;
-      box-shadow: var(--nx-elev-2); border: 1px solid #D4DCD8; max-height: 92vh; overflow: auto;
-    }
-    .nx-form { display: grid; gap: 0.75rem; }
-    .nx-form label { font-size: 0.8125rem; font-weight: 600; display: grid; gap: 0.3rem; }
-    .nx-form input, .nx-form select, .nx-form textarea { padding: 0.65rem 0.9rem; border-radius: var(--nx-radius-s); border: 1px solid var(--nx-border-strong); font-family: var(--nx-ff-body); font-size: 0.9375rem; }
-    .nx-form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    @media (max-width: 519px) { .nx-form-2 { grid-template-columns: 1fr; } }
     .nx-toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--nx-steel-900); color: #fff; border-left: 2px solid var(--nx-brand); padding: 0.85rem 1.25rem; border-radius: var(--nx-radius-s); box-shadow: var(--nx-elev-2); font-size: 0.875rem; font-weight: 600; display: none; z-index: 600; }
     .nx-toast.is-visible { display: block; }
 
@@ -837,9 +756,8 @@
           <span data-i18n="nav.products">Sản phẩm</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button>
-        <a href="index.html#platform" class="nx-nav-btn" data-i18n="nav.platform">Nền tảng</a>
+        <a href="#partner-strip-section" class="nx-nav-btn">Đối tác</a>
         <a href="index.html#cases" class="nx-nav-btn" data-i18n="nav.cases">Dự án</a>
-        <a href="index.html#roadmap" class="nx-nav-btn" data-i18n="nav.roadmap">Triển khai</a>
         <a href="index.html#about" class="nx-nav-btn" data-i18n="nav.about">Về chúng tôi</a>
       </nav>
 
@@ -854,7 +772,12 @@
           <span class="nx-lang-sep" aria-hidden="true">/</span>
           <button type="button" class="nx-lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
         </div>
-        <button type="button" class="nx-btn nx-btn--primary nx-btn--sm" data-quote-item="Tư vấn & Báo giá tổng thể danh mục DFS">
+        <button type="button" class="dfs-rfq-nav-btn" data-rfq-open aria-label="Mở giỏ yêu cầu báo giá">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect></svg>
+          <span class="dfs-rfq-nav-label">RFQ</span>
+          <span class="dfs-rfq-badge is-zero" data-rfq-badge>0</span>
+        </button>
+        <button type="button" class="nx-btn nx-btn--primary nx-btn--sm" data-rfq-open>
           <span class="nx-cta-full" data-i18n="nav.quote_full">Liên hệ báo giá</span><span class="nx-cta-short" data-i18n="nav.quote_short">Báo giá</span>
         </button>
         <button type="button" class="nx-menu-toggle" id="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Mở menu điều hướng">
@@ -871,61 +794,54 @@
       </div>
     </div>
 
-    <!-- FULL-BLEED SPLIT MEGA MENU: SẢN PHẨM -->
+    <!-- MEGA MENU: SẢN PHẨM -->
     <div class="nx-mega nx-mega--split" id="mega-products-panel">
       <div class="nx-container">
         <div class="nx-axis-mega">
           <div class="nx-axis-sidebar" role="tablist" aria-label="Phân nhóm sản phẩm">
-            <button type="button" class="nx-axis-tab is-active" data-axis-tab="prod-cat" role="tab" aria-selected="true">Danh mục sản phẩm</button>
-            <button type="button" class="nx-axis-tab" data-axis-tab="prod-col" role="tab" aria-selected="false">Gói thiết bị theo khu vực</button>
+            <button type="button" class="nx-axis-tab is-active" data-axis-tab="prod-cat" role="tab" aria-selected="true" data-i18n="mega.prod.tab_cat">Danh mục sản phẩm</button>
+            <button type="button" class="nx-axis-tab" data-axis-tab="prod-col" role="tab" aria-selected="false" data-i18n="mega.prod.tab_col">Combo Giải pháp ghép sẵn</button>
           </div>
-
           <div class="nx-axis-main">
             <div class="nx-axis-pane is-active" data-axis-pane="prod-cat">
               <div class="nx-axis-pane-header">
-                <h3>Danh mục sản phẩm</h3>
-                <p>Phần mềm MES và thiết bị công nghiệp chuẩn mở dùng cho dây chuyền sản xuất</p>
+                <h3 data-i18n="mega.prod.cat_title">Danh mục giải pháp &amp; thiết bị</h3>
+                <p data-i18n="mega.prod.cat_desc">Phần mềm DFS kết hợp thiết bị chính hãng của 7 đối tác công nghiệp</p>
               </div>
               <ul class="nx-axis-cats">
-                <li><a href="#cat-edge">Bộ thu thập dữ liệu IIoT & Edge</a></li>
-                <li><a href="#cat-scanner">Máy quét mã vạch & PDA</a></li>
-                <li><a href="#cat-vision">Thị giác máy (AI Vision)</a></li>
-                <li><a href="#cat-hmi">Màn hình công nghiệp & Panel PC</a></li>
-                <li><a href="#cat-printer">Máy in nhãn mã vạch GS1</a></li>
-                <li><a href="#cat-scale">Cân điện tử & Đo lường</a></li>
-                <li><a href="#cat-andon">Hệ thống hiển thị & Đèn Andon</a></li>
-                <li><a href="#cat-rfid">Thiết bị đọc & Thẻ RFID</a></li>
-                <li><a href="#cat-network">Thiết bị mạng & Switch công nghiệp</a></li>
-                <li><a href="#cat-mes-sw">Phần mềm MES & Điều hành</a></li>
-                <li><a href="#cat-sensor">Cảm biến & Đồng hồ năng lượng</a></li>
-                <li><a href="#cat-accessories">Phụ kiện & Tủ rack công nghiệp</a></li>
+                <li><a href="Products.html?cat=software#catalog" data-cat-jump="software" data-i18n="mega.prod.c1">Phần mềm DFS Smart Factory</a></li>
+                <li><a href="Products.html?cat=edge#catalog" data-cat-jump="edge" data-i18n="mega.prod.c2">Edge Computing &amp; IIoT Gateway</a></li>
+                <li><a href="Products.html?cat=panel#catalog" data-cat-jump="panel" data-i18n="mega.prod.c3">Màn hình công nghiệp &amp; Panel PC</a></li>
+                <li><a href="Products.html?cat=vision#catalog" data-cat-jump="vision" data-i18n="mega.prod.c4">Thị giác máy AI Vision &amp; Đọc mã DPM</a></li>
+                <li><a href="Products.html?cat=aidc#catalog" data-cat-jump="aidc" data-i18n="mega.prod.c5">Máy quét mã vạch, PDA &amp; UHF RFID</a></li>
+                <li><a href="Products.html?cat=printer#catalog" data-cat-jump="printer" data-i18n="mega.prod.c6">Máy in nhãn công nghiệp chuẩn GS1</a></li>
+                <li><a href="Products.html?cat=energy#catalog" data-cat-jump="energy" data-i18n="mega.prod.c7">Đồng hồ năng lượng EMS, Cảm biến &amp; Mạng OT</a></li>
               </ul>
             </div>
-
             <div class="nx-axis-pane" data-axis-pane="prod-col">
               <div class="nx-axis-pane-header">
-                <h3>Gói thiết bị theo khu vực</h3>
-                <p>Các bộ thiết bị ghép sẵn theo từng môi trường làm việc tại nhà máy</p>
+                <h3 data-i18n="mega.prod.col_title">Combo Giải pháp ghép sẵn</h3>
+                <p data-i18n="mega.prod.col_desc">Các bộ giải pháp ghép sẵn Phần mềm DFS + Thiết bị đối tác theo bài toán thực tế</p>
               </div>
               <ul class="nx-axis-cats">
-                <li><a href="#cross-category-collections">Trạm phòng sạch & Chống cháy nổ</a></li>
-                <li><a href="#cross-category-collections">Thiết bị gắn xe nâng & Kho vận</a></li>
-                <li><a href="#cross-category-collections">Gói nâng cấp máy cơ đời cũ</a></li>
+                <li><a href="#bundles" data-i18n="mega.prod.b1">Trạm Truy xuất Nguồn gốc GS1 Đầu Chuyền</a></li>
+                <li><a href="#bundles" data-i18n="mega.prod.b2">Gói Giám sát Hiệu suất OEE &amp; Năng lượng EMS</a></li>
+                <li><a href="#bundles" data-i18n="mega.prod.b3">Trạm Kiểm tra Ngoại quan Edge AI (AOI)</a></li>
+                <li><a href="#bundles" data-i18n="mega.prod.b4">Trạm Thao tác Phòng sạch &amp; Hồ sơ lô eBR</a></li>
               </ul>
             </div>
-
             <div class="nx-axis-bottom">
-              <a href="#new-products" class="nx-axis-spot">
-                <div class="nx-axis-spot-thumb"><img src="assets/images/card-mes-assembly.jpg" alt="Sản phẩm mới" /></div>
-                <div><strong>Sản phẩm mới ra mắt</strong><span>Các dòng thiết bị IIoT và bản cập nhật phần mềm mới</span></div>
+              <a href="#catalog" class="nx-axis-spot">
+                <div class="nx-axis-spot-thumb"><img src="assets/images/card-mes-assembly.jpg" alt="Thiết bị 7 Hãng Đối tác" /></div>
+                <div><strong data-i18n="mega.prod.s1_title">Thiết bị 7 Hãng Đối tác</strong><span data-i18n="mega.prod.s1_desc">Advantech, Cognex, Honeywell, TSC, Siemens, Schneider &amp; ABB</span></div>
               </a>
-              <a href="index.html#solutions" class="nx-axis-spot">
-                <div class="nx-axis-spot-thumb"><img src="assets/images/card-traceability.jpg" alt="Giải pháp" /></div>
-                <div><strong>Giải pháp theo ngành</strong><span>Cấu hình triển khai cho Điện tử, Thực phẩm và Dược phẩm</span></div>
+              <a href="#bundles" class="nx-axis-spot">
+                <div class="nx-axis-spot-thumb"><img src="assets/images/card-traceability.jpg" alt="Combo Phần mềm + Thiết bị" /></div>
+                <div><strong data-i18n="mega.prod.s2_title">Combo Phần mềm + Thiết bị</strong><span data-i18n="mega.prod.s2_desc">Cấu hình chuẩn hóa giúp thí điểm nhanh trong 4–6 tuần</span></div>
               </a>
-              <a href="#related-resources" class="nx-axis-spot">
-                <div class="nx-axis-spot-thumb"><img src="assets/images/card-digital-ops.jpg" alt="Công cụ" /></div>
-                <div><strong>Công cụ chọn cấu hình</strong><span>Tính toán số lượng Gateway, trạm HMI & ước tính ROI</span></div>
+              <a href="index.html#cases" class="nx-axis-spot">
+                <div class="nx-axis-spot-thumb"><img src="assets/images/card-digital-ops.jpg" alt="Dự án thực tế" /></div>
+                <div><strong data-i18n="mega.prod.s3_title">Xem Dự án Thực tế</strong><span data-i18n="mega.prod.s3_desc">Phần mềm DFS kết hợp thiết bị đối tác tại nhà máy VN</span></div>
               </a>
             </div>
           </div>
@@ -933,69 +849,62 @@
       </div>
     </div>
 
-    <!-- FULL-BLEED SPLIT MEGA MENU: GIẢI PHÁP -->
+    <!-- MEGA MENU: GIẢI PHÁP -->
     <div class="nx-mega nx-mega--split" id="mega-solutions-panel">
       <div class="nx-container">
         <div class="nx-axis-mega">
           <div class="nx-axis-sidebar" role="tablist" aria-label="Phân nhóm giải pháp">
-            <button type="button" class="nx-axis-tab is-active" data-axis-tab="sol-mod" role="tab" aria-selected="true">Giải pháp theo phân hệ</button>
-            <button type="button" class="nx-axis-tab" data-axis-tab="sol-ind" role="tab" aria-selected="false">Giải pháp theo ngành</button>
-            <div style="margin-top: auto; padding-top: 1.5rem;">
-              <a href="index.html#roadmap" class="nx-link" style="font-size: 0.875rem;">Lộ trình triển khai 5 bước →</a>
-            </div>
+            <button type="button" class="nx-axis-tab is-active" data-axis-tab="sol-mod" role="tab" aria-selected="true" data-i18n="mega.sol.tab_mod">Giải pháp theo phân hệ</button>
+            <button type="button" class="nx-axis-tab" data-axis-tab="sol-ind" role="tab" aria-selected="false" data-i18n="mega.sol.tab_ind">Giải pháp theo ngành</button>
           </div>
-
           <div class="nx-axis-main">
             <div class="nx-axis-pane is-active" data-axis-pane="sol-mod">
               <div class="nx-axis-pane-header">
-                <h3>Giải pháp theo phân hệ</h3>
-                <p>Triển khai theo từng phân hệ, ưu tiên xử lý điểm nghẽn trước</p>
+                <h3 data-i18n="mega.sol.mod_title">Giải pháp theo phân hệ</h3>
+                <p data-i18n="mega.sol.mod_desc">Triển khai theo từng phân hệ, ưu tiên xử lý điểm nghẽn trước</p>
               </div>
               <ul class="nx-axis-cats">
-                <li><a href="index.html?sol=mes#solutions">MES: Điều hành sản xuất</a></li>
-                <li><a href="index.html?sol=trace#solutions">Truy xuất nguồn gốc GS1</a></li>
-                <li><a href="index.html?sol=oee#solutions">Giám sát máy & OEE (IIoT)</a></li>
-                <li><a href="index.html?sol=qms#solutions">Quản lý chất lượng (QMS / SPC)</a></li>
-                <li><a href="index.html?sol=wms#solutions">Kho thông minh & Intralogistics</a></li>
-                <li><a href="index.html?sol=ems#solutions">Quản lý năng lượng (EMS)</a></li>
-                <li><a href="index.html?sol=cmms#solutions">Bảo trì thiết bị (CMMS)</a></li>
-                <li><a href="index.html?sol=cmms#solutions">Số hóa biểu mẫu (Paperless)</a></li>
-                <li><a href="index.html?sol=mes#solutions">Hồ sơ lô điện tử (eBR / eDHR)</a></li>
-                <li><a href="index.html?sol=ems#solutions">Kiểm kê Carbon & ESG (ISO 50001)</a></li>
-                <li><a href="index.html?sol=qms#solutions">Thị giác máy (AI Vision QC)</a></li>
-                <li><a href="index.html#platform">Tích hợp hai chiều ERP ⇄ MES</a></li>
+                <li><a href="index.html?sol=mes#solutions" data-i18n="mega.sol.m1">MES: Điều hành sản xuất</a></li>
+                <li><a href="index.html?sol=trace#solutions" data-i18n="mega.sol.m2">Truy xuất nguồn gốc GS1</a></li>
+                <li><a href="index.html?sol=oee#solutions" data-i18n="mega.sol.m3">Giám sát máy &amp; OEE (IIoT)</a></li>
+                <li><a href="index.html?sol=qms#solutions" data-i18n="mega.sol.m4">Quản lý chất lượng (QMS / SPC)</a></li>
+                <li><a href="index.html?sol=wms#solutions" data-i18n="mega.sol.m5">Kho thông minh &amp; Intralogistics</a></li>
+                <li><a href="index.html?sol=ems#solutions" data-i18n="mega.sol.m6">Quản lý năng lượng (EMS)</a></li>
+                <li><a href="index.html?sol=cmms#solutions" data-i18n="mega.sol.m7">Bảo trì thiết bị (CMMS)</a></li>
+                <li><a href="index.html?sol=cmms#solutions" data-i18n="mega.sol.m8">Số hóa biểu mẫu (Paperless)</a></li>
+                <li><a href="index.html?sol=mes#solutions" data-i18n="mega.sol.m9">Hồ sơ lô điện tử (eBR / eDHR)</a></li>
+                <li><a href="index.html?sol=ems#solutions" data-i18n="mega.sol.m10">Kiểm kê Carbon &amp; ESG (ISO 50001)</a></li>
+                <li><a href="index.html?sol=qms#solutions" data-i18n="mega.sol.m11">Thị giác máy (AI Vision QC)</a></li>
               </ul>
             </div>
-
             <div class="nx-axis-pane" data-axis-pane="sol-ind">
               <div class="nx-axis-pane-header">
-                <h3>Giải pháp theo ngành công nghiệp</h3>
-                <p>Áp dụng quy trình vận hành, truy xuất và hồ sơ audit theo đặc thù từng ngành</p>
+                <h3 data-i18n="mega.sol.ind_title">Giải pháp theo ngành công nghiệp</h3>
+                <p data-i18n="mega.sol.ind_desc">Áp dụng quy trình vận hành, truy xuất và hồ sơ audit theo đặc thù từng ngành</p>
               </div>
               <ul class="nx-axis-cats">
-                <li><a href="index.html?filter=electronics#cases">Điện tử & Lắp ráp SMT</a></li>
-                <li><a href="index.html?filter=electronics#cases">Cơ khí chính xác & Ô tô</a></li>
-                <li><a href="index.html?filter=fnb#cases">Thực phẩm & Đồ uống (F&B)</a></li>
-                <li><a href="index.html?filter=fnb#cases">Nông thủy sản xuất khẩu</a></li>
-                <li><a href="index.html?filter=pharma#cases">Dược phẩm & Y tế GMP</a></li>
-                <li><a href="index.html?filter=pharma#cases">Mỹ phẩm & Hóa mỹ phẩm</a></li>
-                <li><a href="index.html#cases">Bao bì, Nhựa & Ép phun</a></li>
-                <li><a href="index.html#cases">Dệt may & Da giày</a></li>
+                <li><a href="index.html?filter=electronics#cases" data-i18n="mega.sol.i1">Điện tử &amp; Lắp ráp SMT</a></li>
+                <li><a href="index.html?filter=electronics#cases" data-i18n="mega.sol.i2">Cơ khí chính xác &amp; Ô tô</a></li>
+                <li><a href="index.html?filter=fnb#cases" data-i18n="mega.sol.i3">Thực phẩm &amp; Đồ uống (F&amp;B)</a></li>
+                <li><a href="index.html?filter=fnb#cases" data-i18n="mega.sol.i4">Nông thủy sản xuất khẩu</a></li>
+                <li><a href="index.html?filter=pharma#cases" data-i18n="mega.sol.i5">Dược phẩm &amp; Y tế GMP</a></li>
+                <li><a href="index.html?filter=pharma#cases" data-i18n="mega.sol.i6">Mỹ phẩm &amp; Hóa mỹ phẩm</a></li>
+                <li><a href="index.html#cases" data-i18n="mega.sol.i7">Bao bì, Nhựa &amp; Ép phun</a></li>
+                <li><a href="index.html#cases" data-i18n="mega.sol.i8">Dệt may &amp; Da giày</a></li>
               </ul>
             </div>
-
             <div class="nx-axis-bottom">
               <a href="index.html?modal=survey#contact" class="nx-axis-spot">
                 <div class="nx-axis-spot-thumb"><img src="assets/images/card-digital-ops.jpg" alt="Khảo sát miễn phí" /></div>
-                <div><strong>Khảo sát nhà máy miễn phí</strong><span>Đánh giá 1 ngày tại xưởng & nhận lộ trình ROI chi tiết</span></div>
+                <div><strong data-i18n="mega.sol.s1_title">Khảo sát nhà máy miễn phí</strong><span data-i18n="mega.sol.s1_desc">Đánh giá 1 ngày tại xưởng &amp; nhận lộ trình ROI chi tiết</span></div>
               </a>
-              <a href="index.html#platform" class="nx-axis-spot">
-                <div class="nx-axis-spot-thumb"><img src="assets/images/hero-smart-factory.jpg" alt="Kiến trúc ISA-95" /></div>
-                <div><strong>Kiến trúc chuẩn ISA-95</strong><span>Kết nối trực tiếp dữ liệu từ PLC, cảm biến lên phần mềm ERP</span></div>
+              <a href="#partner-strip-section" class="nx-axis-spot">
+                <div class="nx-axis-spot-thumb"><img src="assets/images/hero-smart-factory.jpg" alt="Hệ sinh thái 7 Đối tác" /></div>
+                <div><strong data-i18n="mega.sol.s2_title">Hệ sinh thái 7 Đối tác</strong><span data-i18n="mega.sol.s2_desc">Advantech, Cognex, Honeywell, TSC, Siemens, Schneider &amp; ABB</span></div>
               </a>
               <a href="index.html#cases" class="nx-axis-spot">
                 <div class="nx-axis-spot-thumb"><img src="assets/images/card-traceability.jpg" alt="Dự án thực tế" /></div>
-                <div><strong>Kết quả thực tế tại VN</strong><span>Tăng 18% OEE và truy xuất lô hàng dưới 30 giây</span></div>
+                <div><strong data-i18n="mega.sol.s3_title">Kết quả thực tế tại VN</strong><span data-i18n="mega.sol.s3_desc">Tăng 18% OEE và truy xuất lô hàng dưới 30 giây</span></div>
               </a>
             </div>
           </div>
@@ -1003,603 +912,787 @@
       </div>
     </div>
 
-    <!-- MOBILE NAV DRAWER (< 1000px) -->
+    <!-- MOBILE NAV DRAWER (< 1000px) — Mobile <= Desktop parity -->
     <nav class="nx-mobile-nav" id="mobile-nav-panel" aria-label="Menu điều hướng di động">
       <div class="nx-mob-inner">
         <div class="nx-mob-group">
           <button type="button" class="nx-mob-trigger" aria-expanded="false" aria-controls="mob-solutions-sub">
-            <span>Giải pháp</span>
+            <span data-i18n="nav.solutions">Giải pháp</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <div class="nx-mob-sub" id="mob-solutions-sub">
-            <div class="nx-mob-sub-title">Giải pháp theo phân hệ</div>
+            <div class="nx-mob-sub-title" data-i18n="mega.sol.tab_mod">Giải pháp theo phân hệ</div>
             <ul>
-              <li><a href="index.html?sol=mes#solutions">MES: Điều hành sản xuất</a></li>
-              <li><a href="index.html?sol=trace#solutions">Truy xuất nguồn gốc GS1</a></li>
-              <li><a href="index.html?sol=oee#solutions">Giám sát máy &amp; OEE (IIoT)</a></li>
-              <li><a href="index.html?sol=qms#solutions">Quản lý chất lượng (QMS / SPC)</a></li>
-              <li><a href="index.html?sol=wms#solutions">Kho thông minh &amp; Intralogistics</a></li>
-              <li><a href="index.html?sol=ems#solutions">Quản lý năng lượng (EMS)</a></li>
-              <li><a href="index.html?sol=cmms#solutions">Bảo trì thiết bị (CMMS)</a></li>
-              <li><a href="index.html?sol=cmms#solutions">Số hóa biểu mẫu (Paperless)</a></li>
-              <li><a href="index.html#platform">Tích hợp hai chiều ERP ⇄ MES</a></li>
+              <li><a href="index.html?sol=mes#solutions" data-i18n="mega.sol.m1">MES: Điều hành sản xuất</a></li>
+              <li><a href="index.html?sol=trace#solutions" data-i18n="mega.sol.m2">Truy xuất nguồn gốc GS1</a></li>
+              <li><a href="index.html?sol=oee#solutions" data-i18n="mega.sol.m3">Giám sát máy &amp; OEE (IIoT)</a></li>
+              <li><a href="index.html?sol=qms#solutions" data-i18n="mega.sol.m4">Quản lý chất lượng (QMS / SPC)</a></li>
+              <li><a href="index.html?sol=wms#solutions" data-i18n="mega.sol.m5">Kho thông minh &amp; Intralogistics</a></li>
+              <li><a href="index.html?sol=ems#solutions" data-i18n="mega.sol.m6">Quản lý năng lượng (EMS)</a></li>
+              <li><a href="index.html?sol=cmms#solutions" data-i18n="mega.sol.m7">Bảo trì thiết bị (CMMS)</a></li>
             </ul>
-            <a href="index.html#roadmap" class="nx-mob-all">Lộ trình triển khai 5 bước →</a>
           </div>
         </div>
 
         <div class="nx-mob-group">
           <button type="button" class="nx-mob-trigger is-current-page" aria-expanded="false" aria-controls="mob-products-sub">
-            <span>Sản phẩm</span>
+            <span data-i18n="nav.products">Sản phẩm</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <div class="nx-mob-sub" id="mob-products-sub">
-            <div class="nx-mob-sub-title">Danh mục sản phẩm</div>
+            <div class="nx-mob-sub-title" data-i18n="mega.prod.tab_cat">Danh mục sản phẩm</div>
             <ul>
-              <li><a href="#cat-edge">Bộ thu thập dữ liệu IIoT &amp; Edge</a></li>
-              <li><a href="#cat-scanner">Máy quét mã vạch &amp; PDA</a></li>
-              <li><a href="#cat-vision">Thị giác máy (AI Vision)</a></li>
-              <li><a href="#cat-hmi">Màn hình công nghiệp &amp; Panel PC</a></li>
-              <li><a href="#cat-printer">Máy in nhãn mã vạch GS1</a></li>
-              <li><a href="#cat-scale">Cân điện tử &amp; Đo lường</a></li>
-              <li><a href="#cat-andon">Hệ thống hiển thị &amp; Đèn Andon</a></li>
-              <li><a href="#cat-rfid">Thiết bị đọc &amp; Thẻ RFID</a></li>
-              <li><a href="#cat-network">Thiết bị mạng &amp; Switch công nghiệp</a></li>
-              <li><a href="#cat-mes-sw">Phần mềm MES &amp; Điều hành</a></li>
-              <li><a href="#cat-sensor">Cảm biến &amp; Đồng hồ năng lượng</a></li>
-              <li><a href="#cat-accessories">Phụ kiện &amp; Tủ rack công nghiệp</a></li>
+              <li><a href="#catalog" data-cat-jump="software" data-i18n="mega.prod.c1">Phần mềm DFS Smart Factory</a></li>
+              <li><a href="#catalog" data-cat-jump="edge" data-i18n="mega.prod.c2">Edge Computing &amp; IIoT Gateway</a></li>
+              <li><a href="#catalog" data-cat-jump="panel" data-i18n="mega.prod.c3">Màn hình công nghiệp &amp; Panel PC</a></li>
+              <li><a href="#catalog" data-cat-jump="vision" data-i18n="mega.prod.c4">Thị giác máy AI Vision &amp; Đọc mã DPM</a></li>
+              <li><a href="#catalog" data-cat-jump="aidc" data-i18n="mega.prod.c5">Máy quét mã vạch, PDA &amp; UHF RFID</a></li>
+              <li><a href="#catalog" data-cat-jump="printer" data-i18n="mega.prod.c6">Máy in nhãn công nghiệp chuẩn GS1</a></li>
+              <li><a href="#catalog" data-cat-jump="energy" data-i18n="mega.prod.c7">Đồng hồ năng lượng EMS, Cảm biến &amp; Mạng OT</a></li>
             </ul>
-            <a href="#new-products" class="nx-mob-all">Sản phẩm mới ra mắt →</a>
+            <a href="#bundles" class="nx-mob-all">Xem Combo Giải pháp ghép sẵn →</a>
           </div>
         </div>
 
-        <a href="index.html#platform" class="nx-mob-link">Nền tảng</a>
-        <a href="index.html#cases" class="nx-mob-link">Dự án</a>
-        <a href="index.html#roadmap" class="nx-mob-link">Triển khai</a>
-        <a href="index.html#about" class="nx-mob-link">Về chúng tôi</a>
+        <a href="#partner-strip-section" class="nx-mob-link">Đối tác</a>
+        <a href="index.html#cases" class="nx-mob-link" data-i18n="nav.cases">Dự án</a>
+        <a href="index.html#about" class="nx-mob-link" data-i18n="nav.about">Về chúng tôi</a>
       </div>
     </nav>
   </header>
 
-  <!-- SECTION A: TWO-TIER PRODUCT HERO -->
-  <section class="ac-banner">
-    <img src="assets/images/hero-smart-factory.jpg" alt="Thiết bị công nghiệp và phần mềm sản xuất DFS" class="ac-banner-bg" />
-    <div class="ac-banner-overlay"></div>
-    <div class="nx-container" style="width: 100%;">
-      <div class="ac-banner-content">
-        <p class="ac-banner-selling">Thiết bị và Phần mềm cho <em>dây chuyền</em> nhà máy thông minh</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="ac-intro">
+  <!-- COMPACT TURNKEY SI HERO -->
+  <section class="dfs-cat-hero" id="hero-catalog">
     <div class="nx-container">
-      <h1>Sản phẩm</h1>
-      <p class="ac-preamble">
-        Danh mục thiết bị công nghiệp chuẩn mở và phần mềm của DFS dùng cho thu thập dữ liệu IIoT, điều hành sản xuất MES, kiểm soát chất lượng, truy xuất nguồn gốc GS1 và bảng hiển thị Andon tại xưởng.
-      </p>
-    </div>
-  </section>
-
-  <!-- SECTION B: 12 PRODUCT CATEGORIES -->
-  <section class="ac-section" id="product-categories">
-    <div class="nx-container">
-      <h2 class="ac-collection-title">
-        <strong>Danh mục sản phẩm</strong>
-        <span>13 nhóm sản phẩm & thiết bị công nghiệp</span>
-      </h2>
-
-      <div class="ac-deck-grid">
-        <!-- 1 -->
-        <a href="#new-products" class="ac-deck-card" id="cat-edge" data-quote-item="Danh mục: Bộ thu thập dữ liệu IIoT & Edge Gateway">
-          <div class="ac-deck-media">
-            <img src="assets/images/hero-smart-factory.jpg" alt="IIoT Edge Gateway" loading="lazy" />
-            <div class="ac-deck-icon">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="6" y1="10" x2="6" y2="14"></line><line x1="10" y1="10" x2="10" y2="14"></line><circle cx="17" cy="12" r="2"></circle></svg>
-            </div>
-            <span class="ac-deck-count">8 sản phẩm</span>
-          </div>
-          <div class="ac-deck-body">
-            <h3>Bộ thu thập dữ liệu IIoT & Edge</h3>
-            <p>Kết nối đa giao thức PLC (OPC UA, Modbus, S7) và bộ đếm xung I/O cho máy cơ đời cũ.</p>
-          </div>
-        </a>
-
-        <!-- 2 -->
-        <a href="#new-products" class="ac-deck-card" id="cat-hmi" data-quote-item="Danh mục: Màn hình công nghiệp & Panel PC">
-          <div class="ac-deck-media">
-            <img src="assets/images/card-digital-ops.jpg" alt="Màn hình công nghiệp Panel PC" loading="lazy" />
-            <div class="ac-deck-icon">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-            </div>
-            <span class="ac-deck-count">6 sản phẩm</span>
-          </div>
-          <div class="ac-deck-body">
-            <h3>Màn hình công nghiệp & Panel PC</h3>
-            <p>Trạm thao tác cảm ứng chuẩn IP65 tại chuyền hiển thị hướng dẫn công việc điện tử (eWI).</p>
-          </div>
-        </a>
-
-        <!-- 3 -->
-        <a href="#new-products" class="ac-deck-card" id="cat-andon" data-quote-item="Danh mục: Hệ thống hiển thị & Đèn Andon">
-          <div class="ac-deck-media">
-            <img src="assets/images/card-mes-assembly.jpg" alt="Hệ thống hiển thị Andon" loading="lazy" />
-            <div class="ac-deck-icon">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="14" rx="2"></rect><line x1="9" y1="7" x2="15" y2="7"></line><line x1="9" y1="11" x2="15" y2="11"></line><line x1="12" y1="16" x2="12" y2="22"></line><line x1="8" y1="22" x2="16" y2="22"></line></svg>
-            </div>
-            <span class="ac-deck-count">9 sản phẩm</span>
-          </div>
-          <div class="ac-deck-body">
-            <h3>Hệ thống hiển thị & Đèn Andon</h3>
-            <p>Bảng LED/TV giám sát năng suất đầu chuyền, đèn tháp không dây và hộp nút gọi hỗ trợ.</p>
-          </div>
-        </a>
-
-        <!-- 4 -->
-        <a href="#new-products" class="ac-deck-card" id="cat-mes-sw" data-quote-item="Danh mục: Phần mềm điều hành sản xuất (MES)">
-          <div class="ac-deck-media">
-            <img src="assets/images/hero-smart-factory.jpg" alt="Phần mềm điều hành sản xuất" loading="lazy" />
-            <div class="ac-deck-icon">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg>
-            </div>
-            <span class="ac-deck-count">6 mô-đun</span>
-          </div>
-          <div class="ac-deck-body">
-            <h3>Phần mềm điều hành sản xuất</h3>
-            <p>Các gói bản quyền DFS MES, Traceability GS1, OEE, QMS, WMS và CMMS linh hoạt.</p>
-          </div>
-        </a>
-
-        <!-- 5 -->
-        <a href="#new-products" class="ac-deck-card" id="cat-scanner" data-quote-item="Danh mục: Máy quét mã vạch & PDA kiểm kho">
-          <div class="ac-deck-media">
-            <img src="assets/images/card-traceability.jpg" alt="Máy quét mã vạch & PDA" loading="lazy" />
-            <div class="ac-deck-icon">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"></rect><line x1="10" y1="18" x2="14" y2="18"></line><path d="M9 6h6v5H9z"></path></svg>
-            </div>
-            <span class="ac-deck-count">11 sản phẩm</span>
-          </div>
-          <div class="ac-deck-body">
-            <h3>Máy quét mã vạch & PDA</h3>
-            <p>Thiết bị kiểm kho Android IP67, súng quét 2D không dây và đầu đọc cố định trên băng tải.</p>
-          </div>
-        </a>
-
-        <!-- 6 -->
-        <a href="#new-products" class="ac-deck-card" id="cat-printer" data-quote-item="Danh mục: Máy in nhãn mã vạch GS1">
-          <div class="ac-deck-media">
-            <img src="assets/images/card-traceability.jpg" alt="Máy in nhãn mã vạch GS1" loading="lazy" />
-            <div class="ac-deck-icon">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-            </div>
-            <span class="ac-deck-count">7 sản phẩm</span>
-          </div>
-          <div class="ac-deck-body">
-            <h3>Máy in nhãn mã vạch GS1</h3>
-            <p>Máy in tem công nghiệp tốc độ cao 300/600 DPI và hệ thống in – dán nhãn Pallet tự động.</p>
-          </div>
-        </a>
-
-        <!-- 7 -->
-        <a href="#new-products" class="ac-deck-card" id="cat-rfid" data-quote-item="Danh mục: Thiết bị đọc & Thẻ RFID">
-          <div class="ac-deck-media">
-            <img src="assets/images/card-mes-assembly.jpg" alt="Thiết bị RFID" loading="lazy" />
-            <div class="ac-deck-icon">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12a10 10 0 0 1 20 0"></path><path d="M5 12a7 7 0 0 1 14 0"></path><path d="M8 12a4 4 0 0 1 8 0"></path><circle cx="12" cy="12" r="1"></circle></svg>
-            </div>
-            <span class="ac-deck-count">8 sản phẩm</span>
-          </div>
-          <div class="ac-deck-body">
-            <h3>Thiết bị đọc & Thẻ RFID</h3>
-            <p>Cổng đọc UHF RFID cửa kho, ăng-ten công nghiệp và thẻ gắn khuôn/xe đẩy WIP chịu nhiệt.</p>
-          </div>
-        </a>
-
-        <!-- 8 -->
-        <a href="#new-products" class="ac-deck-card" id="cat-sensor" data-quote-item="Danh mục: Cảm biến & Đồng hồ năng lượng">
-          <div class="ac-deck-media">
-            <img src="assets/images/hero-smart-factory.jpg" alt="Cảm biến công nghiệp" loading="lazy" />
-            <div class="ac-deck-icon">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-            </div>
-            <span class="ac-deck-count">10 sản phẩm</span>
-          </div>
-          <div class="ac-deck-body">
-            <h3>Cảm biến & Đồng hồ năng lượng</h3>
-            <p>Đồng hồ đo điện 3 pha thông minh, cảm biến rung động, nhiệt ẩm phòng sạch và lưu lượng.</p>
-          </div>
-        </a>
-
-        <!-- 9 -->
-        <a href="#new-products" class="ac-deck-card" id="cat-vision" data-quote-item="Danh mục: Hệ thống thị giác máy (AI Vision)">
-          <div class="ac-deck-media">
-            <img src="assets/images/card-mes-assembly.jpg" alt="AI Machine Vision" loading="lazy" />
-            <div class="ac-deck-icon">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path></svg>
-            </div>
-            <span class="ac-deck-count">5 sản phẩm</span>
-          </div>
-          <div class="ac-deck-body">
-            <h3>Hệ thống thị giác máy (AI Vision)</h3>
-            <p>Camera công nghiệp kiểm tra ngoại quan tự động, phát hiện lỗi lắp ráp, thiếu linh kiện và OCR.</p>
-          </div>
-        </a>
-
-        <!-- 10 -->
-        <a href="#new-products" class="ac-deck-card" id="cat-scale" data-quote-item="Danh mục: Cân điện tử & Đo lường">
-          <div class="ac-deck-media">
-            <img src="assets/images/card-digital-ops.jpg" alt="Cân điện tử công nghiệp" loading="lazy" />
-            <div class="ac-deck-icon">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M3 14h6l-3 6-3-6zM15 14h6l-3 6-3-6z"></path></svg>
-            </div>
-            <span class="ac-deck-count">6 sản phẩm</span>
-          </div>
-          <div class="ac-deck-body">
-            <h3>Cân điện tử & Đo lường</h3>
-            <p>Cân bàn, cân sàn Inox IP68 tích hợp RS-232/TCP truyền trực tiếp khối lượng vào lệnh MES.</p>
-          </div>
-        </a>
-
-        <!-- 11 -->
-        <a href="#new-products" class="ac-deck-card" id="cat-network" data-quote-item="Danh mục: Thiết bị mạng & Switch công nghiệp">
-          <div class="ac-deck-media">
-            <img src="assets/images/hero-smart-factory.jpg" alt="Switch công nghiệp" loading="lazy" />
-            <div class="ac-deck-icon">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-            </div>
-            <span class="ac-deck-count">7 sản phẩm</span>
-          </div>
-          <div class="ac-deck-body">
-            <h3>Thiết bị mạng & Switch công nghiệp</h3>
-            <p>Switch PoE gắn DIN-rail, bộ phát Wi-Fi công nghiệp Roaming và tường lửa bảo mật OT/IT.</p>
-          </div>
-        </a>
-
-        <!-- 12 -->
-        <a href="#new-products" class="ac-deck-card" id="cat-accessories" data-quote-item="Danh mục: Phụ kiện & Tủ rack công nghiệp">
-          <div class="ac-deck-media">
-            <img src="assets/images/card-traceability.jpg" alt="Phụ kiện công nghiệp" loading="lazy" />
-            <div class="ac-deck-icon">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
-            </div>
-            <span class="ac-deck-count">15+ phụ kiện</span>
-          </div>
-          <div class="ac-deck-body">
-            <h3>Phụ kiện & Tủ rack công nghiệp</h3>
-            <p>Mọi phụ kiện cần thiết để hoàn thiện hệ thống: tay đỡ VESA, cáp M12, nguồn 24VDC và tem nhãn.</p>
-          </div>
-        </a>
-
-        <!-- 13 -->
-        <a href="#new-products" class="ac-deck-card" id="cat-robot" data-quote-item="Danh mục: ROBOT / COBOT / AMR">
-          <div class="ac-deck-media">
-            <img src="assets/images/card-mes-assembly.jpg" alt="Robot cộng tác Techman Cobot, Delta Robot và xe tự hành AMR" loading="lazy" />
-            <div class="ac-deck-icon">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20h14"></path><path d="M8 20v-4l4-6 4 2 2-5"></path><circle cx="12" cy="10" r="1.5"></circle><circle cx="18" cy="7" r="1.5"></circle><path d="M18 8.5v2.5l-1.5 1.5M18 11l1.5 1.5"></path></svg>
-            </div>
-            <span class="ac-deck-count">Cobot · AMR</span>
-          </div>
-          <div class="ac-deck-body">
-            <h3>ROBOT / COBOT / AMR</h3>
-            <p>Techman Cobot tích hợp AI Vision, Delta Robot tốc độ cao và xe tự hành AMR đồng bộ trực tiếp với MES &amp; WMS.</p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION C: CROSS-CATEGORY COLLECTIONS -->
-  <section class="ac-section" id="cross-category-collections" style="padding-top: 1rem;">
-    <div class="nx-container">
-      <div class="ac-center-header">
-        <h2>Gói thiết bị theo khu vực</h2>
-        <p>Các bộ thiết bị ghép sẵn từ nhiều nhóm sản phẩm để lắp đặt nhanh theo từng môi trường sản xuất.</p>
-      </div>
-
-      <div class="ac-spotlights-grid">
-        <article class="ac-spot-card">
-          <div class="ac-spot-media">
-            <img src="assets/images/card-digital-ops.jpg" alt="Thiết bị chuẩn phòng sạch GMP và chống cháy nổ" loading="lazy" />
-          </div>
-          <div class="ac-spot-body">
-            <h3>Trạm phòng sạch & Chống cháy nổ (GMP / ATEX)</h3>
-            <p>Trọn bộ Panel PC Inox 316L IP69K, cân điện tử và máy quét kháng khuẩn đạt chuẩn dược phẩm GMP, thực phẩm và hóa chất.</p>
-            <button type="button" class="ac-link-cta" data-quote-item="Bộ giải pháp Trạm phòng sạch & Chống cháy nổ (GMP / ATEX)">XEM CHI TIẾT</button>
-          </div>
-        </article>
-
-        <article class="ac-spot-card">
-          <div class="ac-spot-media">
-            <img src="assets/images/card-traceability.jpg" alt="Thiết bị gắn xe nâng kho vận" loading="lazy" />
-          </div>
-          <div class="ac-spot-body">
-            <h3>Thiết bị gắn xe nâng & Kho vận (Onboard)</h3>
-            <p>Máy tính cảm ứng chống rung chuẩn MIL-STD-810G gắn trên xe nâng, đầu đọc mã vạch tầm xa 15m và bộ nguồn DC-DC ổn áp.</p>
-            <button type="button" class="ac-link-cta" data-quote-item="Bộ giải pháp Thiết bị gắn xe nâng & Kho vận (Onboard)">XEM CHI TIẾT</button>
-          </div>
-        </article>
-
-        <article class="ac-spot-card">
-          <div class="ac-spot-media">
-            <img src="assets/images/card-mes-assembly.jpg" alt="Gói nâng cấp máy cơ đời cũ" loading="lazy" />
-          </div>
-          <div class="ac-spot-body">
-            <h3>Gói nâng cấp máy cơ đời cũ (Legacy Retrofit)</h3>
-            <p>Kết hợp cảm biến đếm sản phẩm, mô-đun Remote I/O, đồng hồ dòng điện CT và EdgeBox để kết nối máy cơ đời cũ vào hệ thống MES.</p>
-            <button type="button" class="ac-link-cta" data-quote-item="Bộ giải pháp Nâng cấp máy cơ đời cũ (Legacy Retrofit)">XEM CHI TIẾT</button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION D: NEW PRODUCTS / LATEST LAUNCHES -->
-  <section class="ac-section--gray" id="new-products">
-    <div class="nx-container">
-      <div class="ac-center-header">
-        <h2>Sản phẩm mới</h2>
-        <p>Các mẫu thiết bị phần cứng IIoT và phiên bản phần mềm mới cập nhật của DFS.</p>
-      </div>
-
-      <h3 class="ac-collection-title">
-        <strong>Sản phẩm vừa ra mắt</strong>
-        <span>Nhấp vào sản phẩm để nhận Datasheet & Báo giá</span>
-      </h3>
-
-      <div class="ac-single-grid">
-        <!-- Item 1 -->
-        <div class="ac-single-card" data-quote-item="DFS EdgeBox X2 AI Gateway (DFS-HW-GW220)">
-          <span class="ac-badge-new">NEW</span>
-          <div class="ac-single-media">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="6" y1="10" x2="6" y2="14"></line><line x1="10" y1="10" x2="10" y2="14"></line><circle cx="17" cy="12" r="2"></circle></svg>
-            <span class="ac-single-sku">DFS-HW-GW220</span>
-          </div>
-          <h3>DFS EdgeBox X2 AI Gateway</h3>
-          <p>Bộ thu thập dữ liệu PLC tích hợp NPU 6 TOPS, bộ đệm SQLite WAL 60 ngày và 5G/Wi-Fi 6.</p>
-          <div class="ac-single-meta"><span>OPC UA · S7 · Modbus</span><span>Báo giá →</span></div>
+      <div class="dfs-cat-hero-grid">
+        <div>
+          <div class="nx-eyebrow"><span class="nx-eyebrow-tip">CATALOG</span><span>TURNKEY SMART FACTORY SI · 7 ĐỐI TÁC CHÍNH HÃNG</span></div>
+          <h1>Phần mềm DFS &amp; <span class="hl">Thiết bị Công nghiệp Chuẩn hóa</span></h1>
+          <p>
+            Hệ sinh thái đồng bộ gồm 5 phân hệ phần mềm DFS kết hợp model phần cứng chính hãng đã kiểm chứng tích hợp tại xưởng — tra cứu nhanh thông số, Datasheet gốc và lập danh sách báo giá dự án (RFQ).
+          </p>
         </div>
-
-        <!-- Item 2 -->
-        <div class="ac-single-card" data-quote-item="DFS PanelPC P15-Pro IP66 (DFS-HW-PPC15P)">
-          <span class="ac-badge-new">NEW</span>
-          <div class="ac-single-media">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-            <span class="ac-single-sku">DFS-HW-PPC15P</span>
-          </div>
-          <h3>DFS PanelPC P15-Pro IP66</h3>
-          <p>Màn hình cảm ứng công nghiệp 15.6" FHD viền mỏng, tích hợp sẵn đầu đọc thẻ nhân viên NFC/RFID.</p>
-          <div class="ac-single-meta"><span>Core i5 · 16GB · IP66</span><span>Báo giá →</span></div>
-        </div>
-
-        <!-- Item 3 -->
-        <div class="ac-single-card" data-quote-item="DFS SmartPDA H65 5G Scanner (DFS-HW-PDA65)">
-          <span class="ac-badge-new">NEW</span>
-          <div class="ac-single-media">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2"></rect><line x1="10" y1="18" x2="14" y2="18"></line><path d="M9 6h6v5H9z"></path></svg>
-            <span class="ac-single-sku">DFS-HW-PDA65</span>
-          </div>
-          <h3>DFS SmartPDA H65 2D/DPM</h3>
-          <p>Thiết bị kiểm kho Android 14 siêu bền IP67, đọc mã DataMatrix khắc laser và mã GS1 tốc độ cao.</p>
-          <div class="ac-single-meta"><span>Pin 6000mAh · IP67</span><span>Báo giá →</span></div>
-        </div>
-
-        <!-- Item 4 -->
-        <div class="ac-single-card" data-quote-item="DFS VisionCam V800 DPM/OCR (DFS-HW-VSN80)">
-          <span class="ac-badge-new">NEW</span>
-          <div class="ac-single-media">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path></svg>
-            <span class="ac-single-sku">DFS-HW-VSN80</span>
-          </div>
-          <h3>DFS VisionCam V800 AI</h3>
-          <p>Camera thông minh đọc mã vạch băng tải 60 sản phẩm/giây kết hợp kiểm tra lỗi nhãn dán và hạn dùng OCR.</p>
-          <div class="ac-single-meta"><span>PROFINET · EtherNet/IP</span><span>Báo giá →</span></div>
-        </div>
-
-        <!-- Item 5 -->
-        <div class="ac-single-card" data-quote-item="DFS AndonTower W4 LoRa (DFS-HW-TLW04)">
-          <span class="ac-badge-new">NEW</span>
-          <div class="ac-single-media">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="14" rx="2"></rect><line x1="9" y1="7" x2="15" y2="7"></line><line x1="9" y1="11" x2="15" y2="11"></line><line x1="12" y1="16" x2="12" y2="22"></line><line x1="8" y1="22" x2="16" y2="22"></line></svg>
-            <span class="ac-single-sku">DFS-HW-TLW04</span>
-          </div>
-          <h3>DFS AndonTower W4 LoRa</h3>
-          <p>Đèn tháp LED 4 tầng tích hợp truyền thông không dây Sub-1GHz và hộp 4 nút gọi hỗ trợ tại trạm.</p>
-          <div class="ac-single-meta"><span>Phủ sóng 500m · 85dB</span><span>Báo giá →</span></div>
-        </div>
-
-        <!-- Item 6 -->
-        <div class="ac-single-card" data-quote-item="DFS LabelPrint Z600 GS1 (DFS-HW-PRT600)">
-          <span class="ac-badge-new">NEW</span>
-          <div class="ac-single-media">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-            <span class="ac-single-sku">DFS-HW-PRT600</span>
-          </div>
-          <h3>DFS LabelPrint Z600 GS1</h3>
-          <p>Máy in nhãn công nghiệp 600 DPI khung kim loại nguyên khối chuyên in tem vi mạch PCB và nhãn SSCC.</p>
-          <div class="ac-single-meta"><span>600 DPI · ZPL II / LAN</span><span>Báo giá →</span></div>
-        </div>
-
-        <!-- Item 7 -->
-        <div class="ac-single-card" data-quote-item="DFS PowerMeter PM-3P ESG (DFS-HW-PM3P)">
-          <span class="ac-badge-new">NEW</span>
-          <div class="ac-single-media">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-            <span class="ac-single-sku">DFS-HW-PM3P</span>
-          </div>
-          <h3>DFS PowerMeter PM-3P</h3>
-          <p>Đồng hồ đo điện năng 3 pha kèm 3 biến dòng CT kẹp mở, tính toán định mức kWh/sản phẩm và phát thải CO₂.</p>
-          <div class="ac-single-meta"><span>Modbus RTU · MQTT</span><span>Báo giá →</span></div>
-        </div>
-
-        <!-- Item 8 -->
-        <div class="ac-single-card" data-quote-item="DFS MES & Trace Suite v4.2 (DFS-SW-MES42)">
-          <span class="ac-badge-new">NEW</span>
-          <div class="ac-single-media">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg>
-            <span class="ac-single-sku">DFS-SW-MES42</span>
-          </div>
-          <h3>DFS MES & Trace Suite v4.2</h3>
-          <p>Phiên bản phần mềm hợp nhất điều hành sản xuất, phả hệ lô GS1 và kiểm soát SPC thời gian thực.</p>
-          <div class="ac-single-meta"><span>ISA-95 · 21 CFR Part 11</span><span>Báo giá →</span></div>
+        <div class="dfs-cat-hero-actions">
+          <a href="#catalog" class="nx-btn nx-btn--primary">Duyệt danh mục thiết bị</a>
+          <a href="#bundles" class="nx-btn nx-btn--ghost-light">Xem Combo ghép sẵn</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION E: RELATED RESOURCES -->
-  <section class="ac-section" id="related-resources" style="padding-top: 4.5rem;">
+  <!-- DYNAMIC 7-PARTNER STRIP -->
+  <section class="dfs-partner-strip-wrap" id="partner-strip-section" aria-label="Đối tác phần cứng chiến lược">
     <div class="nx-container">
-      <div class="ac-center-header">
-        <h2>Tài nguyên liên quan</h2>
-        <p>Các nhóm giải pháp và dự án đã triển khai của DFS</p>
+      <div class="dfs-partner-strip-head">
+        <span class="dfs-partner-strip-label">Hệ sinh thái Hãng Đối tác Chính hãng</span>
+        <span class="dfs-partner-strip-hint">Bấm vào hãng để lọc nhanh thiết bị đi kèm Phần mềm DFS</span>
+      </div>
+      <div class="dfs-partner-strip" id="partner-strip-grid"></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE MULTI-DIMENSIONAL CATALOG -->
+  <section class="nx-section" id="catalog">
+    <div class="nx-container">
+      <div class="nx-section-header">
+        <span class="nx-kicker">Danh mục kỹ thuật</span>
+        <h2>Tra cứu Phần mềm &amp; Thiết bị theo Hãng &amp; Nhóm</h2>
+        <p>Sử dụng model thực tế của hãng kèm tài liệu Datasheet gốc không cần đăng ký trước. Thêm trực tiếp các mã cần quan tâm vào Giỏ báo giá RFQ.</p>
       </div>
 
-      <div class="ac-editorial-grid">
-        <article class="ac-editorial-item">
-          <div class="ac-editorial-media">
-            <img src="assets/images/hero-smart-factory.jpg" alt="Giải pháp theo công nghệ" loading="lazy" />
+      <div class="dfs-filter-panel" aria-label="Bộ lọc danh mục sản phẩm">
+        <div class="dfs-filter-row">
+          <span class="dfs-filter-label">1. Lọc theo Hãng / Nền tảng</span>
+          <div class="dfs-chip-group" id="filter-brands"></div>
+        </div>
+        <div class="dfs-filter-row">
+          <span class="dfs-filter-label">2. Lọc theo Nhóm thiết bị &amp; Phần mềm</span>
+          <div class="dfs-chip-group" id="filter-categories"></div>
+        </div>
+        <div class="dfs-search-bar-row">
+          <div class="dfs-search-input-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" class="dfs-search-input" id="catalog-search" placeholder="Tìm nhanh mã model (vd: M4M 30, UNO-2484G, MH241T, DataMan...)" aria-label="Tìm kiếm sản phẩm theo mã hoặc tên" />
           </div>
-          <h3>Giải pháp theo công nghệ cốt lõi</h3>
-          <p>Kết nối thiết bị IIoT đa giao thức, đo OEE theo thời gian thực và quản lý phả hệ truy xuất nguồn gốc chuẩn GS1 trên cùng hệ thống.</p>
-          <a href="index.html#solutions" class="ac-link-cta">XEM THÊM</a>
-        </article>
+          <div class="dfs-filter-status">
+            <span id="catalog-count-label">Đang tải danh mục...</span>
+            <button type="button" class="dfs-reset-btn" id="btn-reset-filters">Xóa bộ lọc</button>
+          </div>
+        </div>
+      </div>
 
-        <article class="ac-editorial-item">
-          <div class="ac-editorial-media">
-            <img src="assets/images/card-traceability.jpg" alt="Giải pháp theo ngành sản xuất" loading="lazy" />
-          </div>
-          <h3>Giải pháp theo ngành công nghiệp</h3>
-          <p>Cấu hình triển khai theo quy trình thực tế của ngành Điện tử, Cơ khí, Thực phẩm xuất khẩu và Dược phẩm GMP.</p>
-          <a href="index.html#platform" class="ac-link-cta">XEM THÊM</a>
-        </article>
+      <div class="dfs-catalog-grid" id="catalog-grid" aria-live="polite"></div>
+    </div>
+  </section>
 
-        <article class="ac-editorial-item">
-          <div class="ac-editorial-media">
-            <img src="assets/images/card-mes-assembly.jpg" alt="Dự án triển khai thực tế" loading="lazy" />
-          </div>
-          <h3>Dự án triển khai thực tế</h3>
-          <p>Tham khảo các nhà máy tại Việt Nam đang dùng phần mềm và thiết bị DFS để tăng 18% OEE và truy xuất lô dưới 30 giây.</p>
-          <a href="index.html#cases" class="ac-link-cta">XEM THÊM</a>
-        </article>
+  <!-- TURNKEY BUNDLES SECTION -->
+  <section class="nx-section nx-section--alt" id="bundles">
+    <div class="nx-container">
+      <div class="nx-section-header">
+        <span class="nx-kicker">Giải pháp trọn gói (Turnkey Kits)</span>
+        <h2>Combo Phần mềm DFS + Thiết bị Đối tác ghép sẵn</h2>
+        <p>Cấu hình phần mềm và phần cứng đã được đội ngũ kỹ sư OT/IT DFS kiểm thử tương thích sẵn, rút ngắn thời gian thí điểm xuống 4–6 tuần. Bấm vào từng mã model để xem thông số chi tiết.</p>
+      </div>
+      <div class="dfs-bundles-grid" id="bundles-grid"></div>
+    </div>
+  </section>
+
+  <!-- PROJECT CONSULTATION CTA -->
+  <section class="nx-section" id="contact-cta">
+    <div class="nx-container">
+      <div class="nx-cta">
+        <div>
+          <h2>Cần lên cấu hình BOM Phần mềm &amp; Thiết bị theo dây chuyền?</h2>
+          <p>Gửi Giỏ RFQ hiện có hoặc đặt lịch kỹ sư DFS khảo sát 1 ngày miễn phí tại xưởng để nhận đề xuất kiến trúc, danh mục thiết bị chính hãng và ước tính chi phí.</p>
+        </div>
+        <div class="nx-cta-actions">
+          <button type="button" class="nx-btn nx-btn--primary" data-rfq-open>Mở Giỏ báo giá RFQ</button>
+          <a href="index.html?modal=survey#contact" class="nx-btn nx-btn--ghost-light">Đặt lịch khảo sát xưởng</a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="nx-footer">
+  <footer class="nx-footer" id="site-footer">
     <div class="nx-container">
       <div class="nx-footer-grid">
         <div>
-          <h4>Danh mục sản phẩm</h4>
+          <h4 data-i18n="footer.col1">Phần mềm &amp; Thiết bị</h4>
           <ul>
-            <li><a href="#cat-edge">IIoT & Edge Gateway</a></li>
-            <li><a href="#cat-hmi">Màn hình Panel PC</a></li>
-            <li><a href="#cat-andon">Hệ thống Andon</a></li>
-            <li><a href="#cat-scanner">Máy quét PDA & DPM</a></li>
-            <li><a href="#cat-printer">Máy in nhãn GS1</a></li>
+            <li><a href="Products.html?cat=software#catalog" data-cat-jump="software" data-i18n="footer.c1.l1">Phần mềm DFS MES / Trace / EMS</a></li>
+            <li><a href="Products.html?cat=edge#catalog" data-cat-jump="edge" data-i18n="footer.c1.l2">Edge Computing &amp; IIoT Gateway</a></li>
+            <li><a href="Products.html?cat=panel#catalog" data-cat-jump="panel" data-i18n="footer.c1.l3">Màn hình công nghiệp &amp; Panel PC</a></li>
+            <li><a href="Products.html?cat=vision#catalog" data-cat-jump="vision" data-i18n="footer.c1.l4">AI Vision, Máy quét PDA &amp; In GS1</a></li>
+            <li><a href="Products.html?cat=energy#catalog" data-cat-jump="energy" data-i18n="footer.c1.l5">Đồng hồ năng lượng EMS &amp; Mạng OT</a></li>
           </ul>
         </div>
         <div>
-          <h4>Giải pháp</h4>
+          <h4 data-i18n="footer.col2">Giải pháp &amp; Ngành</h4>
           <ul>
-            <li><a href="index.html?sol=mes#solutions">Hệ thống MES</a></li>
-            <li><a href="index.html?sol=trace#solutions">Truy xuất nguồn gốc</a></li>
-            <li><a href="index.html?sol=oee#solutions">Giám sát máy & OEE</a></li>
-            <li><a href="index.html?sol=qms#solutions">Quản lý chất lượng</a></li>
-            <li><a href="index.html?sol=ems#solutions">Quản lý năng lượng (EMS)</a></li>
+            <li><a href="index.html?sol=cmms#solutions" data-i18n="footer.c2.l1">Nhà máy không giấy tờ</a></li>
+            <li><a href="index.html?filter=electronics#cases" data-i18n="footer.c2.l2">Điện tử &amp; Cơ khí</a></li>
+            <li><a href="index.html?filter=fnb#cases" data-i18n="footer.c2.l3">Thực phẩm &amp; Đồ uống</a></li>
+            <li><a href="index.html?filter=pharma#cases" data-i18n="footer.c2.l4">Dược phẩm GMP</a></li>
+            <li><a href="index.html?sol=ems#solutions" data-i18n="footer.c2.l5">Quản lý năng lượng (EMS)</a></li>
+            <li><a href="#bundles" data-i18n="footer.c2.l6">Combo Phần mềm + Thiết bị</a></li>
           </ul>
         </div>
         <div>
-          <h4>Bộ sưu tập</h4>
+          <h4 data-i18n="footer.col3">Khám phá</h4>
           <ul>
-            <li><a href="#cross-category-collections">Trạm phòng sạch GMP</a></li>
-            <li><a href="#cross-category-collections">Thiết bị gắn xe nâng</a></li>
-            <li><a href="#cross-category-collections">Nâng cấp máy cơ cũ</a></li>
-            <li><a href="#new-products">Sản phẩm mới ra mắt</a></li>
+            <li><a href="index.html#cases" data-i18n="footer.c3.l1">Case study thực tế</a></li>
+            <li><a href="index.html?modal=demo#contact" data-i18n="footer.c3.l3">Đặt lịch Demo 1-1</a></li>
           </ul>
         </div>
         <div>
-          <h4>Công ty</h4>
+          <h4 data-i18n="footer.col4">Công ty &amp; Đối tác</h4>
           <ul>
-            <li><a href="index.html#about">Về DFS</a></li>
-            <li><a href="BrandSystem.html">Hệ thống nhận diện (Brand Guide)</a></li>
-            <li><a href="index.html#cases">Dự án tiêu biểu</a></li>
-            <li><a href="index.html#roadmap">Phương pháp triển khai</a></li>
+            <li><a href="index.html#about" data-i18n="footer.c4.l1">Về DFS</a></li>
+            <li><a href="BrandSystem.html" data-i18n="footer.c4.l2">Hệ thống nhận diện (Brand Guide)</a></li>
+            <li><a href="#partner-strip-section" data-i18n="footer.c4.l3">Hệ sinh thái 7 Đối tác</a></li>
+            <li><a href="#catalog" data-rfq-open data-i18n="footer.c4.l4">Mở Giỏ báo giá RFQ</a></li>
           </ul>
         </div>
         <div>
-          <h4>Liên hệ</h4>
+          <h4 data-i18n="footer.col5">Liên hệ</h4>
           <ul>
-            <li><a href="tel:+84000000000">(+84) 000 000 000</a></li>
-            <li><a href="mailto:hello@dfs.vn">hello@dfs.vn</a></li>
-            <li><a href="#new-products" data-quote-item="Đăng ký tư vấn cấu hình thiết bị">Nhận báo giá dự án</a></li>
+            <li><a href="tel:+84000000000" data-site-bind="hotlineHref" data-site-bind-text="true">(+84) 000 000 000</a></li>
+            <li><a href="mailto:hello@dfs.vn" data-site-bind="emailHref" data-site-bind-text="true">hello@dfs.vn</a></li>
+            <li><a href="https://zalo.me/" target="_blank" rel="noopener" data-site-bind="zaloHref">Zalo Kỹ thuật</a></li>
+            <li><a href="index.html?modal=survey#contact" data-i18n="footer.c5.survey">Đăng ký khảo sát</a></li>
           </ul>
         </div>
       </div>
       <div class="nx-footer-bottom">
-        <div><strong>DFS (Digital Factory Solutions)</strong> | Phần mềm MES &amp; Tự động hóa dữ liệu nhà máy. © 2026</div>
-        <a href="#" style="font-weight: 600;">Lên đầu trang ↑</a>
+        <div data-i18n="footer.copyright"><strong>DFS (Digital Factory Solutions)</strong> | Phần mềm MES &amp; Tự động hóa dữ liệu nhà máy. © 2026</div>
+        <a href="#hero-catalog" style="font-weight:600;" data-i18n="footer.back_top">Lên đầu trang ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- QUOTE MODAL -->
-  <div class="nx-modal-backdrop" id="quote-modal" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title">
-    <div class="nx-modal">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;">
+  <!-- SLIDE-OVER TECHNICAL DETAIL DRAWER -->
+  <div class="dfs-detail-backdrop" id="product-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="dfs-detail-drawer">
+      <div class="dfs-detail-head">
         <div>
-          <span style="font-family:var(--nx-ff-mono);font-size:0.75rem;font-weight:700;color:var(--nx-text-brand);text-transform:uppercase;">DFS COMMERCIAL QUOTATION</span>
-          <h3 id="quote-modal-title" style="margin:0.2rem 0 0.5rem;font-size:1.35rem;">Yêu cầu Báo giá & Datasheet kỹ thuật</h3>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;" id="drawer-meta-badges"></div>
+          <h2 id="drawer-title">Chi tiết sản phẩm</h2>
         </div>
-        <button type="button" class="nx-icon-btn" id="btn-close-quote" aria-label="Đóng">✕</button>
+        <button type="button" class="nx-icon-btn" id="btn-close-drawer" aria-label="Đóng chi tiết sản phẩm" style="background:rgba(255,255,255,0.1);color:#FFFFFF;border-color:rgba(255,255,255,0.2);">✕</button>
       </div>
-      <p style="color:var(--nx-text-muted);font-size:0.9rem;margin:0 0 1rem;">
-        Kỹ sư giải pháp của <strong>DFS</strong> sẽ gửi bảng báo giá thương mại kèm Datasheet thông số kỹ thuật (PDF) trong 24 giờ làm việc.
-      </p>
-      <form class="nx-form" id="quote-form">
-        <div class="nx-form-2">
-          <label>Họ và tên *<input name="name" required /></label>
-          <label>Điện thoại *<input name="phone" type="tel" required /></label>
-        </div>
-        <div class="nx-form-2">
-          <label>Công ty / Nhà máy *<input name="company" required /></label>
-          <label>Email nhận báo giá *<input name="email" type="email" required /></label>
-        </div>
-        <label>Danh mục / Sản phẩm quan tâm
-          <textarea name="items" id="quote-item-input" rows="3"></textarea>
-        </label>
-        <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:0.5rem;">
-          <button type="button" class="nx-btn nx-btn--secondary" id="btn-cancel-quote">Đóng</button>
-          <button type="submit" class="nx-btn nx-btn--primary">Gửi yêu cầu</button>
-        </div>
-      </form>
+      <div class="dfs-detail-body" id="drawer-body"></div>
+      <div class="dfs-detail-foot" id="drawer-foot"></div>
     </div>
   </div>
 
   <div class="nx-toast" id="app-toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/i18n.js?v=20261119"></script>
+  <script src="assets/data/site-config.js?v=20261215"></script>
+  <script src="assets/data/partners.js?v=20261215"></script>
+  <script src="assets/data/products.js?v=20261217"></script>
+  <script src="assets/js/dfs-rfq.js?v=20261215"></script>
+  <script src="assets/js/i18n.js?v=20261215"></script>
   <script>
     (function () {
-      const toastEl = document.getElementById('app-toast');
-      let toastTimer = null;
+      'use strict';
+
+      var partnersApi = window.DFS_PARTNERS_API;
+      var catalogApi = window.DFS_CATALOG_API;
+      var rfq = window.DFS_RFQ;
+      if (!partnersApi || !catalogApi) return;
+
+      var state = {
+        brand: 'all',
+        cat: 'all',
+        sol: 'all',
+        q: '',
+        activeSku: null
+      };
+
+      var LEGACY_CAT_MAP = {
+        edge: 'edge',
+        scanner: 'aidc',
+        aidc: 'aidc',
+        rfid: 'aidc',
+        vision: 'vision',
+        hmi: 'panel',
+        panel: 'panel',
+        printer: 'printer',
+        sensor: 'energy',
+        meter: 'energy',
+        network: 'network',
+        energy: 'energy',
+        software: 'software',
+        'mes-sw': 'software'
+      };
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      var toastEl = document.getElementById('app-toast');
+      var toastTimer = null;
       function showToast(msg) {
+        if (rfq && typeof rfq.showToast === 'function') {
+          rfq.showToast(msg);
+          return;
+        }
+        if (!toastEl) return;
         toastEl.textContent = msg;
         toastEl.classList.add('is-visible');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toastEl.classList.remove('is-visible'); }, 2800);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('is-visible'); }, 3000);
       }
 
-      // Mega menus handling (Sản phẩm & Giải pháp)
-      const megaToggles = [
+      function syncUrlFromState(hashOverride) {
+        if (!window.history || !window.history.replaceState) return;
+        var params = new URLSearchParams();
+        if (state.brand !== 'all') params.set('brand', state.brand);
+        if (state.cat !== 'all') params.set('cat', state.cat);
+        if (state.sol !== 'all') params.set('sol', state.sol);
+        if (state.q.trim()) params.set('q', state.q.trim());
+        if (state.activeSku) params.set('sku', state.activeSku);
+        var qs = params.toString();
+        var hash = hashOverride !== undefined ? hashOverride : (window.location.hash || '');
+        var nextUrl = window.location.pathname + (qs ? '?' + qs : '') + hash;
+        try {
+          window.history.replaceState(null, '', nextUrl);
+        } catch (e) {}
+      }
+
+      function parseInitialParams() {
+        var params = new URLSearchParams(window.location.search || '');
+        var b = (params.get('brand') || '').trim().toLowerCase();
+        if (b && (b === 'dfs' || partnersApi.isBrandActive(b))) {
+          state.brand = b;
+        }
+        var c = (params.get('cat') || '').trim().toLowerCase();
+        if (c && catalogApi.getCategoryMeta(c)) {
+          state.cat = c;
+        } else if (window.location.hash && window.location.hash.indexOf('#cat-') === 0) {
+          var legacyKey = window.location.hash.slice(5).toLowerCase();
+          if (LEGACY_CAT_MAP[legacyKey]) state.cat = LEGACY_CAT_MAP[legacyKey];
+        }
+        var s = (params.get('sol') || '').trim().toLowerCase();
+        if (s && catalogApi.getSolutionMeta(s)) {
+          state.sol = s;
+        }
+        var q = (params.get('q') || '').trim();
+        if (q) {
+          state.q = q;
+          var searchEl = document.getElementById('catalog-search');
+          if (searchEl) searchEl.value = q;
+        }
+        var sku = (params.get('sku') || '').trim();
+        if (sku) {
+          var matched = catalogApi.getItemBySku(sku);
+          if (matched) state.activeSku = matched.sku;
+        }
+      }
+
+      function renderPartnerStrip() {
+        var grid = document.getElementById('partner-strip-grid');
+        if (!grid) return;
+        var activePartners = partnersApi.getActivePartners();
+        grid.innerHTML = activePartners.map(function (p) {
+          var isAct = state.brand === p.id;
+          return ''
+            + '<button type="button" class="dfs-partner-pill-card' + (isAct ? ' is-active' : '') + '" data-strip-brand="' + esc(p.id) + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">'
+            +   '<div class="dfs-partner-pill-top">'
+            +     '<img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '" />'
+            +     '<span class="dfs-partner-pill-tier">' + esc(p.tier) + '</span>'
+            +   '</div>'
+            +   '<span class="dfs-partner-pill-focus">' + esc(p.focus) + '</span>'
+            + '</button>';
+        }).join('');
+      }
+
+      function renderFilterControls() {
+        var brandWrap = document.getElementById('filter-brands');
+        var catWrap = document.getElementById('filter-categories');
+        var solWrap = document.getElementById('filter-solutions');
+        var activePartners = partnersApi.getActivePartners();
+        var cats = catalogApi.getCategories();
+        var sols = catalogApi.getSolutions();
+
+        if (brandWrap) {
+          var brandHtml = '<button type="button" class="dfs-chip' + (state.brand === 'all' ? ' is-active' : '') + '" data-filter-brand="all">Tất cả hãng</button>';
+          activePartners.forEach(function (p) {
+            brandHtml += '<button type="button" class="dfs-chip' + (state.brand === p.id ? ' is-active' : '') + '" data-filter-brand="' + esc(p.id) + '">' + esc(p.shortName || p.name) + '</button>';
+          });
+          brandWrap.innerHTML = brandHtml;
+        }
+
+        if (catWrap) {
+          var catHtml = '<button type="button" class="dfs-chip' + (state.cat === 'all' ? ' is-active' : '') + '" data-filter-cat="all">Tất cả nhóm</button>';
+          cats.forEach(function (c) {
+            if (c.id === 'software') return;
+            catHtml += '<button type="button" class="dfs-chip' + (state.cat === c.id ? ' is-active' : '') + '" data-filter-cat="' + esc(c.id) + '">' + esc(c.shortName || c.name) + '</button>';
+          });
+          catWrap.innerHTML = catHtml;
+        }
+
+        if (solWrap) {
+          var solHtml = '<button type="button" class="dfs-chip' + (state.sol === 'all' ? ' is-active' : '') + '" data-filter-sol="all">Tất cả giải pháp</button>';
+          sols.forEach(function (s) {
+            solHtml += '<button type="button" class="dfs-chip' + (state.sol === s.id ? ' is-active' : '') + '" data-filter-sol="' + esc(s.id) + '">' + esc(s.shortName || s.name) + '</button>';
+          });
+          solWrap.innerHTML = solHtml;
+        }
+      }
+
+      function filterItems() {
+        var all = catalogApi.getActiveItems();
+        var q = state.q.trim().toLowerCase();
+        return all.filter(function (it) {
+          if (state.brand !== 'all' && it.brandId !== state.brand) return false;
+          if (state.cat !== 'all' && it.categoryId !== state.cat) return false;
+          if (state.sol !== 'all' && (!Array.isArray(it.solutions) || it.solutions.indexOf(state.sol) === -1)) return false;
+          if (q) {
+            var brandMeta = catalogApi.getBrandMeta(it.brandId);
+            var hay = [
+              it.sku,
+              it.name,
+              it.summary,
+              it.badge || '',
+              brandMeta ? brandMeta.name : '',
+              (it.specs || []).map(function (sp) { return sp.label + ' ' + sp.value; }).join(' '),
+              (it.applications || []).join(' ')
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderCatalogGrid() {
+        var grid = document.getElementById('catalog-grid');
+        var countLabel = document.getElementById('catalog-count-label');
+        if (!grid) return;
+
+        var totalActive = catalogApi.getActiveItems().length;
+        var filtered = filterItems();
+        if (countLabel) {
+          countLabel.textContent = 'Hiển thị ' + filtered.length + ' / ' + totalActive + ' sản phẩm';
+        }
+
+        if (!filtered.length) {
+          grid.innerHTML = ''
+            + '<div class="dfs-empty-state">'
+            +   '<h3 style="margin-bottom:0.4rem;">Không tìm thấy sản phẩm khớp bộ lọc</h3>'
+            +   '<p style="color:var(--nx-text-muted);margin:0 0 1rem;">Thử xóa bớt bộ lọc Hãng / Nhóm hoặc tìm với từ khóa khác.</p>'
+            +   '<button type="button" class="nx-btn nx-btn--primary" id="btn-empty-reset">Hiển thị toàn bộ danh mục</button>'
+            + '</div>';
+          var emptyReset = document.getElementById('btn-empty-reset');
+          if (emptyReset) emptyReset.addEventListener('click', resetFilters);
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (it) {
+          var brand = catalogApi.getBrandMeta(it.brandId);
+          var cat = catalogApi.getCategoryMeta(it.categoryId);
+          var inCart = rfq && typeof rfq.hasItem === 'function' && rfq.hasItem(it.sku);
+          var mediaHtml = it.image
+            ? '<img src="' + esc(it.image) + '" alt="' + esc(it.name) + '" loading="lazy" />'
+            : catalogApi.renderTechPlaceholderSvg(it.categoryId, it.sku);
+          var specsHtml = (it.specs || []).slice(0, 3).map(function (sp) {
+            return '<span class="dfs-item-spec">' + esc(sp.value) + '</span>';
+          }).join('');
+          var solsHtml = (it.solutions || []).map(function (sid) {
+            var sm = catalogApi.getSolutionMeta(sid);
+            return '<span class="dfs-item-sol">' + esc(sm ? sm.shortName : sid) + '</span>';
+          }).join('');
+          var tierBadge = it.brandId === 'dfs'
+            ? '<span class="dfs-tier-badge">DFS SOFTWARE</span>'
+            : '<span class="dfs-tier-badge">' + esc((brand && brand.tier) || 'Partner') + '</span>';
+          var brandLogoHtml = brand && brand.logo
+            ? '<img src="' + esc(brand.logo) + '" alt="' + esc(brand.name) + '" />'
+            : '<span>DFS</span>';
+
+          return ''
+            + '<article class="dfs-item-card" data-card-sku="' + esc(it.sku) + '">'
+            +   '<div class="dfs-item-top">'
+            +     '<div class="dfs-item-brand">' + brandLogoHtml + '</div>'
+            +     tierBadge
+            +   '</div>'
+            +   '<div class="dfs-item-media" data-open-sku="' + esc(it.sku) + '" role="button" tabindex="0" aria-label="Xem thông số kỹ thuật ' + esc(it.name) + '">'
+            +     mediaHtml
+            +   '</div>'
+            +   '<div class="dfs-item-sku-row">'
+            +     '<span class="dfs-item-sku">' + esc(it.sku) + '</span>'
+            +     '<span class="dfs-item-cat-tag">' + esc(cat ? cat.shortName : '') + '</span>'
+            +   '</div>'
+            +   '<h3 data-open-sku="' + esc(it.sku) + '">' + esc(it.name) + '</h3>'
+            +   '<p class="dfs-item-summary">' + esc(it.summary) + '</p>'
+            +   '<div class="dfs-item-specs">' + specsHtml + '</div>'
+            +   '<div class="dfs-item-sols">' + solsHtml + '</div>'
+            +   '<div class="dfs-item-footer">'
+            +     '<div class="dfs-item-price-note"><span>Giá dự án:</span><strong>Liên hệ báo giá</strong></div>'
+            +     '<div class="dfs-item-actions">'
+            +       '<button type="button" class="nx-btn nx-btn--secondary nx-btn--compact" data-open-sku="' + esc(it.sku) + '">Thông số &amp; Datasheet</button>'
+            +       '<button type="button" class="dfs-rfq-toggle-btn' + (inCart ? ' is-in-cart' : '') + '" data-rfq-sku="' + esc(it.sku) + '">' + (inCart ? '✓ Đã thêm RFQ' : '+ Báo giá RFQ') + '</button>'
+            +     '</div>'
+            +   '</div>'
+            + '</article>';
+        }).join('');
+      }
+
+      function renderBundles() {
+        var grid = document.getElementById('bundles-grid');
+        if (!grid) return;
+        var bundles = catalogApi.getActiveBundles();
+        grid.innerHTML = bundles.map(function (b) {
+          var inCart = rfq && typeof rfq.hasItem === 'function' && rfq.hasItem(b.sku);
+          var highlightsHtml = (b.highlights || []).map(function (h) {
+            return '<li>' + esc(h) + '</li>';
+          }).join('');
+          var skusHtml = (b.resolvedItems || []).map(function (it) {
+            return '<button type="button" class="dfs-bundle-sku-btn" data-open-sku="' + esc(it.sku) + '" title="Xem thông số ' + esc(it.name) + '">' + esc(it.sku) + '</button>';
+          }).join('');
+          return ''
+            + '<article class="dfs-bundle-card" id="bundle-' + esc(b.sku.toLowerCase()) + '">'
+            +   '<div class="dfs-bundle-head">'
+            +     '<span class="dfs-item-sku">' + esc(b.sku) + '</span>'
+            +     '<span class="dfs-tier-badge">' + esc(b.badge) + '</span>'
+            +   '</div>'
+            +   '<h3>' + esc(b.name) + '</h3>'
+            +   '<p>' + esc(b.summary) + '</p>'
+            +   '<ul class="dfs-bundle-highlights">' + highlightsHtml + '</ul>'
+            +   '<div>'
+            +     '<div class="dfs-filter-label" style="margin-bottom:0.4rem;">Thành phần cấu hình (bấm để xem thông số):</div>'
+            +     '<div class="dfs-bundle-skus">' + skusHtml + '</div>'
+            +   '</div>'
+            +   '<div class="dfs-bundle-actions">'
+            +     '<button type="button" class="nx-btn nx-btn--primary nx-btn--compact" data-bundle-rfq="' + esc(b.sku) + '">' + (inCart ? '✓ Đã thêm gói vào RFQ' : '+ Thêm cả gói vào Giỏ RFQ') + '</button>'
+            +     '<button type="button" class="nx-btn nx-btn--secondary nx-btn--compact" data-bundle-consult="' + esc(b.sku) + '">Yêu cầu tư vấn gói</button>'
+            +   '</div>'
+            + '</article>';
+        }).join('');
+      }
+
+      /* ---------- Technical Detail Drawer ---------- */
+      var drawerBackdrop = document.getElementById('product-drawer');
+      var drawerTitle = document.getElementById('drawer-title');
+      var drawerBadges = document.getElementById('drawer-meta-badges');
+      var drawerBody = document.getElementById('drawer-body');
+      var drawerFoot = document.getElementById('drawer-foot');
+
+      function openDrawerBySku(sku) {
+        var item = catalogApi.getItemBySku(sku);
+        if (!item || !drawerBackdrop) return;
+        state.activeSku = item.sku;
+        syncUrlFromState();
+
+        var brand = catalogApi.getBrandMeta(item.brandId);
+        var cat = catalogApi.getCategoryMeta(item.categoryId);
+        var inCart = rfq && typeof rfq.hasItem === 'function' && rfq.hasItem(item.sku);
+
+        drawerTitle.textContent = item.name;
+        drawerBadges.innerHTML = ''
+          + '<span class="dfs-tier-badge" style="background:rgba(28,192,209,0.18);color:#1CC0D1;border-color:rgba(28,192,209,0.4);">' + esc(item.sku) + '</span>'
+          + '<span class="dfs-tier-badge" style="background:rgba(255,255,255,0.12);color:#FFFFFF;border-color:rgba(255,255,255,0.22);">' + esc(brand ? brand.name + ' · ' + brand.tier : 'DFS') + '</span>'
+          + (cat ? '<span class="dfs-tier-badge" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.85);border-color:transparent;">' + esc(cat.shortName) + '</span>' : '');
+
+        var mediaHtml = item.image
+          ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" />'
+          : catalogApi.renderTechPlaceholderSvg(item.categoryId, item.sku);
+
+        var specsRows = (item.specs || []).map(function (sp) {
+          return '<tr><th>' + esc(sp.label) + '</th><td>' + esc(sp.value) + '</td></tr>';
+        }).join('');
+
+        var appsList = (item.applications || []).map(function (app) {
+          return '<li>' + esc(app) + '</li>';
+        }).join('');
+
+        var solsChips = (item.solutions || []).map(function (sid) {
+          var sm = catalogApi.getSolutionMeta(sid);
+          return '<button type="button" class="dfs-bundle-sku-btn" data-drawer-sol="' + esc(sid) + '">' + esc(sm ? sm.name : sid) + ' →</button>';
+        }).join('');
+
+        var dsLabel = item.brandId === 'dfs' ? 'Xem trang chi tiết giải pháp trên DFS ↗' : 'Xem / Tải Datasheet hãng (Trực tiếp) ↗';
+
+        drawerBody.innerHTML = ''
+          + '<div class="dfs-detail-media">' + mediaHtml + '</div>'
+          + '<p style="margin:0;color:var(--nx-text);font-size:0.95rem;">' + esc(item.summary) + '</p>'
+          + (item.dfsIntegration
+              ? '<div class="dfs-detail-integration"><strong>Tích hợp với Phần mềm DFS</strong>' + esc(item.dfsIntegration) + '</div>'
+              : '')
+          + '<div>'
+          +   '<h3 style="font-size:0.95rem;margin:0 0 0.5rem;">Thông số kỹ thuật chính</h3>'
+          +   '<table class="dfs-spec-table"><tbody>' + specsRows + '</tbody></table>'
+          + '</div>'
+          + (appsList
+              ? '<div><h3 style="font-size:0.95rem;margin:0 0 0.45rem;">Ứng dụng thực tế tại xưởng</h3><ul style="margin:0;padding-left:1.15rem;display:grid;gap:0.35rem;font-size:0.88rem;color:var(--nx-text-muted);">' + appsList + '</ul></div>'
+              : '')
+          + '<div>'
+          +   '<div class="dfs-filter-label" style="margin-bottom:0.4rem;">Phân hệ giải pháp tương thích (bấm để lọc):</div>'
+          +   '<div class="dfs-bundle-skus">' + solsChips + '</div>'
+          + '</div>'
+          + (item.datasheetUrl
+              ? '<div style="padding-top:0.25rem;"><a class="nx-link" href="' + esc(item.datasheetUrl) + '" target="_blank" rel="noopener">' + dsLabel + '</a></div>'
+              : '');
+
+        drawerFoot.innerHTML = ''
+          + '<button type="button" class="nx-btn nx-btn--primary" id="btn-drawer-rfq">' + (inCart ? '✓ Đã trong Giỏ báo giá RFQ' : '+ Thêm vào Giỏ báo giá RFQ') + '</button>'
+          + '<button type="button" class="nx-btn nx-btn--secondary" id="btn-drawer-copy-link">Sao chép link sản phẩm</button>';
+
+        document.getElementById('btn-drawer-rfq').addEventListener('click', function () {
+          if (!rfq) return;
+          var added = rfq.toggleItem({
+            sku: item.sku,
+            name: item.name,
+            brandName: brand ? brand.name : 'DFS',
+            type: item.brandId === 'dfs' ? 'software' : 'hardware'
+          });
+          this.textContent = added ? '✓ Đã trong Giỏ báo giá RFQ' : '+ Thêm vào Giỏ báo giá RFQ';
+          showToast(added ? 'Đã thêm ' + item.sku + ' vào Giỏ báo giá RFQ.' : 'Đã bỏ ' + item.sku + ' khỏi Giỏ RFQ.');
+        });
+
+        document.getElementById('btn-drawer-copy-link').addEventListener('click', function () {
+          var shareUrl = window.location.origin + window.location.pathname + '?sku=' + encodeURIComponent(item.sku);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(function () {
+              showToast('Đã sao chép đường dẫn mã ' + item.sku);
+            }).catch(function () {
+              showToast(shareUrl);
+            });
+          } else {
+            showToast(shareUrl);
+          }
+        });
+
+        drawerBody.querySelectorAll('[data-drawer-sol]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.sol = btn.getAttribute('data-drawer-sol');
+            closeDrawer();
+            refreshAll();
+            var catEl = document.getElementById('catalog');
+            if (catEl) catEl.scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        drawerBackdrop.classList.add('is-open');
+      }
+
+      function closeDrawer() {
+        if (!drawerBackdrop) return;
+        drawerBackdrop.classList.remove('is-open');
+        state.activeSku = null;
+        syncUrlFromState();
+      }
+
+      function resetFilters() {
+        state.brand = 'all';
+        state.cat = 'all';
+        state.sol = 'all';
+        state.q = '';
+        var searchEl = document.getElementById('catalog-search');
+        if (searchEl) searchEl.value = '';
+        refreshAll('');
+      }
+
+      function refreshAll(hashOverride) {
+        syncUrlFromState(hashOverride);
+        renderPartnerStrip();
+        renderFilterControls();
+        renderCatalogGrid();
+        renderBundles();
+      }
+
+      /* ---------- Global Delegated Event Handlers ---------- */
+      document.addEventListener('click', function (e) {
+        var stripBtn = e.target.closest ? e.target.closest('[data-strip-brand]') : null;
+        if (stripBtn) {
+          var brandId = stripBtn.getAttribute('data-strip-brand');
+          state.brand = state.brand === brandId ? 'all' : brandId;
+          refreshAll('#catalog');
+          var catSec = document.getElementById('catalog');
+          if (catSec) catSec.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+
+        var bBtn = e.target.closest ? e.target.closest('[data-filter-brand]') : null;
+        if (bBtn) {
+          state.brand = bBtn.getAttribute('data-filter-brand');
+          refreshAll();
+          return;
+        }
+
+        var cBtn = e.target.closest ? e.target.closest('[data-filter-cat]') : null;
+        if (cBtn) {
+          state.cat = cBtn.getAttribute('data-filter-cat');
+          refreshAll();
+          return;
+        }
+
+        var sBtn = e.target.closest ? e.target.closest('[data-filter-sol]') : null;
+        if (sBtn) {
+          state.sol = sBtn.getAttribute('data-filter-sol');
+          refreshAll();
+          return;
+        }
+
+        var catJump = e.target.closest ? e.target.closest('[data-cat-jump]') : null;
+        if (catJump && catJump.getAttribute('href') && catJump.getAttribute('href').indexOf('#catalog') !== -1) {
+          e.preventDefault();
+          state.cat = catJump.getAttribute('data-cat-jump');
+          refreshAll('#catalog');
+          closeMega();
+          closeMobileNav();
+          var catalogSec = document.getElementById('catalog');
+          if (catalogSec) catalogSec.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+
+        var openSkuEl = e.target.closest ? e.target.closest('[data-open-sku]') : null;
+        if (openSkuEl) {
+          e.preventDefault();
+          openDrawerBySku(openSkuEl.getAttribute('data-open-sku'));
+          return;
+        }
+
+        var rfqBtn = e.target.closest ? e.target.closest('[data-rfq-sku]') : null;
+        if (rfqBtn && rfq) {
+          e.preventDefault();
+          var sku = rfqBtn.getAttribute('data-rfq-sku');
+          var item = catalogApi.getItemBySku(sku);
+          if (!item) return;
+          var brandMeta = catalogApi.getBrandMeta(item.brandId);
+          var added = rfq.toggleItem({
+            sku: item.sku,
+            name: item.name,
+            brandName: brandMeta ? brandMeta.name : 'DFS',
+            type: item.brandId === 'dfs' ? 'software' : 'hardware'
+          });
+          showToast(added ? 'Đã thêm ' + item.sku + ' vào Giỏ báo giá RFQ.' : 'Đã bỏ ' + item.sku + ' khỏi Giỏ RFQ.');
+          return;
+        }
+
+        var bundleRfqBtn = e.target.closest ? e.target.closest('[data-bundle-rfq]') : null;
+        if (bundleRfqBtn && rfq) {
+          var bSku = bundleRfqBtn.getAttribute('data-bundle-rfq');
+          var bundles = catalogApi.getActiveBundles();
+          var bundle = null;
+          for (var i = 0; i < bundles.length; i++) {
+            if (bundles[i].sku === bSku) { bundle = bundles[i]; break; }
+          }
+          if (!bundle) return;
+          var addedBundle = rfq.toggleItem({
+            sku: bundle.sku,
+            name: bundle.name,
+            brandName: 'Combo Turnkey DFS',
+            type: 'bundle'
+          });
+          showToast(addedBundle ? 'Đã thêm gói ' + bundle.sku + ' vào Giỏ RFQ.' : 'Đã bỏ gói ' + bundle.sku + ' khỏi Giỏ RFQ.');
+          return;
+        }
+
+        var bundleConsultBtn = e.target.closest ? e.target.closest('[data-bundle-consult]') : null;
+        if (bundleConsultBtn && rfq) {
+          var bcSku = bundleConsultBtn.getAttribute('data-bundle-consult');
+          var allBundles = catalogApi.getActiveBundles();
+          var targetBundle = null;
+          for (var j = 0; j < allBundles.length; j++) {
+            if (allBundles[j].sku === bcSku) { targetBundle = allBundles[j]; break; }
+          }
+          if (targetBundle && !rfq.hasItem(targetBundle.sku)) {
+            rfq.addItem({
+              sku: targetBundle.sku,
+              name: targetBundle.name,
+              brandName: 'Combo Turnkey DFS',
+              type: 'bundle'
+            });
+          }
+          rfq.openDrawer();
+        }
+      });
+
+      var searchInput = document.getElementById('catalog-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          state.q = searchInput.value || '';
+          syncUrlFromState();
+          renderCatalogGrid();
+        });
+      }
+
+      var resetBtn = document.getElementById('btn-reset-filters');
+      if (resetBtn) resetBtn.addEventListener('click', resetFilters);
+
+      var closeDrawerBtn = document.getElementById('btn-close-drawer');
+      if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+      if (drawerBackdrop) {
+        drawerBackdrop.addEventListener('click', function (e) {
+          if (e.target === drawerBackdrop) closeDrawer();
+        });
+      }
+
+      window.addEventListener('dfs:rfqchange', function () {
+        renderCatalogGrid();
+        renderBundles();
+        if (state.activeSku && drawerBackdrop.classList.contains('is-open')) {
+          var drBtn = document.getElementById('btn-drawer-rfq');
+          if (drBtn && rfq) {
+            drBtn.textContent = rfq.hasItem(state.activeSku) ? '✓ Đã trong Giỏ báo giá RFQ' : '+ Thêm vào Giỏ báo giá RFQ';
+          }
+        }
+      });
+
+      /* ---------- Mega Menu & Mobile Navigation ---------- */
+      var megaToggles = [
         { btn: document.getElementById('nav-products-btn'), panel: document.getElementById('mega-products-panel') },
         { btn: document.getElementById('nav-solutions-btn'), panel: document.getElementById('mega-solutions-panel') }
       ];
 
       function syncNotch(sidebar, activeTab) {
         if (!sidebar || !activeTab) return;
-        const topPx = activeTab.offsetTop + (activeTab.offsetHeight / 2) - 8;
-        sidebar.style.setProperty('--notch-top', topPx + 'px');
+        sidebar.style.setProperty('--notch-top', (activeTab.offsetTop + activeTab.offsetHeight / 2 - 8) + 'px');
       }
 
       function closeMega() {
@@ -1616,27 +1709,23 @@
         if (!m.btn || !m.panel) return;
         m.btn.addEventListener('click', function (e) {
           e.stopPropagation();
-          const isOpen = m.panel.classList.contains('is-open');
+          var isOpen = m.panel.classList.contains('is-open');
           closeMega();
           if (!isOpen) {
             m.panel.classList.add('is-open');
             m.btn.classList.add('is-active');
             m.btn.setAttribute('aria-expanded', 'true');
             setTimeout(function () {
-              const sb = m.panel.querySelector('.nx-axis-sidebar');
-              const at = m.panel.querySelector('.nx-axis-tab.is-active');
-              syncNotch(sb, at);
+              syncNotch(m.panel.querySelector('.nx-axis-sidebar'), m.panel.querySelector('.nx-axis-tab.is-active'));
             }, 10);
           }
         });
-        m.panel.querySelectorAll('a').forEach(function (a) {
-          a.addEventListener('click', closeMega);
-        });
+        m.panel.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMega); });
       });
 
-      const mobBtn = document.getElementById('nav-mobile-toggle');
-      const mobNav = document.getElementById('mobile-nav-panel');
-      const headerEl = document.querySelector('.nx-header');
+      var mobBtn = document.getElementById('nav-mobile-toggle');
+      var mobNav = document.getElementById('mobile-nav-panel');
+      var headerEl = document.querySelector('.nx-header');
 
       function closeMobileNav() {
         if (!mobBtn || !mobNav) return;
@@ -1649,11 +1738,11 @@
       if (mobBtn && mobNav) {
         mobBtn.addEventListener('click', function (e) {
           e.stopPropagation();
-          const willOpen = !mobNav.classList.contains('is-open');
+          var willOpen = !mobNav.classList.contains('is-open');
           closeMega();
           if (willOpen) {
             if (headerEl) {
-              const b = Math.max(64, Math.ceil(headerEl.getBoundingClientRect().bottom));
+              var b = Math.max(64, Math.ceil(headerEl.getBoundingClientRect().bottom));
               mobNav.style.maxHeight = 'calc(100vh - ' + b + 'px)';
             }
             mobNav.classList.add('is-open');
@@ -1667,10 +1756,10 @@
         mobNav.querySelectorAll('.nx-mob-trigger').forEach(function (trig) {
           trig.addEventListener('click', function (e) {
             e.stopPropagation();
-            const sub = document.getElementById(trig.getAttribute('aria-controls'));
-            const willExpand = trig.getAttribute('aria-expanded') !== 'true';
+            var sub = document.getElementById(trig.getAttribute('aria-controls'));
+            var willExpand = trig.getAttribute('aria-expanded') !== 'true';
             mobNav.querySelectorAll('.nx-mob-trigger').forEach(function (other) {
-              const otherSub = document.getElementById(other.getAttribute('aria-controls'));
+              var otherSub = document.getElementById(other.getAttribute('aria-controls'));
               other.setAttribute('aria-expanded', 'false');
               if (otherSub) otherSub.classList.remove('is-open');
             });
@@ -1680,44 +1769,40 @@
             }
           });
         });
-        mobNav.querySelectorAll('a').forEach(function (a) {
-          a.addEventListener('click', closeMobileNav);
-        });
-        window.addEventListener('resize', function () {
-          if (window.innerWidth >= 1000) closeMobileNav();
-        });
+        mobNav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMobileNav); });
+        window.addEventListener('resize', function () { if (window.innerWidth >= 1000) closeMobileNav(); });
       }
 
       document.addEventListener('click', function (e) {
-        let inside = false;
-        megaToggles.forEach(function (m) {
-          if ((m.panel && m.panel.contains(e.target)) || (m.btn && m.btn.contains(e.target))) {
-            inside = true;
-          }
+        var inside = megaToggles.some(function (m) {
+          return (m.panel && m.panel.contains(e.target)) || (m.btn && m.btn.contains(e.target));
         });
         if (!inside) closeMega();
-        if (mobNav && mobBtn && !mobNav.contains(e.target) && !mobBtn.contains(e.target)) {
+        if (mobNav && mobBtn && !mobNav.contains(e.target) && !mobBtn.contains(e.target)) closeMobileNav();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeDrawer();
+          closeMega();
           closeMobileNav();
         }
       });
 
-      // Mega menu sidebar tabs and sliding indicator
       document.querySelectorAll('.nx-axis-mega').forEach(function (megaBox) {
-        const sidebar = megaBox.querySelector('.nx-axis-sidebar');
-        const tabs = megaBox.querySelectorAll('[data-axis-tab]');
-        const panes = megaBox.querySelectorAll('[data-axis-pane]');
-
-        const initialActive = megaBox.querySelector('.nx-axis-tab.is-active');
-        if (initialActive) syncNotch(sidebar, initialActive);
-
+        var sidebar = megaBox.querySelector('.nx-axis-sidebar');
+        var tabs = megaBox.querySelectorAll('[data-axis-tab]');
+        var panes = megaBox.querySelectorAll('[data-axis-pane]');
+        var initTab = megaBox.querySelector('.nx-axis-tab.is-active');
+        if (initTab) syncNotch(sidebar, initTab);
         tabs.forEach(function (tab) {
           tab.addEventListener('click', function (e) {
             e.stopPropagation();
-            const target = tab.getAttribute('data-axis-tab');
+            var target = tab.getAttribute('data-axis-tab');
             tabs.forEach(function (t) {
-              const active = t === tab;
-              t.classList.toggle('is-active', active);
-              t.setAttribute('aria-selected', String(active));
+              var act = t === tab;
+              t.classList.toggle('is-active', act);
+              t.setAttribute('aria-selected', String(act));
             });
             panes.forEach(function (p) {
               p.classList.toggle('is-active', p.getAttribute('data-axis-pane') === target);
@@ -1727,36 +1812,12 @@
         });
       });
 
-      // Quote Modal
-      const modal = document.getElementById('quote-modal');
-      const itemInput = document.getElementById('quote-item-input');
-      function openQuote(itemName) {
-        closeMega();
-        closeMobileNav();
-        itemInput.value = itemName || '';
-        modal.classList.add('is-open');
+      /* ---------- Init ---------- */
+      parseInitialParams();
+      refreshAll();
+      if (state.activeSku) {
+        openDrawerBySku(state.activeSku);
       }
-      function closeQuote() {
-        modal.classList.remove('is-open');
-      }
-      document.querySelectorAll('[data-quote-item]').forEach(function (el) {
-        el.addEventListener('click', function (e) {
-          e.preventDefault();
-          openQuote(el.getAttribute('data-quote-item'));
-        });
-      });
-      document.getElementById('btn-close-quote').addEventListener('click', closeQuote);
-      document.getElementById('btn-cancel-quote').addEventListener('click', closeQuote);
-      modal.addEventListener('click', function (e) { if (e.target === modal) closeQuote(); });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { closeQuote(); closeMega(); closeMobileNav(); }
-      });
-      document.getElementById('quote-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        closeQuote();
-        e.target.reset();
-        showToast('Đã ghi nhận yêu cầu báo giá & Datasheet! Chuyên gia sẽ phản hồi trong 24h.');
-      });
     })();
   </script>
 </body>

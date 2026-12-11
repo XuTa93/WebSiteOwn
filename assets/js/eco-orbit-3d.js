@@ -1,27 +1,31 @@
 /**
- * DFS Smart Factory 3D Orbital Ring & Projection Engine
- * - Renders a glossy 3D Teal Torus via Three.js WebGL (with automatic multi-layer 3D SVG fallback)
- * - Projects 3D ring coordinates directly to 2D pixels for 0px module alignment across all viewports
+ * DFS Smart Factory 3D Orbital Track Engine (8 Core Solutions)
+ * - Renders a smooth supersampled multi-layer 3D Teal orbital track with alpha-feathered
+ *   silhouette rails, continuous tapered light sweep & 8 glowing 8C anchor pads
+ *   over the full-bleed ambient solution video stage
+ * - Syncs whole-stage 2.5D parallax (+/-2 deg tilt, pixel-aligned at rest)
+ * - Supports responsive Mobile 3D overlay & automatic geometricPrecision SVG fallback
  */
 (function () {
   'use strict';
 
   var RX = 8.4;
   var RZ = 5.2;
-  var RING_TUBE = 0.36;
-  var PAD_Y = 0.285;
+  var RING_TUBE = 0.16;
+  var PAD_Y = 0.14;
   var FOV_DEG = 34;
-  var PITCH_DEG = 34;
-  var TARGET_Y = -0.35;
+  var PITCH_DEG = 32;
+  var TARGET_Y = 0.08;
   var TARGET_Z = 0.15;
 
-  // Ordered offsets around the 3D ring: 0 is front-center (90 deg), +/-5 meet at back-center (270 deg === -90 deg)
-  var SLOT_OFFSETS = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5];
-  var SLOT_ANGLES = [270, 244, 218, 188, 155, 90, 25, -8, -38, -64, -90];
+  // Ordered offsets around the 8-slot 3D ring: 0 is front-center (90 deg), +/-4 meet at back-center (-90 deg === 270 deg)
+  // Front-arc flow runs left-to-right (156 -> 90 -> 24 deg) as active index increments 01 -> 08 -> 01
+  var SLOT_OFFSETS = [-4, -3, -2, -1, 0, 1, 2, 3, 4];
+  var SLOT_ANGLES = [-90, -52, -16, 24, 90, 156, 196, 232, 270];
 
   function angleForOffset(off) {
-    if (off <= -5) return 270;
-    if (off >= 5) return -90;
+    if (off <= -4) return -90;
+    if (off >= 4) return 270;
     for (var i = 0; i < SLOT_OFFSETS.length - 1; i++) {
       var a = SLOT_OFFSETS[i];
       var b = SLOT_OFFSETS[i + 1];
@@ -33,16 +37,48 @@
     return 90;
   }
 
-  function computeCameraParams(w, h) {
-    var safeW = Math.max(320, w || 1280);
-    var safeH = Math.max(240, h || 680);
+  function computeCameraParams(w, h, isMobile) {
+    var safeW = Math.max(280, w || 1280);
+    var safeH = Math.max(180, h || 680);
     var aspect = safeW / safeH;
     var fovRad = (FOV_DEG * Math.PI) / 180;
     var tanHalfV = Math.tan(fovRad / 2);
     var effAspect = Math.min(aspect, 2.25);
-    var dist = Math.max(15.0, RX / (0.78 * tanHalfV * effAspect));
+    var dist = isMobile
+      ? Math.max(19.5, (RX + 1.5) / (0.76 * tanHalfV * Math.max(0.95, effAspect)))
+      : Math.max(15.6, RX / (0.75 * tanHalfV * effAspect));
     var pitchRad = (PITCH_DEG * Math.PI) / 180;
-    var camY = TARGET_Y + dist * Math.sin(pitchRad);
+    var desiredGap = isMobile ? 24 : Math.round(Math.max(34, Math.min(54, safeH * 0.068)));
+    var targetY = isMobile ? -0.15 : TARGET_Y;
+
+    if (!isMobile) {
+      var desiredBackNodePy = desiredGap + 84;
+      var lo = -4.5;
+      var hi = 1.5;
+      for (var it = 0; it < 18; it++) {
+        var mid = (lo + hi) * 0.5;
+        var probeCam = {
+          w: safeW,
+          h: safeH,
+          aspect: aspect,
+          fovRad: fovRad,
+          tanHalfV: tanHalfV,
+          dist: dist,
+          camX: 0,
+          camY: mid + dist * Math.sin(pitchRad),
+          camZ: TARGET_Z + dist * Math.cos(pitchRad),
+          targetY: mid
+        };
+        if (projectPureJS(0, PAD_Y, -RZ, probeCam).py < desiredBackNodePy) {
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+      targetY = (lo + hi) * 0.5;
+    }
+
+    var camY = targetY + dist * Math.sin(pitchRad);
     var camZ = TARGET_Z + dist * Math.cos(pitchRad);
     return {
       w: safeW,
@@ -53,29 +89,22 @@
       dist: dist,
       camX: 0,
       camY: camY,
-      camZ: camZ
+      camZ: camZ,
+      targetY: targetY,
+      desiredGap: desiredGap
     };
   }
 
-  // Pure JS perspective projection matching Three.js PerspectiveCamera.lookAt(0, TARGET_Y, TARGET_Z)
+  // Pure JS perspective projection matching Three.js PerspectiveCamera.lookAt(0, cam.targetY, TARGET_Z)
   function projectPureJS(x, y, z, cam) {
+    var tgtY = typeof cam.targetY === 'number' ? cam.targetY : TARGET_Y;
     var fx = 0 - cam.camX;
-    var fy = TARGET_Y - cam.camY;
+    var fy = tgtY - cam.camY;
     var fz = TARGET_Z - cam.camZ;
     var fl = Math.hypot(fx, fy, fz) || 1;
     fx /= fl; fy /= fl; fz /= fl;
 
-    // right = normalize(forward x (0,1,0)) = (fz, 0, -fx) -> normalized
-    var rx = -fz;
-    var ry = 0;
-    var rz = fx;
-    var rl = Math.hypot(rx, rz) || 1;
-    rx /= rl; rz /= rl;
-
-    // up = cross(right, forward) — note Three.js forward points along -Z in view space
-    // Simpler exact basis: viewZ = normalize(camPos - target), viewX = normalize(up x viewZ), viewY = viewZ x viewX
     var vzx = -fx, vzy = -fy, vzz = -fz;
-    // upRef (0,1,0) x viewZ = (vzz, 0, -vzx)
     var vxx = vzz, vxy = 0, vxz = -vzx;
     var vxl = Math.hypot(vxx, vxz) || 1;
     vxx /= vxl; vxz /= vxl;
@@ -89,7 +118,7 @@
 
     var cx = dx * vxx + dy * vxy + dz * vxz;
     var cy = dx * vyx + dy * vyy + dz * vyz;
-    var cz = dx * vzx + dy * vzy + dz * vzz; // positive along camera back, so point in front has cz < 0
+    var cz = dx * vzx + dy * vzy + dz * vzz;
 
     var depth = -cz;
     if (depth <= 0.1) depth = 0.1;
@@ -107,15 +136,31 @@
     c.width = 512;
     c.height = 512;
     var ctx = c.getContext('2d');
-    var g = ctx.createRadialGradient(256, 256, 184, 256, 256, 254);
+    var g = ctx.createRadialGradient(256, 256, 192, 256, 256, 254);
     g.addColorStop(0.0, 'rgba(1, 30, 38, 0)');
-    g.addColorStop(0.32, 'rgba(1, 30, 38, 0.16)');
-    g.addColorStop(0.62, 'rgba(1, 30, 38, 0.38)');
-    g.addColorStop(0.84, 'rgba(1, 30, 38, 0.14)');
+    g.addColorStop(0.36, 'rgba(1, 30, 38, 0.10)');
+    g.addColorStop(0.66, 'rgba(1, 30, 38, 0.24)');
+    g.addColorStop(0.86, 'rgba(1, 30, 38, 0.08)');
     g.addColorStop(1.0, 'rgba(1, 30, 38, 0)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 512, 512);
     return c;
+  }
+
+  function drawSoftEllipticalHighlight(ctx, cx, cy, rx, ry, angle, peakAlpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+    ctx.scale(rx, ry);
+    var g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0.0, 'rgba(255, 255, 255, ' + peakAlpha + ')');
+    g.addColorStop(0.45, 'rgba(255, 255, 255, ' + (peakAlpha * 0.34).toFixed(3) + ')');
+    g.addColorStop(1.0, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, 1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
   }
 
   function createStudioEnvTexture(THREE, renderer) {
@@ -124,23 +169,17 @@
     c.height = 256;
     var ctx = c.getContext('2d');
     var bg = ctx.createLinearGradient(0, 0, 0, 256);
-    bg.addColorStop(0.0, '#E8FDFF');
-    bg.addColorStop(0.16, '#FFFFFF');
-    bg.addColorStop(0.28, '#6BEAF5');
-    bg.addColorStop(0.48, '#048794');
-    bg.addColorStop(0.68, '#014750');
-    bg.addColorStop(1.0, '#001C22');
+    bg.addColorStop(0.0, '#F4FEFF');
+    bg.addColorStop(0.18, '#FFFFFF');
+    bg.addColorStop(0.34, '#8FF0F8');
+    bg.addColorStop(0.52, '#06919E');
+    bg.addColorStop(0.72, '#014A53');
+    bg.addColorStop(1.0, '#001F25');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, 512, 256);
 
-    // Crisp studio softbox reflection highlights for glossy clearcoat
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
-    ctx.beginPath();
-    ctx.ellipse(150, 52, 96, 18, -0.08, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(380, 60, 80, 14, 0.08, 0, Math.PI * 2);
-    ctx.fill();
+    drawSoftEllipticalHighlight(ctx, 150, 52, 118, 28, -0.08, 0.85);
+    drawSoftEllipticalHighlight(ctx, 380, 60, 102, 24, 0.08, 0.82);
 
     var tex = new THREE.CanvasTexture(c);
     tex.mapping = THREE.EquirectangularReflectionMapping;
@@ -152,9 +191,90 @@
     return envRT;
   }
 
+  function createFeatheredStripTexture(THREE) {
+    var c = document.createElement('canvas');
+    c.width = 16;
+    c.height = 128;
+    var ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, 16, 128);
+    for (var y = 0; y < 128; y++) {
+      var v = y / 127;
+      var a = Math.pow(Math.sin(Math.PI * v), 1.65);
+      ctx.fillStyle = 'rgba(255, 255, 255, ' + a.toFixed(4) + ')';
+      ctx.fillRect(0, y, 16, 1);
+    }
+    var tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.ClampToEdgeWrapping;
+    tex.wrapT = THREE.ClampToEdgeWrapping;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.generateMipmaps = true;
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  function createFeatheredEllipseRibbon(THREE, rx, rz, yOffset, halfWidth, segments, colorHex, opacity, blending, stripTex) {
+    var positions = new Float32Array((segments + 1) * 2 * 3);
+    var uvs = new Float32Array((segments + 1) * 2 * 2);
+    var indices = [];
+
+    for (var i = 0; i <= segments; i++) {
+      var u = i / segments;
+      var a = u * Math.PI * 2;
+      var cosA = Math.cos(a);
+      var sinA = Math.sin(a);
+      var cx = rx * cosA;
+      var cz = rz * sinA;
+
+      var rawNx = cosA / rx;
+      var rawNz = sinA / rz;
+      var nLen = Math.hypot(rawNx, rawNz) || 1;
+      var nx = rawNx / nLen;
+      var nz = rawNz / nLen;
+
+      var pIdx = i * 6;
+      positions[pIdx] = cx - nx * halfWidth;
+      positions[pIdx + 1] = yOffset;
+      positions[pIdx + 2] = cz - nz * halfWidth;
+      positions[pIdx + 3] = cx + nx * halfWidth;
+      positions[pIdx + 4] = yOffset;
+      positions[pIdx + 5] = cz + nz * halfWidth;
+
+      var uvIdx = i * 4;
+      uvs[uvIdx] = u;
+      uvs[uvIdx + 1] = 0;
+      uvs[uvIdx + 2] = u;
+      uvs[uvIdx + 3] = 1;
+
+      if (i < segments) {
+        var va = i * 2;
+        var vb = va + 1;
+        var vc = va + 2;
+        var vd = va + 3;
+        indices.push(va, vb, vc, vb, vd, vc);
+      }
+    }
+
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+    geo.setIndex(indices);
+
+    var mat = new THREE.MeshBasicMaterial({
+      color: colorHex,
+      map: stripTex,
+      transparent: true,
+      opacity: opacity,
+      blending: blending || THREE.NormalBlending,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    return new THREE.Mesh(geo, mat);
+  }
+
   function buildEllipseCurve(THREE, rx, rz, yOffset) {
     var pts = [];
-    var segments = 96;
+    var segments = 240;
     for (var i = 0; i < segments; i++) {
       var a = (i / segments) * Math.PI * 2;
       pts.push(new THREE.Vector3(rx * Math.cos(a), yOffset, rz * Math.sin(a)));
@@ -162,9 +282,109 @@
     return new THREE.CatmullRomCurve3(pts, true);
   }
 
+  function createTaperedRibbon(THREE, segments, colorHex, stripTex) {
+    var positions = new Float32Array((segments + 1) * 2 * 3);
+    var colors = new Float32Array((segments + 1) * 2 * 3);
+    var uvs = new Float32Array((segments + 1) * 2 * 2);
+    var indices = [];
+    for (var i = 0; i <= segments; i++) {
+      var u = i / segments;
+      var uvIdx = i * 4;
+      uvs[uvIdx] = u;
+      uvs[uvIdx + 1] = 0;
+      uvs[uvIdx + 2] = u;
+      uvs[uvIdx + 3] = 1;
+      if (i < segments) {
+        var a = i * 2;
+        var b = a + 1;
+        var c = a + 2;
+        var d = a + 3;
+        indices.push(a, b, c, b, d, c);
+      }
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+    geo.setIndex(indices);
+
+    var mat = new THREE.MeshBasicMaterial({
+      color: colorHex,
+      map: stripTex,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.96,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    return {
+      mesh: new THREE.Mesh(geo, mat),
+      geo: geo,
+      segments: segments
+    };
+  }
+
+  function updateOrbitalProgressSweep(arc, head, halo, progress) {
+    var clamped = Math.max(0, Math.min(1, progress || 0));
+    var show = clamped > 0.002;
+    arc.mesh.visible = show;
+    if (head) head.visible = show;
+    if (halo) halo.visible = show;
+    if (!show) return;
+
+    var pos = arc.geo.attributes.position.array;
+    var col = arc.geo.attributes.color.array;
+    var segs = arc.segments;
+    var startAngle = Math.PI * 0.5;
+    var span = clamped * Math.PI * 2;
+    var y = PAD_Y + 0.018;
+
+    for (var i = 0; i <= segs; i++) {
+      var t = i / segs;
+      var a = startAngle - t * span;
+      var cosA = Math.cos(a);
+      var sinA = Math.sin(a);
+      var cx = RX * cosA;
+      var cz = RZ * sinA;
+      var rawNx = cosA / RX;
+      var rawNz = sinA / RZ;
+      var nLen = Math.hypot(rawNx, rawNz) || 1;
+      var nx = rawNx / nLen;
+      var nz = rawNz / nLen;
+      var halfW = 0.072 + 0.105 * Math.pow(t, 1.35);
+
+      var idx = i * 6;
+      pos[idx] = cx - nx * halfW;
+      pos[idx + 1] = y;
+      pos[idx + 2] = cz - nz * halfW;
+
+      pos[idx + 3] = cx + nx * halfW;
+      pos[idx + 4] = y;
+      pos[idx + 5] = cz + nz * halfW;
+
+      var glow = 0.24 + 0.76 * Math.pow(t, 1.6);
+      col[idx] = glow;
+      col[idx + 1] = glow;
+      col[idx + 2] = glow;
+      col[idx + 3] = glow;
+      col[idx + 4] = glow;
+      col[idx + 5] = glow;
+    }
+    arc.geo.attributes.position.needsUpdate = true;
+    arc.geo.attributes.color.needsUpdate = true;
+
+    var headAngle = startAngle - span;
+    var hx = RX * Math.cos(headAngle);
+    var hz = RZ * Math.sin(headAngle);
+    if (head) head.position.set(hx, y + 0.015, hz);
+    if (halo) halo.position.set(hx, y + 0.015, hz);
+  }
+
   function init(opts) {
     var stage = opts.stage;
     var mapLayer = opts.mapLayer;
+    var parallaxEl = opts.parallaxEl;
     var canvas = opts.canvas;
     var fallbackSvg = opts.fallbackSvg;
     var tourCard = opts.tourCard;
@@ -172,6 +392,8 @@
     var items = opts.items || [];
     var getCardEl = opts.getCardEl;
     var prefersReducedMotion = !!opts.prefersReducedMotion;
+    var cycleDurationSec = Math.max(2, (opts.cycleDurationMs || 8000) / 1000);
+    var onCycleComplete = typeof opts.onCycleComplete === 'function' ? opts.onCycleComplete : null;
 
     var state = {
       mode: 'svg-fallback',
@@ -182,16 +404,30 @@
       isMobile: false,
       rafId: null,
       lastTime: 0,
-      cometPhase: 0,
+      cycleProgress: 0,
+      cyclePaused: false,
+      mouseX: 0,
+      mouseY: 0,
+      smoothMouseX: 0,
+      smoothMouseY: 0,
       destroyed: false,
-      camParams: computeCameraParams(mapLayer.clientWidth, mapLayer.clientHeight)
+      camParams: computeCameraParams(mapLayer.clientWidth, mapLayer.clientHeight, false)
     };
 
-    var gl = null; // Three.js runtime bundle if active
+    var gl = null;
+
+    function getTargetPixelRatio() {
+      var dpr = window.devicePixelRatio || 1;
+      return state.isMobile
+        ? Math.min(Math.max(dpr, 2), 2)
+        : Math.min(Math.max(dpr, 2), 2.5);
+    }
 
     function teardownWebGL() {
       if (!gl) return;
       try {
+        if (gl.shadowTex) gl.shadowTex.dispose();
+        if (gl.featheredStripTex) gl.featheredStripTex.dispose();
         if (gl.envRT) gl.envRT.dispose();
         if (gl.renderer) gl.renderer.dispose();
       } catch (e) {}
@@ -223,103 +459,120 @@
           antialias: true,
           powerPreference: 'high-performance'
         });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setPixelRatio(getTargetPixelRatio());
         renderer.setClearColor(0x000000, 0);
         if (THREE.ACESFilmicToneMapping) {
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.08;
+          renderer.toneMappingExposure = 1.06;
         }
 
         var scene = new THREE.Scene();
         var envRT = createStudioEnvTexture(THREE, renderer);
         scene.environment = envRT.texture;
+        var featheredStripTex = createFeatheredStripTexture(THREE);
 
         var camera = new THREE.PerspectiveCamera(FOV_DEG, state.camParams.aspect, 0.5, 120);
 
-        // Daylight + high-contrast Teal studio lighting
-        scene.add(new THREE.HemisphereLight(0xC8F8FC, 0x011A20, 0.78));
-        var keyLight = new THREE.DirectionalLight(0xFFFFFF, 1.55);
-        keyLight.position.set(6, 15, 10);
+        // Daylight Studio lighting for the 3D Orbital Track
+        scene.add(new THREE.HemisphereLight(0xF6FCFD, 0x7BA5AE, 1.08));
+        var keyLight = new THREE.DirectionalLight(0xFFFFFF, 1.40);
+        keyLight.position.set(7, 16, 10);
         scene.add(keyLight);
 
-        var rimLight = new THREE.DirectionalLight(0x28E2F2, 0.85);
-        rimLight.position.set(-9, 6, -7);
+        var rimLight = new THREE.DirectionalLight(0x4CF0FF, 0.78);
+        rimLight.position.set(-10, 7, -8);
         scene.add(rimLight);
-
-        var frontAccent = new THREE.PointLight(0x4CF0FF, 0.95, 16);
-        frontAccent.position.set(0, 1.6, RZ + 0.6);
-        scene.add(frontAccent);
 
         var ringGroup = new THREE.Group();
         scene.add(ringGroup);
 
-        // 1. Tightly grounded soft cast ground shadow directly under the 3D tube
+        // 1. Soft grounded shadow under the 3D orbital track
         var shadowCanvas = createRadialShadowCanvas();
         var shadowTex = new THREE.CanvasTexture(shadowCanvas);
-        var shadowGeo = new THREE.PlaneGeometry(RX * 2.24, RZ * 2.24);
+        var shadowGeo = new THREE.PlaneGeometry(RX * 2.18, RZ * 2.18);
         var shadowMat = new THREE.MeshBasicMaterial({
           map: shadowTex,
           transparent: true,
           depthWrite: false,
-          opacity: 0.85
+          opacity: 0.48
         });
         var shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
         shadowMesh.rotation.x = -Math.PI / 2;
-        shadowMesh.position.y = -0.30;
+        shadowMesh.position.y = -0.32;
         ringGroup.add(shadowMesh);
 
-        // 2. Main sculpted glossy 3D elliptical TubeGeometry (uniform circular cross-section + undistorted normals)
+        // 2. Smooth Multi-Layer Precision 3D Orbital Track
+        // Layer A: Slim Glossy Glass-Teal Main Track + Soft Silhouette Aura Ribbon
         var mainCurve = buildEllipseCurve(THREE, RX, RZ, 0);
-        var torusGeo = new THREE.TubeGeometry(mainCurve, 180, RING_TUBE, 36, true);
+        var torusGeo = new THREE.TubeGeometry(mainCurve, 320, RING_TUBE, 40, true);
         var torusMat = new THREE.MeshPhysicalMaterial({
-          color: 0x026E79,
-          emissive: 0x012B32,
-          emissiveIntensity: 0.24,
-          metalness: 0.30,
-          roughness: 0.16,
+          color: 0x027682,
+          emissive: 0x01343C,
+          emissiveIntensity: 0.22,
+          metalness: 0.28,
+          roughness: 0.18,
           clearcoat: 1.0,
-          clearcoatRoughness: 0.08,
-          envMapIntensity: 1.2
+          clearcoatRoughness: 0.18,
+          envMapIntensity: 1.15,
+          transparent: true,
+          opacity: 0.92
         });
         var torusMesh = new THREE.Mesh(torusGeo, torusMat);
-        torusMesh.scale.set(1, 0.78, 1);
+        torusMesh.scale.set(1, 0.62, 1);
         ringGroup.add(torusMesh);
 
-        // 3. Top luminous specular cyan ridge along the crown of the 3D tube
-        var ridgeCurve = buildEllipseCurve(THREE, RX, RZ, 0.278);
-        var ridgeGeo = new THREE.TubeGeometry(ridgeCurve, 180, 0.032, 12, true);
-        var ridgeMat = new THREE.MeshBasicMaterial({
-          color: 0x9EF9FF,
-          transparent: true,
-          opacity: 0.86
-        });
-        var ridgeMesh = new THREE.Mesh(ridgeGeo, ridgeMat);
-        ringGroup.add(ridgeMesh);
+        var auraRibbon = createFeatheredEllipseRibbon(
+          THREE, RX, RZ, 0.0, 0.25, 256, 0x1CC0D1, 0.30, THREE.AdditiveBlending, featheredStripTex
+        );
+        auraRibbon.renderOrder = 1;
+        ringGroup.add(auraRibbon);
 
-        // 4. Two smooth bead-trail energy comets orbiting strictly along the 3D ellipse
-        var cometBeadGeo = new THREE.SphereGeometry(1, 12, 10);
-        var cometTrails = [];
-        for (var cIdx = 0; cIdx < 2; cIdx++) {
-          var beads = [];
-          for (var k = 0; k < 10; k++) {
-            var radius = 0.095 - k * 0.0078;
-            var beadMat = new THREE.MeshBasicMaterial({
-              color: k < 3 ? 0xE6FFFF : 0x4CF0FF,
-              transparent: true,
-              opacity: Math.max(0.12, 0.92 - k * 0.085),
-              blending: THREE.AdditiveBlending,
-              depthWrite: false
-            });
-            var bead = new THREE.Mesh(cometBeadGeo, beadMat);
-            bead.scale.set(radius, radius, radius);
-            ringGroup.add(bead);
-            beads.push(bead);
-          }
-          cometTrails.push(beads);
-        }
+        // Layer B: Feathered Outer Dark-Teal Gauge Rail & Inner Cyan Hairline Rail
+        var outerRibbon = createFeatheredEllipseRibbon(
+          THREE, RX + 0.32, RZ + 0.32, -0.02, 0.055, 256, 0x01535B, 0.52, THREE.NormalBlending, featheredStripTex
+        );
+        outerRibbon.renderOrder = 1;
+        ringGroup.add(outerRibbon);
 
-        // 5. 10 Glowing Anchor Pads synced with each module card
-        var padGeo = new THREE.CylinderGeometry(0.19, 0.24, 0.05, 24);
+        var innerRibbon = createFeatheredEllipseRibbon(
+          THREE, RX - 0.28, RZ - 0.28, 0.04, 0.048, 256, 0x6CF3FF, 0.78, THREE.AdditiveBlending, featheredStripTex
+        );
+        innerRibbon.renderOrder = 2;
+        ringGroup.add(innerRibbon);
+
+        // 3. Synchronized 360° Luminous Orbital Progress Sweep & Leading Comet Head
+        var progressArc = createTaperedRibbon(THREE, 200, 0x9EF9FF, featheredStripTex);
+        progressArc.mesh.renderOrder = 2;
+        ringGroup.add(progressArc.mesh);
+
+        var progressHead = new THREE.Mesh(
+          new THREE.SphereGeometry(0.11, 24, 20),
+          new THREE.MeshBasicMaterial({
+            color: 0xFFFFFF,
+            transparent: true,
+            opacity: 0.98,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          })
+        );
+        progressHead.renderOrder = 3;
+        ringGroup.add(progressHead);
+
+        var progressHalo = new THREE.Mesh(
+          new THREE.SphereGeometry(0.24, 24, 20),
+          new THREE.MeshBasicMaterial({
+            color: 0x4CF0FF,
+            transparent: true,
+            opacity: 0.42,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          })
+        );
+        progressHalo.renderOrder = 3;
+        ringGroup.add(progressHalo);
+
+        // 4. 8 Glowing 8C Anchor Pads synced with each module card
+        var padGeo = new THREE.BoxGeometry(0.32, 0.05, 0.32);
         var pads = items.map(function () {
           var padMat = new THREE.MeshBasicMaterial({
             color: 0x9EF9FF,
@@ -347,7 +600,11 @@
           scene: scene,
           camera: camera,
           envRT: envRT,
-          cometTrails: cometTrails,
+          shadowTex: shadowTex,
+          featheredStripTex: featheredStripTex,
+          progressArc: progressArc,
+          progressHead: progressHead,
+          progressHalo: progressHalo,
           pads: pads
         };
         return true;
@@ -358,19 +615,38 @@
     }
 
     function syncCamera() {
-      var w = mapLayer.clientWidth || 1280;
-      var h = mapLayer.clientHeight || 680;
-      state.camParams = computeCameraParams(w, h);
+      var w = (state.isMobile && canvas && canvas.clientWidth) ? canvas.clientWidth : (mapLayer.clientWidth || 1280);
+      var h = (state.isMobile && canvas && canvas.clientHeight) ? canvas.clientHeight : (mapLayer.clientHeight || 680);
+      state.camParams = computeCameraParams(w, h, state.isMobile);
 
       if (gl) {
         var cam = state.camParams;
         gl.camera.aspect = cam.aspect;
         gl.camera.position.set(cam.camX, cam.camY, cam.camZ);
-        gl.camera.lookAt(0, TARGET_Y, TARGET_Z);
+        gl.camera.lookAt(0, typeof cam.targetY === 'number' ? cam.targetY : TARGET_Y, TARGET_Z);
         gl.camera.updateProjectionMatrix();
         gl.camera.updateMatrixWorld();
+        gl.renderer.setPixelRatio(getTargetPixelRatio());
         gl.renderer.setSize(w, h, false);
       }
+    }
+
+    function applyStageParallax() {
+      if (!parallaxEl) return;
+      if (
+        state.isMobile ||
+        prefersReducedMotion ||
+        state.detailMode ||
+        (Math.abs(state.smoothMouseX) < 0.002 && Math.abs(state.smoothMouseY) < 0.002)
+      ) {
+        if (parallaxEl.style.transform) parallaxEl.style.transform = '';
+        return;
+      }
+      var rx = (-state.smoothMouseY * 2.0).toFixed(3);
+      var ry = (state.smoothMouseX * 2.0).toFixed(3);
+      var tiltMag = Math.max(Math.abs(state.smoothMouseX), Math.abs(state.smoothMouseY));
+      var s = (1 + 0.022 * tiltMag).toFixed(4);
+      parallaxEl.style.transform = 'perspective(1400px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) scale(' + s + ')';
     }
 
     function project3D(x, y, z) {
@@ -388,12 +664,12 @@
 
     function buildEllipsePathD(yLevel, scaleR) {
       var pts = [];
-      var steps = 96;
+      var steps = 180;
       var sr = scaleR || 1;
       for (var i = 0; i <= steps; i++) {
         var a = (i / steps) * Math.PI * 2;
         var p = project3D(RX * sr * Math.cos(a), yLevel, RZ * sr * Math.sin(a));
-        pts.push((i === 0 ? 'M ' : 'L ') + p.px.toFixed(1) + ' ' + p.py.toFixed(1));
+        pts.push((i === 0 ? 'M ' : 'L ') + p.px.toFixed(2) + ' ' + p.py.toFixed(2));
       }
       return pts.join(' ') + ' Z';
     }
@@ -403,16 +679,14 @@
       var w = state.camParams.w;
       var h = state.camParams.h;
       fallbackSvg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      fallbackSvg.setAttribute('shape-rendering', 'geometricPrecision');
 
       var shadowD = buildEllipsePathD(-0.34, 1.03);
-      var rimD = buildEllipsePathD(-0.08, 1.0);
       var bodyD = buildEllipsePathD(0.0, 1.0);
-      var ridgeD = buildEllipsePathD(0.18, 1.0);
-
-      var front = project3D(0, 0, RZ);
-      var back = project3D(0, 0, -RZ);
+      var ridgeBackD = buildEllipsePathD(0.10, 1.0);
       var right = project3D(RX, 0, 0);
-      var ringPixelWidth = Math.max(18, Math.round((right.px - w * 0.5) * 0.068));
+      var ringPixelWidth = Math.max(12, Math.round((right.px - w * 0.5) * 0.044));
+      var dashOffset = (100 * (1 - (state.cycleProgress || 0))).toFixed(2);
 
       fallbackSvg.innerHTML =
         '<defs>' +
@@ -422,16 +696,10 @@
             '<stop offset="100%" stop-color="#014D55" stop-opacity="0.98" />' +
           '</linearGradient>' +
           '<filter id="nxFallbackBlur"><feGaussianBlur stdDeviation="8" /></filter>' +
-          '<filter id="nxFallbackGlow"><feGaussianBlur stdDeviation="3" /></filter>' +
         '</defs>' +
-        '<path d="' + shadowD + '" fill="none" stroke="rgba(1, 36, 44, 0.34)" stroke-width="' + Math.round(ringPixelWidth * 1.35) + '" filter="url(#nxFallbackBlur)" />' +
-        '<path d="' + rimD + '" fill="none" stroke="#013D44" stroke-width="' + ringPixelWidth + '" />' +
+        '<path d="' + shadowD + '" fill="none" stroke="rgba(1, 36, 44, 0.28)" stroke-width="' + Math.round(ringPixelWidth * 1.4) + '" filter="url(#nxFallbackBlur)" />' +
         '<path d="' + bodyD + '" fill="none" stroke="url(#nxFallbackRingGrad)" stroke-width="' + ringPixelWidth + '" />' +
-        '<path d="' + ridgeD + '" fill="none" stroke="#78F7FF" stroke-opacity="0.72" stroke-width="' + Math.max(2, Math.round(ringPixelWidth * 0.16)) + '" filter="url(#nxFallbackGlow)" />' +
-        '<path d="' + ridgeD + '" fill="none" stroke="#D8FEFF" stroke-opacity="0.82" stroke-width="' + Math.max(1.5, Math.round(ringPixelWidth * 0.12)) + '" stroke-dasharray="36 220">' +
-          '<animate attributeName="stroke-dashoffset" from="0" to="-256" dur="4.2s" repeatCount="indefinite" />' +
-        '</path>';
-      void front; void back;
+        '<path id="nxFallbackProgressPath" d="' + ridgeBackD + '" pathLength="100" fill="none" stroke="#9EF9FF" stroke-opacity="0.92" stroke-linecap="round" stroke-width="' + Math.max(2.5, Math.round(ringPixelWidth * 0.26)) + '" stroke-dasharray="100" stroke-dashoffset="' + dashOffset + '" />';
     }
 
     function updateLayoutAndCards() {
@@ -439,26 +707,22 @@
       var total = items.length;
       if (!total) return;
 
-      // Anchor Hero Card & Light Beam cleanly relative to the front-center ring coordinate
-      var frontRing = project3D(0, 0, RZ);
-      var centerCore = project3D(0, 0.25, 0);
+      var sideLow = project3D(RX * Math.cos((24 * Math.PI) / 180), PAD_Y, RZ * Math.sin((24 * Math.PI) / 180));
       var stageH = state.camParams.h;
 
       if (tourCard) {
-        // Place Hero Card cleanly straddling the front ring with bottom padding safe inside stage
-        var cardH = tourCard.offsetHeight || 240;
-        var targetTop = Math.max(stageH * 0.44, Math.min(stageH - cardH - 22, frontRing.py - cardH * 0.50));
-        tourCard.style.bottom = 'auto';
-        tourCard.style.top = Math.round(targetTop) + 'px';
+        // Align Tour Card & Spotlight wings on a symmetrical bottom margin matching the top satellite headroom
+        var desiredGap = state.camParams.desiredGap || 44;
+        var cardH = tourCard.offsetHeight || 226;
+        var maxSafeBottom = Math.round(stageH - cardH - (sideLow.py + 8));
+        var actualBottom = Math.max(20, Math.min(desiredGap, maxSafeBottom));
+        tourCard.style.top = 'auto';
+        tourCard.style.bottom = actualBottom + 'px';
+        stage.style.setProperty('--nx-eco-dock-bottom', actualBottom + 'px');
       }
 
       if (heroBeam) {
-        var beamTop = Math.max(centerCore.py + 12, state.camParams.h * 0.44);
-        var beamBottom = Math.min(state.camParams.h - 24, frontRing.py + 18);
-        var beamH = Math.max(60, beamBottom - beamTop);
-        heroBeam.style.bottom = 'auto';
-        heroBeam.style.top = Math.round(beamTop) + 'px';
-        heroBeam.style.height = Math.round(beamH) + 'px';
+        heroBeam.style.display = gl ? 'none' : '';
       }
 
       for (var i = 0; i < total; i++) {
@@ -476,16 +740,16 @@
         var absOff = Math.abs(off);
         var isActiveSlot = absOff < 0.52;
 
-        // Update glowing pad on the 3D WebGL ring
         if (gl && gl.pads[i]) {
           gl.pads[i].position.set(x3d, PAD_Y, z3d);
+          gl.pads[i].rotation.y = -rad;
           gl.pads[i].visible = !isActiveSlot;
         }
 
         if (!card) continue;
         var pt = project3D(x3d, PAD_Y, z3d);
-        var depth = (Math.sin(rad) + 1) / 2; // 0 = back, 1 = front
-        var rotY = Math.round(-Math.cos(rad) * 18);
+        var depth = (Math.sin(rad) + 1) / 2;
+        var rotY = Math.round(-Math.cos(rad) * 16);
         var scale = (0.85 + depth * 0.15).toFixed(3);
 
         var fadeFront = absOff < 0.88 ? Math.max(0, (absOff - 0.52) / 0.36) : 1;
@@ -501,15 +765,12 @@
       }
     }
 
-    function updateComets(phase) {
-      if (!gl || !gl.cometTrails) return;
-      for (var c = 0; c < gl.cometTrails.length; c++) {
-        var baseAngle = phase + c * Math.PI;
-        var beads = gl.cometTrails[c];
-        for (var k = 0; k < beads.length; k++) {
-          var a = baseAngle - k * 0.036;
-          beads[k].position.set(RX * Math.cos(a), PAD_Y + 0.015, RZ * Math.sin(a));
-        }
+    function updateOverlayAndBeams() {
+      if (gl && gl.progressArc) {
+        updateOrbitalProgressSweep(gl.progressArc, gl.progressHead, gl.progressHalo, state.cycleProgress);
+      } else if (state.mode === 'svg-fallback' && fallbackSvg) {
+        var fp = fallbackSvg.querySelector('#nxFallbackProgressPath');
+        if (fp) fp.setAttribute('stroke-dashoffset', (100 * (1 - (state.cycleProgress || 0))).toFixed(2));
       }
     }
 
@@ -528,8 +789,7 @@
       var dt = Math.min(0.05, Math.max(0.001, (now - state.lastTime) / 1000));
       state.lastTime = now;
 
-      // Smooth angular orbital interpolation along the 3D curve
-      var total = items.length || 10;
+      var total = items.length || 8;
       var diff = shortestDiff(state.targetIndex, state.smoothIndex, total);
       if (prefersReducedMotion || Math.abs(diff) < 0.0015) {
         state.smoothIndex = state.targetIndex;
@@ -537,16 +797,30 @@
         state.smoothIndex = (state.smoothIndex + diff * (1 - Math.exp(-7.5 * dt)) + total) % total;
       }
 
-      if (!state.detailMode && !state.isMobile && state.inView) {
-        updateLayoutAndCards();
-        if (gl) {
-          if (!prefersReducedMotion) {
-            state.cometPhase += dt * 0.55;
+      // Smooth 2.5D whole-stage parallax damping
+      var pLerp = prefersReducedMotion ? 1 : (1 - Math.exp(-6.5 * dt));
+      state.smoothMouseX += (state.mouseX - state.smoothMouseX) * pLerp;
+      state.smoothMouseY += (state.mouseY - state.smoothMouseY) * pLerp;
+
+      if (!state.detailMode && state.inView) {
+        if (!prefersReducedMotion && !state.cyclePaused) {
+          state.cycleProgress += dt / cycleDurationSec;
+          if (state.cycleProgress >= 1) {
+            state.cycleProgress = 0;
+            if (onCycleComplete) onCycleComplete();
           }
-          updateComets(state.cometPhase);
+        }
+        applyStageParallax();
+        updateLayoutAndCards();
+        updateOverlayAndBeams();
+        if (gl) {
           gl.renderer.render(gl.scene, gl.camera);
         }
-        var needsMoreAnim = (gl && !prefersReducedMotion) || Math.abs(diff) >= 0.0015;
+
+        var needsMoreAnim = (!prefersReducedMotion && !state.cyclePaused)
+          || Math.abs(diff) >= 0.0015
+          || Math.abs(state.mouseX - state.smoothMouseX) > 0.002
+          || Math.abs(state.mouseY - state.smoothMouseY) > 0.002;
         if (needsMoreAnim) {
           state.rafId = window.requestAnimationFrame(renderFrame);
         }
@@ -554,36 +828,64 @@
     }
 
     function scheduleRender() {
-      if (state.destroyed || state.detailMode || state.isMobile || !state.inView) return;
+      if (state.destroyed || state.detailMode || !state.inView) return;
       if (!state.rafId) {
         state.lastTime = 0;
         state.rafId = window.requestAnimationFrame(renderFrame);
       }
     }
 
+    function handleMouseMove(e) {
+      if (state.isMobile || prefersReducedMotion || state.detailMode || !mapLayer) return;
+      var rect = mapLayer.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      state.mouseX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+      state.mouseY = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
+      scheduleRender();
+    }
+
+    function handleMouseLeave() {
+      state.mouseX = 0;
+      state.mouseY = 0;
+      scheduleRender();
+    }
+
     function handleResize() {
       state.isMobile = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
       if (state.isMobile) {
+        state.mouseX = 0;
+        state.mouseY = 0;
+        state.smoothMouseX = 0;
+        state.smoothMouseY = 0;
         if (tourCard) {
           tourCard.style.top = '';
           tourCard.style.bottom = '';
         }
+        stage.style.removeProperty('--nx-eco-dock-bottom');
         if (heroBeam) {
           heroBeam.style.top = '';
           heroBeam.style.bottom = '';
           heroBeam.style.height = '';
         }
-        return;
       }
+      applyStageParallax();
       syncCamera();
       if (state.mode === 'svg-fallback') drawFallbackSvg();
       updateLayoutAndCards();
-      if (gl) updateComets(state.cometPhase);
+      if (gl) {
+        updateOverlayAndBeams();
+        gl.renderer.render(gl.scene, gl.camera);
+      }
       scheduleRender();
     }
 
     initWebGL();
     handleResize();
+
+    if (mapLayer) {
+      mapLayer.addEventListener('mousemove', handleMouseMove, { passive: true });
+      mapLayer.addEventListener('mouseleave', handleMouseLeave, { passive: true });
+    }
 
     var resizeObserver = null;
     if (typeof ResizeObserver === 'function') {
@@ -606,7 +908,7 @@
 
     return {
       setTargetIndex: function (idx, instant) {
-        var total = items.length || 10;
+        var total = items.length || 8;
         state.targetIndex = ((idx % total) + total) % total;
         if (instant || prefersReducedMotion) {
           state.smoothIndex = state.targetIndex;
@@ -620,6 +922,19 @@
           handleResize();
         }
       },
+      setCyclePaused: function (paused) {
+        state.cyclePaused = !!paused;
+        if (!state.cyclePaused) scheduleRender();
+      },
+      resetCycle: function () {
+        state.cycleProgress = 0;
+        updateOverlayAndBeams();
+        if (gl) gl.renderer.render(gl.scene, gl.camera);
+        scheduleRender();
+      },
+      getCycleProgress: function () {
+        return state.cycleProgress;
+      },
       getMode: function () {
         return state.mode;
       },
@@ -628,6 +943,10 @@
         if (state.rafId) window.cancelAnimationFrame(state.rafId);
         if (resizeObserver) resizeObserver.disconnect();
         if (intersectionObserver) intersectionObserver.disconnect();
+        if (mapLayer) {
+          mapLayer.removeEventListener('mousemove', handleMouseMove);
+          mapLayer.removeEventListener('mouseleave', handleMouseLeave);
+        }
         window.removeEventListener('resize', handleResize);
         teardownWebGL();
       }
