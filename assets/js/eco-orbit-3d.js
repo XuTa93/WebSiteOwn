@@ -52,7 +52,7 @@
     var targetY = isMobile ? -0.15 : TARGET_Y;
 
     if (!isMobile) {
-      var desiredBackNodePy = Math.round(safeH * 0.13) + 80;
+      var desiredBackNodePy = Math.round(safeH * 0.085) + 76;
       var lo = -4.5;
       var hi = 1.5;
       for (var it = 0; it < 18; it++) {
@@ -711,15 +711,16 @@
       if (!total) return;
 
       var frontLow = project3D(0, PAD_Y, RZ);
+      var ringFront = project3D(0, 0, RZ);
       var stageH = state.camParams.h;
 
       if (tourCard) {
-        // Lock Tour Card at a constant 24px below the front of the ellipse across all desktop widths
+        // Lock Tour Card cleanly below the front ring & active downward arrow across all desktop widths
         var cardH = state.cachedCardH || 165;
-        var desiredTop = Math.round(frontLow.py + 24);
-        var maxTop = Math.max(24, stageH - cardH - 12);
+        var desiredTop = Math.round(Math.max(frontLow.py, ringFront.py) + 26);
+        var maxTop = Math.max(24, stageH - cardH - 14);
         var actualTop = Math.min(desiredTop, maxTop);
-        var actualBottom = Math.max(12, stageH - (actualTop + cardH));
+        var actualBottom = Math.max(14, stageH - (actualTop + cardH));
         tourCard.style.bottom = 'auto';
         tourCard.style.top = actualTop + 'px';
         stage.style.setProperty('--nx-eco-dock-bottom', actualBottom + 'px');
