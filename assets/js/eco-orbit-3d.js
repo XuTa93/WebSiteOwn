@@ -21,7 +21,7 @@
   // Ordered offsets around the 8-slot 3D ring: 0 is front-center (90 deg), +/-4 meet at back-center (-90 deg === 270 deg)
   // Front-arc flow runs left-to-right (156 -> 90 -> 24 deg) as active index increments 01 -> 08 -> 01
   var SLOT_OFFSETS = [-4, -3, -2, -1, 0, 1, 2, 3, 4];
-  var SLOT_ANGLES = [-90, -52, -16, 24, 90, 156, 196, 232, 270];
+  var SLOT_ANGLES = [-90, -48, -4, 42, 90, 138, 184, 228, 270];
 
   function angleForOffset(off) {
     if (off <= -4) return -90;
@@ -52,7 +52,7 @@
     var targetY = isMobile ? -0.15 : TARGET_Y;
 
     if (!isMobile) {
-      var desiredBackNodePy = desiredGap + 84;
+      var desiredBackNodePy = Math.round(safeH * 0.13) + 80;
       var lo = -4.5;
       var hi = 1.5;
       for (var it = 0; it < 18; it++) {
@@ -392,7 +392,7 @@
     var items = opts.items || [];
     var getCardEl = opts.getCardEl;
     var prefersReducedMotion = !!opts.prefersReducedMotion;
-    var cycleDurationSec = Math.max(2, (opts.cycleDurationMs || 8000) / 1000);
+    var cycleDurationSec = Math.max(2, (opts.cycleDurationMs || 10000) / 1000);
     var onCycleComplete = typeof opts.onCycleComplete === 'function' ? opts.onCycleComplete : null;
 
     var state = {
@@ -410,6 +410,9 @@
       mouseY: 0,
       smoothMouseX: 0,
       smoothMouseY: 0,
+      layoutDirty: true,
+      cachedCardH: tourCard ? (tourCard.offsetHeight || 165) : 165,
+      lastIdleRenderTime: 0,
       destroyed: false,
       camParams: computeCameraParams(mapLayer.clientWidth, mapLayer.clientHeight, false)
     };
@@ -707,17 +710,18 @@
       var total = items.length;
       if (!total) return;
 
-      var sideLow = project3D(RX * Math.cos((24 * Math.PI) / 180), PAD_Y, RZ * Math.sin((24 * Math.PI) / 180));
+      var frontLow = project3D(0, PAD_Y, RZ);
       var stageH = state.camParams.h;
 
       if (tourCard) {
-        // Align Tour Card & Spotlight wings on a symmetrical bottom margin matching the top satellite headroom
-        var desiredGap = state.camParams.desiredGap || 44;
-        var cardH = tourCard.offsetHeight || 226;
-        var maxSafeBottom = Math.round(stageH - cardH - (sideLow.py + 8));
-        var actualBottom = Math.max(20, Math.min(desiredGap, maxSafeBottom));
-        tourCard.style.top = 'auto';
-        tourCard.style.bottom = actualBottom + 'px';
+        // Lock Tour Card at a constant 24px below the front of the ellipse across all desktop widths
+        var cardH = state.cachedCardH || 165;
+        var desiredTop = Math.round(frontLow.py + 24);
+        var maxTop = Math.max(24, stageH - cardH - 12);
+        var actualTop = Math.min(desiredTop, maxTop);
+        var actualBottom = Math.max(12, stageH - (actualTop + cardH));
+        tourCard.style.bottom = 'auto';
+        tourCard.style.top = actualTop + 'px';
         stage.style.setProperty('--nx-eco-dock-bottom', actualBottom + 'px');
       }
 
@@ -743,7 +747,7 @@
         if (gl && gl.pads[i]) {
           gl.pads[i].position.set(x3d, PAD_Y, z3d);
           gl.pads[i].rotation.y = -rad;
-          gl.pads[i].visible = !isActiveSlot;
+          gl.pads[i].visible = true;
         }
 
         if (!card) continue;
@@ -752,8 +756,7 @@
         var rotY = Math.round(-Math.cos(rad) * 16);
         var scale = (0.85 + depth * 0.15).toFixed(3);
 
-        var fadeFront = absOff < 0.88 ? Math.max(0, (absOff - 0.52) / 0.36) : 1;
-        var opacity = (isActiveSlot ? 0 : (0.86 + depth * 0.14) * fadeFront).toFixed(2);
+        var opacity = (0.86 + depth * 0.14).toFixed(2);
 
         card.classList.toggle('is-active', isActiveSlot);
         card.style.left = pt.px.toFixed(1) + 'px';
@@ -761,7 +764,7 @@
         card.style.transform = 'translate(-50%, -100%) translateY(-8px) scale(' + scale + ') rotateY(' + rotY + 'deg)';
         card.style.zIndex = String(Math.round(8 + depth * 12));
         card.style.opacity = opacity;
-        card.style.pointerEvents = isActiveSlot || fadeFront < 0.35 ? 'none' : 'auto';
+        card.style.pointerEvents = 'auto';
       }
     }
 
@@ -794,7 +797,7 @@
       if (prefersReducedMotion || Math.abs(diff) < 0.0015) {
         state.smoothIndex = state.targetIndex;
       } else {
-        state.smoothIndex = (state.smoothIndex + diff * (1 - Math.exp(-7.5 * dt)) + total) % total;
+        state.smoothIndex = (state.smoothIndex + diff * (1 - Math.exp(-3.8 * dt)) + total) % total;
       }
 
       // Smooth 2.5D whole-stage parallax damping
@@ -802,7 +805,7 @@
       state.smoothMouseX += (state.mouseX - state.smoothMouseX) * pLerp;
       state.smoothMouseY += (state.mouseY - state.smoothMouseY) * pLerp;
 
-      if (!state.detailMode && state.inView) {
+      if (!state.detailMode && state.inView && !document.hidden) {
         if (!prefersReducedMotion && !state.cyclePaused) {
           state.cycleProgress += dt / cycleDurationSec;
           if (state.cycleProgress >= 1) {
@@ -810,17 +813,28 @@
             if (onCycleComplete) onCycleComplete();
           }
         }
-        applyStageParallax();
-        updateLayoutAndCards();
-        updateOverlayAndBeams();
-        if (gl) {
-          gl.renderer.render(gl.scene, gl.camera);
+        var isOrbitMoving = Math.abs(diff) >= 0.0015 || state.layoutDirty;
+        var isParallaxMoving = Math.abs(state.mouseX - state.smoothMouseX) > 0.002
+          || Math.abs(state.mouseY - state.smoothMouseY) > 0.002;
+
+        if (isParallaxMoving || state.layoutDirty) {
+          applyStageParallax();
+        }
+        if (isOrbitMoving) {
+          updateLayoutAndCards();
+          state.layoutDirty = false;
+        }
+        if (isOrbitMoving || isParallaxMoving || (now - state.lastIdleRenderTime) >= 80) {
+          state.lastIdleRenderTime = now;
+          updateOverlayAndBeams();
+          if (gl) {
+            gl.renderer.render(gl.scene, gl.camera);
+          }
         }
 
         var needsMoreAnim = (!prefersReducedMotion && !state.cyclePaused)
           || Math.abs(diff) >= 0.0015
-          || Math.abs(state.mouseX - state.smoothMouseX) > 0.002
-          || Math.abs(state.mouseY - state.smoothMouseY) > 0.002;
+          || isParallaxMoving;
         if (needsMoreAnim) {
           state.rafId = window.requestAnimationFrame(renderFrame);
         }
@@ -828,7 +842,7 @@
     }
 
     function scheduleRender() {
-      if (state.destroyed || state.detailMode || !state.inView) return;
+      if (state.destroyed || state.detailMode || !state.inView || document.hidden) return;
       if (!state.rafId) {
         state.lastTime = 0;
         state.rafId = window.requestAnimationFrame(renderFrame);
@@ -851,6 +865,8 @@
     }
 
     function handleResize() {
+      state.layoutDirty = true;
+      if (tourCard) state.cachedCardH = tourCard.offsetHeight || 165;
       state.isMobile = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
       if (state.isMobile) {
         state.mouseX = 0;
@@ -893,6 +909,18 @@
       resizeObserver.observe(mapLayer);
       if (tourCard) resizeObserver.observe(tourCard);
     }
+    function handleVisibilityChange() {
+      if (document.hidden) {
+        if (state.rafId) {
+          window.cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+      } else {
+        state.lastTime = 0;
+        scheduleRender();
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     window.addEventListener('resize', handleResize, { passive: true });
 
     var intersectionObserver = null;
@@ -910,10 +938,18 @@
       setTargetIndex: function (idx, instant) {
         var total = items.length || 8;
         state.targetIndex = ((idx % total) + total) % total;
+        state.layoutDirty = true;
+        if (tourCard) state.cachedCardH = tourCard.offsetHeight || 165;
         if (instant || prefersReducedMotion) {
           state.smoothIndex = state.targetIndex;
           updateLayoutAndCards();
+          state.layoutDirty = false;
         }
+        scheduleRender();
+      },
+      invalidateLayout: function () {
+        state.layoutDirty = true;
+        if (tourCard) state.cachedCardH = tourCard.offsetHeight || 165;
         scheduleRender();
       },
       setDetailMode: function (isDetail) {
@@ -947,6 +983,7 @@
           mapLayer.removeEventListener('mousemove', handleMouseMove);
           mapLayer.removeEventListener('mouseleave', handleMouseLeave);
         }
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
         window.removeEventListener('resize', handleResize);
         teardownWebGL();
       }
