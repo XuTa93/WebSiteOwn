@@ -352,7 +352,8 @@
       var nLen = Math.hypot(rawNx, rawNz) || 1;
       var nx = rawNx / nLen;
       var nz = rawNz / nLen;
-      var halfW = 0.072 + 0.105 * Math.pow(t, 1.35);
+      var tSqrt = t * Math.sqrt(t);
+      var halfW = 0.072 + 0.105 * tSqrt;
 
       var idx = i * 6;
       pos[idx] = cx - nx * halfW;
@@ -363,7 +364,7 @@
       pos[idx + 4] = y;
       pos[idx + 5] = cz + nz * halfW;
 
-      var glow = 0.24 + 0.76 * Math.pow(t, 1.6);
+      var glow = 0.24 + 0.76 * (t * t);
       col[idx] = glow;
       col[idx + 1] = glow;
       col[idx + 2] = glow;
@@ -412,18 +413,16 @@
       smoothMouseY: 0,
       layoutDirty: true,
       cachedCardH: tourCard ? (tourCard.offsetHeight || 165) : 165,
-      lastIdleRenderTime: 0,
       destroyed: false,
       camParams: computeCameraParams(mapLayer.clientWidth, mapLayer.clientHeight, false)
     };
 
     var gl = null;
+    var _projVec = null;
 
     function getTargetPixelRatio() {
       var dpr = window.devicePixelRatio || 1;
-      return state.isMobile
-        ? Math.min(Math.max(dpr, 2), 2)
-        : Math.min(Math.max(dpr, 2), 2.5);
+      return Math.min(Math.max(dpr, 1.5), 2);
     }
 
     function teardownWebGL() {
@@ -507,16 +506,14 @@
         // 2. Smooth Multi-Layer Precision 3D Orbital Track
         // Layer A: Slim Glossy Glass-Teal Main Track + Soft Silhouette Aura Ribbon
         var mainCurve = buildEllipseCurve(THREE, RX, RZ, 0);
-        var torusGeo = new THREE.TubeGeometry(mainCurve, 320, RING_TUBE, 40, true);
-        var torusMat = new THREE.MeshPhysicalMaterial({
+        var torusGeo = new THREE.TubeGeometry(mainCurve, 240, RING_TUBE, 28, true);
+        var torusMat = new THREE.MeshStandardMaterial({
           color: 0x027682,
           emissive: 0x01343C,
-          emissiveIntensity: 0.22,
-          metalness: 0.28,
-          roughness: 0.18,
-          clearcoat: 1.0,
-          clearcoatRoughness: 0.18,
-          envMapIntensity: 1.15,
+          emissiveIntensity: 0.24,
+          metalness: 0.30,
+          roughness: 0.16,
+          envMapIntensity: 1.22,
           transparent: true,
           opacity: 0.92
         });
@@ -525,26 +522,26 @@
         ringGroup.add(torusMesh);
 
         var auraRibbon = createFeatheredEllipseRibbon(
-          THREE, RX, RZ, 0.0, 0.25, 256, 0x1CC0D1, 0.30, THREE.AdditiveBlending, featheredStripTex
+          THREE, RX, RZ, 0.0, 0.25, 192, 0x1CC0D1, 0.30, THREE.AdditiveBlending, featheredStripTex
         );
         auraRibbon.renderOrder = 1;
         ringGroup.add(auraRibbon);
 
         // Layer B: Feathered Outer Dark-Teal Gauge Rail & Inner Cyan Hairline Rail
         var outerRibbon = createFeatheredEllipseRibbon(
-          THREE, RX + 0.32, RZ + 0.32, -0.02, 0.055, 256, 0x01535B, 0.52, THREE.NormalBlending, featheredStripTex
+          THREE, RX + 0.32, RZ + 0.32, -0.02, 0.055, 192, 0x01535B, 0.52, THREE.NormalBlending, featheredStripTex
         );
         outerRibbon.renderOrder = 1;
         ringGroup.add(outerRibbon);
 
         var innerRibbon = createFeatheredEllipseRibbon(
-          THREE, RX - 0.28, RZ - 0.28, 0.04, 0.048, 256, 0x6CF3FF, 0.78, THREE.AdditiveBlending, featheredStripTex
+          THREE, RX - 0.28, RZ - 0.28, 0.04, 0.048, 192, 0x6CF3FF, 0.78, THREE.AdditiveBlending, featheredStripTex
         );
         innerRibbon.renderOrder = 2;
         ringGroup.add(innerRibbon);
 
         // 3. Synchronized 360° Luminous Orbital Progress Sweep & Leading Comet Head
-        var progressArc = createTaperedRibbon(THREE, 200, 0x9EF9FF, featheredStripTex);
+        var progressArc = createTaperedRibbon(THREE, 128, 0x9EF9FF, featheredStripTex);
         progressArc.mesh.renderOrder = 2;
         ringGroup.add(progressArc.mesh);
 
@@ -654,12 +651,12 @@
 
     function project3D(x, y, z) {
       if (gl) {
-        var v = new gl.THREE.Vector3(x, y, z);
-        v.project(gl.camera);
+        if (!_projVec) _projVec = new gl.THREE.Vector3();
+        _projVec.set(x, y, z).project(gl.camera);
         return {
-          px: (v.x * 0.5 + 0.5) * state.camParams.w,
-          py: (-v.y * 0.5 + 0.5) * state.camParams.h,
-          ndcZ: v.z
+          px: (_projVec.x * 0.5 + 0.5) * state.camParams.w,
+          py: (-_projVec.y * 0.5 + 0.5) * state.camParams.h,
+          ndcZ: _projVec.z
         };
       }
       return projectPureJS(x, y, z, state.camParams);
@@ -721,13 +718,20 @@
         var maxTop = Math.max(24, stageH - cardH - 14);
         var actualTop = Math.min(desiredTop, maxTop);
         var actualBottom = Math.max(14, stageH - (actualTop + cardH));
-        tourCard.style.bottom = 'auto';
-        tourCard.style.top = actualTop + 'px';
-        stage.style.setProperty('--nx-eco-dock-bottom', actualBottom + 'px');
+        if (tourCard._nxTop !== actualTop) {
+          tourCard.style.bottom = 'auto';
+          tourCard.style.top = actualTop + 'px';
+          tourCard._nxTop = actualTop;
+        }
+        if (stage._nxDockBottom !== actualBottom) {
+          stage.style.setProperty('--nx-eco-dock-bottom', actualBottom + 'px');
+          stage._nxDockBottom = actualBottom;
+        }
       }
 
       if (heroBeam) {
-        heroBeam.style.display = gl ? 'none' : '';
+        var beamDisp = gl ? 'none' : '';
+        if (heroBeam.style.display !== beamDisp) heroBeam.style.display = beamDisp;
       }
 
       for (var i = 0; i < total; i++) {
@@ -756,16 +760,30 @@
         var depth = (Math.sin(rad) + 1) / 2;
         var rotY = Math.round(-Math.cos(rad) * 16);
         var scale = (0.85 + depth * 0.15).toFixed(3);
-
         var opacity = (0.86 + depth * 0.14).toFixed(2);
+        var zIdx = String(Math.round(8 + depth * 12));
+        var nextTf = 'translate3d(' + pt.px.toFixed(1) + 'px, ' + pt.py.toFixed(1) + 'px, 0) translate(-50%, -100%) translateY(-8px) scale(' + scale + ') rotateY(' + rotY + 'deg)';
 
-        card.classList.toggle('is-active', isActiveSlot);
-        card.style.left = pt.px.toFixed(1) + 'px';
-        card.style.top = pt.py.toFixed(1) + 'px';
-        card.style.transform = 'translate(-50%, -100%) translateY(-8px) scale(' + scale + ') rotateY(' + rotY + 'deg)';
-        card.style.zIndex = String(Math.round(8 + depth * 12));
-        card.style.opacity = opacity;
-        card.style.pointerEvents = 'auto';
+        if (card._nxActive !== isActiveSlot) {
+          card.classList.toggle('is-active', isActiveSlot);
+          card._nxActive = isActiveSlot;
+        }
+        if (card._nxTf !== nextTf) {
+          card.style.transform = nextTf;
+          card._nxTf = nextTf;
+        }
+        if (card._nxZ !== zIdx) {
+          card.style.zIndex = zIdx;
+          card._nxZ = zIdx;
+        }
+        if (card._nxOp !== opacity) {
+          card.style.opacity = opacity;
+          card._nxOp = opacity;
+        }
+        if (card._nxPe !== 'auto') {
+          card.style.pointerEvents = 'auto';
+          card._nxPe = 'auto';
+        }
       }
     }
 
@@ -798,7 +816,7 @@
       if (prefersReducedMotion || Math.abs(diff) < 0.0015) {
         state.smoothIndex = state.targetIndex;
       } else {
-        state.smoothIndex = (state.smoothIndex + diff * (1 - Math.exp(-3.8 * dt)) + total) % total;
+        state.smoothIndex = (state.smoothIndex + diff * (1 - Math.exp(-4.8 * dt)) + total) % total;
       }
 
       // Smooth 2.5D whole-stage parallax damping
@@ -825,12 +843,10 @@
           updateLayoutAndCards();
           state.layoutDirty = false;
         }
-        if (isOrbitMoving || isParallaxMoving || (now - state.lastIdleRenderTime) >= 80) {
-          state.lastIdleRenderTime = now;
-          updateOverlayAndBeams();
-          if (gl) {
-            gl.renderer.render(gl.scene, gl.camera);
-          }
+        // Always update 60fps when progress sweep or camera/orbit is active (no 80ms frame-skip stutter)
+        updateOverlayAndBeams();
+        if (gl) {
+          gl.renderer.render(gl.scene, gl.camera);
         }
 
         var needsMoreAnim = (!prefersReducedMotion && !state.cyclePaused)
