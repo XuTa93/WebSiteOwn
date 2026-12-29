@@ -1482,7 +1482,7 @@
       ],
       "applications": [],
       "dfsIntegration": "",
-      "image": "assets/images/products/teracom-tcw242.webp?v=20261228094930",
+      "image": "https://media.dfs.vn/products/teracom-tcw242.webp?v=20261229112855",
       "datasheetUrl": "https://www.teracomsystems.com/ethernet/industrial-iot-module-tcw242"
     },
     {
