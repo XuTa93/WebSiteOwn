@@ -10,6 +10,7 @@
   <link rel="icon" href="favicon.ico?v=20261127" sizes="32x32" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261127" />
   <meta name="theme-color" content="#262626" />
+  <meta name="robots" content="noindex, follow" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -97,7 +98,7 @@
       background: var(--nx-surface-alt);
       margin: 0;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
     h1, h2, h3, h4 { line-height: 1.22; letter-spacing: -0.02em; margin-top: 0; }
     code, pre { font-family: var(--nx-ff-mono); }
@@ -135,7 +136,7 @@
     }
 
     .nx-nav { display: none; height: 100%; gap: 0.25rem; align-items: center; }
-    @media (min-width: 960px) { .nx-nav { display: flex; } }
+    @media (min-width: 1000px) { .nx-nav { display: flex; } }
     .nx-nav a {
       text-decoration: none; color: var(--nx-text); font-size: 0.875rem; font-weight: 600;
       height: 100%; padding: 0 0.75rem; display: inline-flex; align-items: center;
@@ -172,7 +173,7 @@
     }
     .nx-menu-toggle.is-open .nx-ico-menu { display: none; }
     .nx-menu-toggle.is-open .nx-ico-close { display: block; }
-    @media (min-width: 960px) { .nx-menu-toggle { display: none; } }
+    @media (min-width: 1000px) { .nx-menu-toggle { display: none; } }
 
     @media (max-width: 479px) {
       .nx-header-inner { padding: 0 0.6rem; gap: 0.3rem; }
@@ -193,7 +194,7 @@
       overflow-y: auto; overscroll-behavior: contain;
     }
     .nx-mobile-nav.is-open { display: block; animation: mobSlide 0.14s ease-out; }
-    @media (min-width: 960px) { .nx-mobile-nav, .nx-mobile-nav.is-open { display: none !important; } }
+    @media (min-width: 1000px) { .nx-mobile-nav, .nx-mobile-nav.is-open { display: none !important; } }
 
     .nx-mob-inner { padding: 0.5rem 1.25rem 0.85rem; display: grid; gap: 0.125rem; }
     .nx-mob-link {
@@ -264,7 +265,7 @@
     }
     .ds-title { font-size: 1.625rem; font-weight: 700; margin-bottom: 0.5rem; }
     .ds-title::after {
-      content: ""; display: block; width: 56px; height: 4px;
+      content: ""; display: block; width: 56px; height: 2px;
       background: var(--nx-brand); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); margin-top: 0.5rem;
     }
     .ds-desc { color: var(--nx-text-muted); margin: 0 0 1.75rem; max-width: 780px; }
@@ -382,13 +383,14 @@
     }
     .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; }
     .swatch {
-      border-radius: var(--nx-radius-m); overflow: hidden; border: 1px solid var(--nx-border);
+      border-radius: var(--nx-radius-m); overflow: hidden; border: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(38, 38, 38, 0.06), 0 3px 10px rgba(38, 38, 38, 0.05);
       background: var(--nx-surface); cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
       text-align: left; padding: 0; font-family: inherit; position: relative;
       display: flex; flex-direction: column; justify-content: flex-start;
     }
     .swatch::after {
-      content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3.5px; z-index: 3;
+      content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; z-index: 3;
       background: var(--nx-brand); transform: scaleX(0); transform-origin: left center;
       transition: transform 0.22s ease;
     }
@@ -480,7 +482,7 @@
     .comp-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
     @media (min-width: 900px) { .comp-grid { grid-template-columns: 1fr 1fr; } }
     .comp-box { border: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(38, 38, 38, 0.05), 0 3px 10px rgba(38, 38, 38, 0.05); border-radius: var(--nx-radius-m); padding: 1.5rem; min-width: 0; background: var(--nx-surface); }
-    .comp-box h4 { font-size: 0.875rem; font-family: var(--nx-ff-mono); text-transform: uppercase; color: var(--nx-text-muted); margin-bottom: 1rem; }
+    .comp-box h3, .comp-box h4 { font-size: 0.875rem; font-family: var(--nx-ff-mono); text-transform: uppercase; color: var(--nx-text-muted); margin-bottom: 1rem; }
 
     /* Industrial Status Tags */
     .status-pill {
@@ -940,7 +942,7 @@
 
         <div class="comp-grid">
           <div class="comp-box">
-            <h4>Hệ thống Nút bấm (Buttons)</h4>
+            <h3>Hệ thống Nút bấm (Buttons)</h3>
             <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1.25rem;">
               <button type="button" class="nx-btn nx-btn--primary">Đặt lịch demo</button>
               <button type="button" class="nx-btn nx-btn--secondary">Xem dự án</button>
@@ -953,7 +955,7 @@
           </div>
 
           <div class="comp-box">
-            <h4>Huy hiệu trạng thái máy & Lô sản xuất (Andon / QC Badges)</h4>
+            <h3>Huy hiệu trạng thái máy & Lô sản xuất (Andon / QC Badges)</h3>
             <div style="display: flex; flex-wrap: wrap; gap: 0.625rem; margin-bottom: 1.25rem;">
               <span class="status-pill status-pill--run"><span class="status-dot"></span>RUN · Đang sản xuất</span>
               <span class="status-pill status-pill--idle"><span class="status-dot"></span>IDLE · Chờ chuyển mã</span>
@@ -979,15 +981,19 @@
           Toàn bộ biến CSS dưới đây đã được nhúng trực tiếp vào <code>index.html</code> và <code>Products.html</code>, sử dụng tông màu chủ đạo <strong>Teal (<code>#026A74 → #0699A8</code>)</strong> trong <code>:root</code>.
         </p>
 
-        <pre class="code-block"><code>/* Tông màu chủ đạo: XANH LỤC BẢO (TEAL) */
+        <pre class="code-block"><code>/* Tông màu chủ đạo: XANH LỤC BẢO (TEAL) — SSOT: assets/css/dfs-core.css */
 :root {
-  /* Typography: Inter (UI & Display) + IBM Plex Mono (Technical/Code) */
+  /* 1. Layout */
+  --nx-header-height: 72px;
+  --nx-container-max: 1300px;
+
+  /* 2. Typography: Inter (UI &amp; Display) + IBM Plex Mono (Technical/Code) */
   --nx-ff-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --nx-ff-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --nx-ff-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  /* Brand Palette — Tông màu Xanh lục bảo (Teal) */
-  --nx-brand: #026A74;               /* Xanh lục bảo chủ đạo (DFS & icon) */
+  /* 3. Brand Palette — Tông màu Xanh lục bảo (Teal) */
+  --nx-brand: #026A74;               /* Xanh lục bảo chủ đạo (DFS &amp; icon) */
   --nx-brand-alt: #01535B;           /* Biến thể xanh lục bảo đậm */
   --nx-brand-secondary: #0699A8;     /* Xanh lục bảo phụ / chuyển sắc */
   --nx-brand-secondary-alt: #058390; /* Biến thể xanh lục bảo phụ */
@@ -995,20 +1001,54 @@
   --nx-brand-pressed: #01535B;
   --nx-brand-subtle: #E6F4F6;
   --nx-brand-subtle-active: #CCE9ED;
+  --nx-accent-teal: #0699A8;
   --nx-brand-on-dark: #1CC0D1;
-  --nx-brand-gradient: linear-gradient(135deg, #026A74 0%, #0699A8 100%);
   --nx-on-brand: #FFFFFF;
+  --nx-brand-rgb: 2, 106, 116;
+  --nx-brand-gradient: linear-gradient(135deg, #026A74 0%, #0699A8 100%);
+  --nx-ghost-dark-bg: #182628;
+  --nx-ghost-dark-hover: #1E3236;
+  --nx-cta-end: #024249;
 
-  /* Core Neutrals — Đen mờ #262626 & Trắng ngà #F5F5F5 */
-  --nx-steel-900: #262626;           /* Đen mờ / Xám rất tối (Tên & chức danh) */
+  /* 4. Industrial Neutrals — Đen mờ #262626 &amp; Trắng ngà #F5F5F5 */
+  --nx-steel-900: #262626;
   --nx-steel-800: #303030;
   --nx-steel-700: #3D3D3D;
   --nx-surface: #FFFFFF;
-  --nx-surface-alt: #F5F5F5;         /* Trắng ngà / Xám nhạt (Nền chính) */
+  --nx-surface-alt: #F5F5F5;
+  --nx-border: rgba(38, 38, 38, 0.10);
+  --nx-border-strong: rgba(38, 38, 38, 0.18);
+
+  /* 5. Text Hierarchy */
   --nx-text: #262626;
   --nx-text-muted: #5C6661;
   --nx-text-inverse: #FFFFFF;
   --nx-text-brand: #026A74;
+
+  /* 6. Semantic Shop-floor Status (Andon / MES) */
+  --nx-status-run: #026A74;
+  --nx-status-run-bg: #E6F4F6;
+  --nx-status-run-text: #01535B;
+  --nx-status-idle: #F5A524;
+  --nx-status-idle-bg: #FEF3E2;
+  --nx-status-idle-text: #B54708;
+  --nx-status-down: #D92D20;
+  --nx-status-down-bg: #FEE4E2;
+  --nx-status-down-text: #B42318;
+  --nx-status-info: #2E90FA;
+  --nx-status-info-bg: #EFF8FF;
+  --nx-status-info-text: #175CD3;
+
+  /* 7. Spacing &amp; Radius (8C Industrial Precision Scale) */
+  --nx-radius-xs: 2px;
+  --nx-radius-s: 3px;
+  --nx-radius-m: 4px;
+  --nx-radius-l: 6px;
+  --nx-radius-tag: 2px;
+
+  /* 8. Elevation */
+  --nx-elev-1: 0 0.125rem 0.25rem rgba(38, 38, 38, 0.10), 0 0 0.125rem rgba(38, 38, 38, 0.08);
+  --nx-elev-2: 0 0.25rem 1rem rgba(38, 38, 38, 0.12), 0 0 0.125rem rgba(38, 38, 38, 0.10);
 }</code></pre>
       </div>
     </section>
@@ -1046,7 +1086,7 @@
           if (willOpen) {
             if (headerEl) {
               const b = Math.max(64, Math.ceil(headerEl.getBoundingClientRect().bottom));
-              mobNav.style.maxHeight = 'calc(100vh - ' + b + 'px)';
+              mobNav.style.maxHeight = 'calc(100dvh - ' + b + 'px)';
             }
             mobNav.classList.add('is-open');
             mobBtn.classList.add('is-open');
@@ -1066,7 +1106,7 @@
           if (e.key === 'Escape') closeMobileNav();
         });
         window.addEventListener('resize', function () {
-          if (window.innerWidth >= 960) closeMobileNav();
+          if (window.innerWidth >= 1000) closeMobileNav();
         });
       }
 

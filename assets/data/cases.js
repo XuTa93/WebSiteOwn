@@ -104,7 +104,7 @@
       hardwareUsed: [
         { sku: 'DFS-SW-EMS', role: 'Theo dõi điện – hơi – nước lạnh theo mẻ nấu, cảnh báo vượt ngưỡng & báo cáo ESG' },
         { sku: 'DFS-SW-MES', role: 'Đồng bộ sản lượng chiết rót thực tế để tính suất tiêu hao năng lượng kWh/hl' },
-        { sku: 'PM5560', role: 'Đồng hồ đo điện năng 3 pha đa chức năng tại trạm biến áp & khu vực Chiller' },
+        { sku: 'PowerLogic PM5560', role: 'Đồng hồ đo điện năng 3 pha đa chức năng tại trạm biến áp & khu vực Chiller' },
         { sku: 'M4M 30', role: 'Giám sát chất lượng điện năng, sóng hài và hệ số công suất động cơ công suất lớn' },
         { sku: 'UNO-2484G', role: 'Gateway Modbus TCP/RTU thu thập liên tục thông số năng lượng toàn nhà máy' }
       ],

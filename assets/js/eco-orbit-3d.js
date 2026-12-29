@@ -428,6 +428,12 @@
     function teardownWebGL() {
       if (!gl) return;
       try {
+        if (Array.isArray(gl.geometries)) {
+          gl.geometries.forEach(function (g) { try { if (g && g.dispose) g.dispose(); } catch (e) {} });
+        }
+        if (Array.isArray(gl.materials)) {
+          gl.materials.forEach(function (m) { try { if (m && m.dispose) m.dispose(); } catch (e) {} });
+        }
         if (gl.shadowTex) gl.shadowTex.dispose();
         if (gl.featheredStripTex) gl.featheredStripTex.dispose();
         if (gl.envRT) gl.envRT.dispose();
@@ -594,6 +600,28 @@
         state.mode = 'webgl';
         if (stage) stage.setAttribute('data-orbit-engine', 'webgl');
 
+        var geometries = [
+          shadowGeo,
+          torusGeo,
+          auraRibbon.geometry,
+          outerRibbon.geometry,
+          innerRibbon.geometry,
+          progressArc.geo,
+          progressHead.geometry,
+          progressHalo.geometry,
+          padGeo
+        ];
+        var materials = [
+          shadowMat,
+          torusMat,
+          auraRibbon.material,
+          outerRibbon.material,
+          innerRibbon.material,
+          progressArc.mesh.material,
+          progressHead.material,
+          progressHalo.material
+        ].concat(pads.map(function (p) { return p.material; }));
+
         gl = {
           THREE: THREE,
           renderer: renderer,
@@ -602,6 +630,8 @@
           envRT: envRT,
           shadowTex: shadowTex,
           featheredStripTex: featheredStripTex,
+          geometries: geometries,
+          materials: materials,
           progressArc: progressArc,
           progressHead: progressHead,
           progressHalo: progressHalo,
@@ -858,8 +888,60 @@
       }
     }
 
+    var mobileCycleTimer = null;
+    var resizeRaf = 0;
+
+    function stopMobileCycleTimer() {
+      if (mobileCycleTimer) {
+        clearInterval(mobileCycleTimer);
+        mobileCycleTimer = null;
+      }
+    }
+
+    function syncMobileCycleTimer() {
+      var shouldRun = state.isMobile
+        && !state.destroyed
+        && !state.detailMode
+        && !state.cyclePaused
+        && state.inView
+        && !document.hidden
+        && !prefersReducedMotion;
+      if (!shouldRun) {
+        stopMobileCycleTimer();
+        return;
+      }
+      if (mobileCycleTimer) return;
+      state.lastTime = performance.now();
+      mobileCycleTimer = setInterval(function () {
+        if (state.destroyed || state.detailMode || state.cyclePaused || !state.inView || document.hidden) {
+          stopMobileCycleTimer();
+          return;
+        }
+        var now = performance.now();
+        var dt = Math.min(1000, Math.max(0, now - (state.lastTime || now)));
+        state.lastTime = now;
+        state.cycleProgress += (dt / 1000) / cycleDurationSec;
+        if (state.cycleProgress >= 1) {
+          state.cycleProgress = 0;
+          if (onCycleComplete) onCycleComplete();
+        }
+      }, 250);
+    }
+
     function scheduleRender() {
-      if (state.destroyed || state.detailMode || !state.inView || document.hidden) return;
+      if (state.destroyed || state.detailMode || !state.inView || document.hidden) {
+        stopMobileCycleTimer();
+        return;
+      }
+      if (state.isMobile) {
+        if (state.rafId) {
+          window.cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+        syncMobileCycleTimer();
+        return;
+      }
+      stopMobileCycleTimer();
       if (!state.rafId) {
         state.lastTime = 0;
         state.rafId = window.requestAnimationFrame(renderFrame);
@@ -893,23 +975,38 @@
         if (tourCard) {
           tourCard.style.top = '';
           tourCard.style.bottom = '';
+          tourCard._nxTop = null;
         }
         stage.style.removeProperty('--nx-eco-dock-bottom');
+        stage._nxDockBottom = null;
         if (heroBeam) {
           heroBeam.style.top = '';
           heroBeam.style.bottom = '';
           heroBeam.style.height = '';
         }
       }
-      applyStageParallax();
-      syncCamera();
-      if (state.mode === 'svg-fallback') drawFallbackSvg();
-      updateLayoutAndCards();
-      if (gl) {
-        updateOverlayAndBeams();
-        gl.renderer.render(gl.scene, gl.camera);
+      if (!state.isMobile) {
+        applyStageParallax();
+        syncCamera();
+        if (state.mode === 'svg-fallback') drawFallbackSvg();
+        updateLayoutAndCards();
+        if (gl) {
+          updateOverlayAndBeams();
+          gl.renderer.render(gl.scene, gl.camera);
+        }
+      } else if (state.rafId) {
+        window.cancelAnimationFrame(state.rafId);
+        state.rafId = null;
       }
       scheduleRender();
+    }
+
+    function queueResize() {
+      if (resizeRaf) return;
+      resizeRaf = window.requestAnimationFrame(function () {
+        resizeRaf = 0;
+        handleResize();
+      });
     }
 
     initWebGL();
@@ -922,12 +1019,13 @@
 
     var resizeObserver = null;
     if (typeof ResizeObserver === 'function') {
-      resizeObserver = new ResizeObserver(handleResize);
+      resizeObserver = new ResizeObserver(queueResize);
       resizeObserver.observe(mapLayer);
       if (tourCard) resizeObserver.observe(tourCard);
     }
     function handleVisibilityChange() {
       if (document.hidden) {
+        stopMobileCycleTimer();
         if (state.rafId) {
           window.cancelAnimationFrame(state.rafId);
           state.rafId = null;
@@ -938,7 +1036,7 @@
       }
     }
     document.addEventListener('visibilitychange', handleVisibilityChange);
-    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('resize', queueResize, { passive: true });
 
     var intersectionObserver = null;
     if (typeof IntersectionObserver === 'function' && stage) {
@@ -973,6 +1071,12 @@
         state.detailMode = !!isDetail;
         if (!state.detailMode) {
           handleResize();
+        } else {
+          stopMobileCycleTimer();
+          if (state.rafId) {
+            window.cancelAnimationFrame(state.rafId);
+            state.rafId = null;
+          }
         }
       },
       setCyclePaused: function (paused) {
@@ -993,6 +1097,8 @@
       },
       destroy: function () {
         state.destroyed = true;
+        stopMobileCycleTimer();
+        if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
         if (state.rafId) window.cancelAnimationFrame(state.rafId);
         if (resizeObserver) resizeObserver.disconnect();
         if (intersectionObserver) intersectionObserver.disconnect();
@@ -1001,7 +1107,7 @@
           mapLayer.removeEventListener('mouseleave', handleMouseLeave);
         }
         document.removeEventListener('visibilitychange', handleVisibilityChange);
-        window.removeEventListener('resize', handleResize);
+        window.removeEventListener('resize', queueResize);
         teardownWebGL();
       }
     };

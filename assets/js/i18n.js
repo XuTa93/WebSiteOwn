@@ -63,6 +63,10 @@ window.DFS_I18N = {
       vi: "Sản phẩm",
       en: "Products"
     },
+    "nav.partners": {
+      vi: "Đối tác",
+      en: "Partners"
+    },
     "nav.platform": {
       vi: "Nền tảng",
       en: "Platform"
@@ -110,8 +114,8 @@ window.DFS_I18N = {
       en: "Software & Partner Hardware Categories"
     },
     "mega.prod.cat_desc": {
-      vi: "Phần mềm DFS kết hợp thiết bị chính hãng của 7 đối tác công nghiệp",
-      en: "DFS software paired with authentic hardware from 7 industrial partners"
+      vi: "Phần mềm DFS kết hợp thiết bị chính hãng của 8 đối tác công nghiệp",
+      en: "DFS software paired with authentic hardware from 8 industrial partners"
     },
     "mega.prod.c1": { vi: "Phần mềm DFS Smart Factory", en: "DFS Smart Factory Software" },
     "mega.prod.c2": { vi: "Edge Computing & IIoT Gateway", en: "Edge Computing & IIoT Gateways" },
@@ -134,8 +138,8 @@ window.DFS_I18N = {
     "mega.prod.b3": { vi: "Trạm Kiểm tra Ngoại quan Edge AI (AOI)", en: "Edge AI Visual Inspection Station" },
     "mega.prod.b4": { vi: "Trạm Thao tác Phòng sạch & Hồ sơ lô eBR", en: "Cleanroom Paperless & eBR Station" },
 
-    "mega.prod.s1_title": { vi: "Thiết bị 7 Hãng Đối tác", en: "7 Hardware Partners" },
-    "mega.prod.s1_desc": { vi: "Advantech, Cognex, Honeywell, TSC, Siemens, Schneider & ABB", en: "Advantech, Cognex, Honeywell, TSC, Siemens, Schneider & ABB" },
+    "mega.prod.s1_title": { vi: "Thiết bị 8 Hãng Đối tác", en: "8 Hardware Partners" },
+    "mega.prod.s1_desc": { vi: "Advantech, Cognex, Honeywell, TSC, Siemens, Schneider, ABB & Teracom", en: "Advantech, Cognex, Honeywell, TSC, Siemens, Schneider, ABB & Teracom" },
     "mega.prod.s2_title": { vi: "Combo Phần mềm + Thiết bị", en: "Software + Hardware Kits" },
     "mega.prod.s2_desc": { vi: "Cấu hình chuẩn hóa giúp thí điểm nhanh trong 4–6 tuần", en: "Pre-validated bundles for 4–6 week line pilots" },
     "mega.prod.s3_title": { vi: "Xem Dự án Thực tế", en: "Proven Factory Results" },
@@ -190,8 +194,8 @@ window.DFS_I18N = {
 
     "mega.sol.s1_title": { vi: "Khảo sát nhà máy miễn phí", en: "Free Factory Walkthrough" },
     "mega.sol.s1_desc": { vi: "Đánh giá 1 ngày tại xưởng & nhận lộ trình ROI chi tiết", en: "1-day on-site assessment & detailed ROI roadmap" },
-    "mega.sol.s2_title": { vi: "Hệ sinh thái 7 Đối tác", en: "7 Hardware Partners" },
-    "mega.sol.s2_desc": { vi: "Advantech, Cognex, Honeywell, TSC, Siemens, Schneider & ABB", en: "Advantech, Cognex, Honeywell, TSC, Siemens, Schneider & ABB" },
+    "mega.sol.s2_title": { vi: "Hệ sinh thái 8 Đối tác", en: "8 Hardware Partners" },
+    "mega.sol.s2_desc": { vi: "Advantech, Cognex, Honeywell, TSC, Siemens, Schneider, ABB & Teracom", en: "Advantech, Cognex, Honeywell, TSC, Siemens, Schneider, ABB & Teracom" },
     "mega.sol.s3_title": { vi: "Kết quả thực tế tại VN", en: "Proven Factory Results" },
     "mega.sol.s3_desc": { vi: "Tăng 18% OEE và truy xuất lô hàng dưới 30 giây", en: "+18% OEE gain and lot traceability in under 30 seconds" },
 
@@ -755,7 +759,7 @@ window.DFS_I18N = {
     "footer.col4": { vi: "Công ty & Đối tác", en: "Company & Partners" },
     "footer.c4.l1": { vi: "Về DFS", en: "About DFS" },
     "footer.c4.l2": { vi: "Hệ thống nhận diện (Brand Guide)", en: "Brand Identity & Design System" },
-    "footer.c4.l3": { vi: "Hệ sinh thái 7 Đối tác", en: "7 Hardware Partners" },
+    "footer.c4.l3": { vi: "Hệ sinh thái 8 Đối tác", en: "8 Hardware Partners" },
     "footer.c4.l4": { vi: "Mở Giỏ báo giá RFQ", en: "Open RFQ Quote Cart" },
 
     "footer.col5": { vi: "Liên hệ", en: "Contact" },
@@ -1629,8 +1633,19 @@ window.DFS_I18N = {
       }
     }
 
-    // Gọi Geo-IP siêu nhẹ (api.country.is), nếu lỗi mạng tự động fallback sang geojs.io
-    fetch("https://api.country.is/", { cache: "no-store" })
+    function fetchWithTimeout(url, ms) {
+      if (typeof AbortController !== "function") {
+        return fetch(url, { cache: "no-store" });
+      }
+      const ctrl = new AbortController();
+      const timer = setTimeout(function () { ctrl.abort(); }, ms || 2500);
+      return fetch(url, { cache: "no-store", signal: ctrl.signal }).finally(function () {
+        clearTimeout(timer);
+      });
+    }
+
+    // Gọi Geo-IP siêu nhẹ (api.country.is), timeout 2.5s, lỗi tự fallback sang geojs.io
+    fetchWithTimeout("https://api.country.is/", 2500)
       .then(function (res) {
         if (!res.ok) throw new Error("GeoIP primary failed");
         return res.json();
@@ -1639,7 +1654,7 @@ window.DFS_I18N = {
         if (data && data.country) applyCountryCode(data.country);
       })
       .catch(function () {
-        fetch("https://get.geojs.io/v1/ip/country.json", { cache: "no-store" })
+        fetchWithTimeout("https://get.geojs.io/v1/ip/country.json", 2500)
           .then(function (res) {
             if (!res.ok) throw new Error("GeoIP fallback failed");
             return res.json();

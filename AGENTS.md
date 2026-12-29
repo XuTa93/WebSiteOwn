@@ -94,20 +94,20 @@ Không bao giờ sử dụng nút bo tròn mềm dạng viên thuốc (`border-r
 ### 3.1. Nút Primary (`.nx-btn--primary`)
 - **Hình khối:** Chevron 5 cạnh mũi nhọn hướng phải:
   `clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%);`
-- **Màu sắc:** Nền `#18C96E`, chữ đen thép `#101714` (`font-weight: 700`).
-- **Hover:** Nền `#26E080`, vươn mũi nhọn nhẹ sang phải (`padding-right: 2.2rem; margin-right: -0.25rem;`).
+- **Màu sắc:** Nền `var(--nx-brand)` (`#026A74`), chữ trắng `#FFFFFF` (`font-weight: 700`).
+- **Hover:** Nền `var(--nx-brand-hover)` (`#0699A8`), vươn mũi nhọn nhẹ sang phải (`padding-right: 2.2rem; margin-right: -0.25rem;`).
 
 ### 3.2. Nút Secondary trên Nền Sáng (`.nx-btn--secondary`) — Precision Hairline 1px
 - **Hình khối:** Chevron 6 cạnh có rãnh chữ V bên trái khớp nối nút Primary:
   `clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 9px 50%);`
-- **Cấu trúc viền siêu mảnh 1px toàn bộ chu vi (Precision Hairline 1px):** Lớp ngoài `rgba(16, 23, 20, 0.18)`, lớp trong `::before` nền trắng `#FFFFFF` co lùi chính xác `1px` (`top: 1px; bottom: 1px; left: 1.2px; right: 1.2px;`) giúp viền hiển thị sắc nét, đồng đều trên cả 6 cạnh (kể cả rãnh chữ V bên trái và mũi tên nhọn bên phải).
-- **Hover:** Lớp ngoài chuyển xanh ngọc bích `var(--nx-brand)`, lớp trong `var(--nx-brand-subtle)`, chữ xanh `var(--nx-text-brand)`.
+- **Cấu trúc viền siêu mảnh 1px toàn bộ chu vi (Precision Hairline 1px):** Lớp ngoài `rgba(38, 38, 38, 0.20)`, lớp trong `::before` nền trắng `#FFFFFF` co lùi chính xác `1px` (`top: 1px; bottom: 1px; left: 1.2px; right: 1.2px;`) giúp viền hiển thị sắc nét, đồng đều trên cả 6 cạnh (kể cả rãnh chữ V bên trái và mũi tên nhọn bên phải).
+- **Hover:** Lớp ngoài chuyển xanh lục bảo `var(--nx-brand)` (`#026A74`), lớp trong `var(--nx-brand-subtle)` (`#E6F4F6`), chữ xanh `var(--nx-text-brand)`.
 
 ### 3.3. Nút Secondary trên Nền Tối (`.nx-btn--ghost-light`) — Precision Hairline 1px
 - **Hình khối:** Chevron 6 cạnh có rãnh chữ V bên trái:
   `clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 9px 50%);`
-- **Cấu trúc viền siêu mảnh 1px toàn bộ chu vi:** Lớp ngoài trắng mờ `rgba(255, 255, 255, 0.45)`, lớp trong `::before` nền thép đậm `#16231D` co lùi `1px`. Đảm bảo viền sắc nét, không bị mất nét ở rãnh chữ V bên trái và đầu mũi tên bên phải.
-- **Hover:** Lớp ngoài chuyển sang xanh ngọc bích `var(--nx-brand)`, lớp trong `#1B2F25`, chữ `var(--nx-brand)`.
+- **Cấu trúc viền siêu mảnh 1px toàn bộ chu vi:** Lớp ngoài trắng mờ `rgba(255, 255, 255, 0.45)`, lớp trong `::before` nền `--nx-ghost-dark-bg` (`#182628`) co lùi `1px`. Đảm bảo viền sắc nét, không bị mất nét ở rãnh chữ V bên trái và đầu mũi tên bên phải.
+- **Hover:** Lớp ngoài chuyển sang `var(--nx-brand-on-dark)` (`#1CC0D1`), lớp trong `--nx-ghost-dark-hover` (`#1E3236`), chữ `#FFFFFF` / `var(--nx-brand-on-dark)`.
 
 ### 3.4. Nút Cỡ Nhỏ (`.nx-btn--sm`)
 - Dùng cho Topbar/Header CTA: `padding: 0.45rem 1.35rem 0.45rem 0.85rem; font-size: 0.8rem;` (`clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);`).
@@ -119,30 +119,22 @@ Không bao giờ sử dụng nút bo tròn mềm dạng viên thuốc (`border-r
 > **QUY CHUẨN THIẾT KẾ MỚI (0px Stroke Weight):**
 > Nhằm loại bỏ cảm giác đóng hộp nặng nề của viền đen 3px và viền xám 1px, toàn bộ thẻ sử dụng **Gợn Viền Quang Học (Optical Contour)**: không dùng border stroke, phân định bề mặt bằng chênh lệch độ sáng nền (Surface Contrast) kết hợp đổ bóng vi mô (Micro-ambient Elevation).
 
-1. **Thẻ & Khung trên nền sáng (`.nx-card`, `.nx-promo-card`, `.nx-pain`, `.nx-step`, `.nx-trace-demo`, `.nx-number`, `.ac-spot-card`, `.ac-single-card` — Phương Án 1B: Inset Specular Highlight):**
+1. **Thẻ & Khung trên nền sáng (`.nx-card`, `.nx-promo-card`, `.dfs-item-card`, `.dfs-partner-pill-card` — Inset Specular Highlight):**
    - Viền bao: `border: none;` (0px stroke thickness).
-   - Gợn viền quang học bắt sáng (Apple Specular Highlight): `box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(16, 23, 20, 0.05), 0 3px 10px rgba(16, 23, 20, 0.05);`
-   - Hover: `box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 0 0 1px rgba(24, 201, 110, 0.28), 0 6px 18px rgba(16, 23, 20, 0.08); transform: translateY(-3px);`
+   - Gợn viền quang học bắt sáng: `box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(38, 38, 38, 0.06), 0 3px 10px rgba(38, 38, 38, 0.05);`
+   - Hover: `box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 0 0 1px rgba(var(--nx-brand-rgb), 0.30), 0 6px 18px rgba(38, 38, 38, 0.08); transform: translateY(-3px);`
    - Bo góc: `border-radius: var(--nx-radius-m);`
-   - Dải nhấn ngọc bích đỉnh/chân thẻ: Vạch xanh ngọc bích siêu mảnh `2px` (`var(--nx-brand)`) vát xéo 8C (`clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%);`), mở rộng toàn dải khi hover.
+   - Dải nhấn Teal đỉnh/chân thẻ: Vạch siêu mảnh `2px` (`var(--nx-brand)`) vát xéo 8C (`clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%);`), mở rộng toàn dải khi hover.
 
 1.1. **Quy Chuẩn Độ Dày Viền Toàn Diện (Universal Thin Border Scale):**
-   - **Hairline 1px (Đường viền bao & ô tròn):** Toàn bộ đường viền tròn (.nx-axis-spot-thumb), ô số (.nx-flow li::before), viền nút chevrons (.nx-btn--secondary, .nx-btn--ghost-light), ô nhập liệu (.nx-input, input, select, textarea) và nút menu di động (.nx-menu-toggle) bắt buộc dùng viền siêu mảnh chuẩn xác **1px** (`1px solid ...`).
-   - **Chỉ số điểm nhấn 2px (Accents & Highlights):** Các vạch chỉ thị trạng thái active (tab underline, mobile drawer border, dải vát xéo đỉnh thẻ, vạch nhấn callout/toast bên trái) chuẩn hóa đồng nhất độ dày **2px** (`2px solid var(--nx-brand)` hoặc `height: 2px;`).
-   - **Tuyệt đối không dùng stroke thô cứng 2.5px, 3px, 4px trên bất kỳ thành phần nào.**
-   - Viền bao: `border: none;` (0px stroke thickness).
-   - Gợn viền quang học bắt sáng (Apple Specular Highlight): `box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(16, 23, 20, 0.05), 0 3px 10px rgba(16, 23, 20, 0.05);`
-   - Hover: `box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 0 0 1px rgba(24, 201, 110, 0.28), 0 6px 18px rgba(16, 23, 20, 0.08); transform: translateY(-3px);`
-   - Bo góc: `border-radius: var(--nx-radius-m);`
-   - Dải nhấn ngọc bích đỉnh thẻ: Vạch xanh ngọc bích siêu mảnh `2px` (`var(--nx-brand)`) vát xéo 8C (`clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%);`), mở rộng toàn dải khi hover.
-   - **Đồng bộ hóa thẻ có số thứ tự (`.nx-pain`, `.nx-step`):** Cả 2 nhóm thẻ đều đồng bộ số thứ tự lớn `1.6rem` in đậm màu ngọc bích `var(--nx-brand)` (`IBM Plex Mono`), vạch đỉnh chuẩn `64px`, tiêu đề `1.05rem Bold`, và chân thẻ dạng nhãn quang học không stroke viền đứng thô.
-2. **Thẻ Tab Giải pháp (`.nx-tab`):**
-   - Tab phẳng `border: none;` bắt sáng `box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 0 1px rgba(16, 23, 20, 0.04), 0 2px 6px rgba(16, 23, 20, 0.03);`.
-   - Vạch xanh ngọc bích `2.5px` trên đỉnh trượt mở khi hover hoặc active.
+   - **Hairline 1px (Đường viền bao & ô tròn):** Toàn bộ đường viền tròn (`.nx-axis-spot-thumb`), ô số, viền nút chevrons (`.nx-btn--secondary`, `.nx-btn--ghost-light`), ô nhập liệu (`.nx-input`, `input`, `select`, `textarea`) và nút menu di động (`.nx-menu-toggle`) dùng viền mảnh chuẩn xác **1px** (`1px solid ...`).
+   - **Chỉ số điểm nhấn 2px (Accents & Highlights):** Các vạch chỉ thị trạng thái active (tab underline, mobile drawer border, dải vát xéo đỉnh thẻ, vạch nhấn callout/toast bên trái) chuẩn hóa độ dày **2px** (`2px solid var(--nx-brand)` hoặc `height: 2px;`).
+2. **Thẻ Tab & Bộ Lọc (`.nx-axis-tab`, `.dfs-chip`):**
+   - Viền mảnh quang học đồng nhất tông `#262626` và điểm nhấn `var(--nx-brand)` (`#026A74`), mở rộng chỉ thị trái → phải khi hover/active.
 3. **Thẻ & Khung trên nền tối (`.nx-cta`, `.nx-spec-card`, `.nx-tier`):**
    - Viền bao: `border: none;`
-   - Gợn viền quang học: `box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.07);` (hoặc `inset 0 1px 0 rgba(255,255,255,0.20), inset 0 0 0 1px rgba(255,255,255,0.10)` cho CTA banner).
-   - Tầng Core ISA-95 (`.nx-tier--core`): `box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 0 0 1.5px var(--nx-brand), 0 8px 24px rgba(24, 201, 110, 0.14);`
+   - Gợn viền quang học: `box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.07);`
+   - Điểm nhấn Teal trên nền tối: `inset 0 0 0 1.5px var(--nx-brand-on-dark), 0 8px 24px rgba(var(--nx-brand-rgb), 0.20);`
 4. **Hiệu ứng Viền Gạch Xanh Chạy Từ Trái Sang Phải:**
    - Mọi mục menu, link, tab, filter, card có vạch nhấn đều dùng chuyển động quét từ trái sang phải: `transform: scaleX(0); transform-origin: left center; transition: transform 0.2s ease;` chuyển sang `scaleX(1)` khi `:hover` / `:focus-visible`.
 
@@ -181,3 +173,25 @@ Trước khi hoàn thành bất kỳ lượt chỉnh sửa giao diện nào:
 2. **Chạy kiểm tra trực quan bằng Chrome:** Chụp màn hình và đọc lại các ảnh ở cả 2 chế độ Desktop (`1440×900`) và Mobile (`390×844` / `360×780`).
 3. **Kiểm tra Console:** Số lỗi console (`Runtime.consoleAPICalled` / `Runtime.exceptionThrown`) phải bằng **0**.
 4. **Bảo toàn khả năng truy cập (A11y):** Luôn giữ nguyên hỗ trợ `@media (prefers-reduced-motion: reduce)`.
+
+---
+
+## 8. Quy Chuẩn Kỹ Thuật Sân Khấu 3D, Ảnh Thiết Bị & Cache-Buster (`#solutions`)
+
+### 8.1. Hiệu Năng & Độ Mịn Sân Khấu 3D ([`assets/js/eco-orbit-3d.js`](file:///d:/Project/WebSite/assets/js/eco-orbit-3d.js) & [`index.html`](file:///d:/Project/WebSite/index.html))
+1. **Render 60 FPS & WebGL nhẹ:**
+   - Trong `renderFrame`, luôn cập nhật vệt tiến trình và render WebGL đồng bộ VSync (không đặt bộ hãm theo thời gian kiểu `lastIdleRenderTime >= 80`).
+   - Giới hạn `getTargetPixelRatio()` trong khoảng **`1.5–2.0`**, dùng `MeshStandardMaterial` cho thân vòng chính và tái sử dụng một biến `_projVec` trong `project3D()` thay vì cấp phát `Vector3` mới mỗi frame.
+   - Khử răng cưa bằng dải ribbon làm mượt biên (`createFeatheredEllipseRibbon`), nguồn sáng môi trường mềm (`drawSoftEllipticalHighlight`) và bỏ các chi tiết notch/ống siêu mảnh dễ gãy pixel.
+2. **Tối ưu GPU Compositor & Tránh Layout Thrashing:**
+   - Trong `applyStageParallax()`, đưa `.nx-eco-parallax-plane` về không biến đổi (`transform` rỗng) khi chuột ở trạng thái nghỉ để giữ điểm ảnh canvas sắc nét 1:1.
+   - Crossfade `.nx-eco-bg-video` thuần bằng **`opacity`** (không chạy animation `filter: blur()` hay `transform: scale()` trên `<video>` đang phát).
+   - Giữ `.nx-eco-orbit-node` ở `left: 0; top: 0` với `will-change: transform, opacity`, cập nhật vị trí hoàn toàn qua **`translate3d(...)` + kiểm tra thay đổi (dirty-check)**; không gắn `backdrop-filter` hay animation `box-shadow` lặp lên 8 thẻ vệ tinh đang xoay.
+   - Kích hoạt lại các class animation đổi trạng thái (`.is-swapping`, `.is-updating`) qua `window.requestAnimationFrame(...)` thay vì ép reflow đồng bộ bằng `void el.offsetWidth`.
+
+### 8.2. Tỷ Lệ Ảnh Thiết Bị (`object-fit: contain`)
+- Toàn bộ ảnh phần cứng/thiết bị trong `.nx-eco-spot-media img` và `.nx-fp-media img` (dữ liệu từ [`assets/js/eco-media-config.js`](file:///d:/Project/WebSite/assets/js/eco-media-config.js)) bắt buộc đặt **`object-fit: contain; object-position: center;`** để các thiết bị dạng đứng (như IIoT Gateway, Remote I/O) hiển thị trọn vẹn theo đúng tỷ lệ gốc, tránh `object-fit: cover` gây cắt mất đầu/đáy.
+
+### 8.3. Quy Tắc Tăng Cache-Buster (`?v=`) Khi Sửa JS/Dữ Liệu
+- Bất kỳ lượt chỉnh sửa nào chạm tới [`assets/js/eco-orbit-3d.js`](file:///d:/Project/WebSite/assets/js/eco-orbit-3d.js), [`assets/js/eco-media-config.js`](file:///d:/Project/WebSite/assets/js/eco-media-config.js), [`assets/js/i18n.js`](file:///d:/Project/WebSite/assets/js/i18n.js) hoặc các script trong `assets/js/` đều phải **tăng tham số `?v=...`** ở thẻ `<script>` tương ứng trong [`index.html`](file:///d:/Project/WebSite/index.html) (và các trang HTML gọi script đó) ngay trong cùng lượt sửa, kèm kiểm tra cú pháp bằng Node `vm.Script` trước khi mở Chrome xác minh.
+

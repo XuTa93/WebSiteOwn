@@ -64,7 +64,7 @@ window.DFS_ECO_MEDIA = {
       image: "assets/images/products/honeywell-barcode-printer.png",
       href: "Products.html?cat=printer#catalog",
       solutions: ["wms_asrs"],
-      tag: { vi: "INDUSTRIAL PRINTER", en: "MÁY IN CÔNG NGHIỆP" },
+      tag: { vi: "MÁY IN CÔNG NGHIỆP", en: "INDUSTRIAL PRINTER" },
       title: { vi: "Máy in Barcode công nghiệp", en: "Industrial Barcode Printer" },
       desc: {
         vi: "Máy in tem mã vạch công nghiệp Honeywell tốc độ cao cho định danh GS1 và nhãn kho vận.",
