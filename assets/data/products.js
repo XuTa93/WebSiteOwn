@@ -1688,6 +1688,212 @@
       "dfsIntegration": "",
       "image": "assets/images/products/advantech-ecu-1051tl-r10abu.webp?v=20261228095005",
       "datasheetUrl": "https://advdownload.advantech.com/productfile/PIS/ECU-1051/file/ECU-1051_DS(031326)20260313112540.pdf?_gl=1*xy41hk*_gcl_au*ODU4NDE1NDUwLjE3OTY2NDIzMzQ.*_ga*MTA5ODQwNTcwOC4xNzk2NjQyMDEz*_ga_CFPK80LF7Y*czE3OTgxMDU0MTAkbzQ2JGcxJHQxNzk4MTA1NDEzJGo1NyRsMCRoOTgxMDU4NTcz"
+    },
+    {
+      "sku": "ECU-1251D",
+      "slug": "advantech-ecu-1251d",
+      "name": "Cổng kết nối truyền thông thông minh Advantech ECU-1251D",
+      "brandId": "advantech",
+      "categoryId": "edge",
+      "solutions": [
+        "production",
+        "ems"
+      ],
+      "enabled": true,
+      "featuredOnHome": false,
+      "badge": "HOT",
+      "summary": "ECU-1251D là cổng kết nối truyền thông công nghiệp dựa trên kiến trúc RISC với bộ xử lý Cortex A8, cổng Ethernet kép và tích hợp DI/DO, được thiết kế cho giám sát thiết bị và các ứng dụng IIoT dựa trên đám mây.",
+      "specs": [
+        {
+          "label": "Onboard IO",
+          "value": "4DI / 4DO"
+        },
+        {
+          "label": "Operating Temperature",
+          "value": "-40~70°C"
+        },
+        {
+          "label": "Serial Port",
+          "value": "Serial Port: 2 x RS232/RS485 (isolation optional)"
+        },
+        {
+          "label": "Communication Protocol Drivers",
+          "value": "IEC-60870-5-104 Modbus TCP/RTU MQTT FTP/HTTP/DHCP/TCP/IP"
+        }
+      ],
+      "specGroups": [
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Certification",
+              "value": "CE, FCC (No RED certification)"
+            },
+            {
+              "label": "Mounting",
+              "value": "Wall-Mount/ DIN-Rail"
+            },
+            {
+              "label": "Power consumption (typical)",
+              "value": "2.5W @ 24VDC"
+            },
+            {
+              "label": "Power Requirements",
+              "value": "10 ~ 30 VDC"
+            }
+          ]
+        },
+        {
+          "group": "System",
+          "items": [
+            {
+              "label": "CPU",
+              "value": "TI Cortex A8, 600MHz"
+            },
+            {
+              "label": "Memory",
+              "value": "DDR3L 256MB"
+            },
+            {
+              "label": "Indicators",
+              "value": "LEDs for Power, LAN (LINK, ACT), Programmable"
+            },
+            {
+              "label": "Storage",
+              "value": "512MB NAND Flash"
+            },
+            {
+              "label": "SD Slot",
+              "value": "1 x Micro-SD slot"
+            },
+            {
+              "label": "Watchdog",
+              "value": "Yes"
+            },
+            {
+              "label": "Real-time clock",
+              "value": "Yes"
+            }
+          ]
+        },
+        {
+          "group": "Communication",
+          "items": [
+            {
+              "label": "Serial Port",
+              "value": "Serial Port: 2 x RS232/RS485 (isolation optional)"
+            },
+            {
+              "label": "USB Port",
+              "value": "1 x USB2.0"
+            },
+            {
+              "label": "Serial Port Speed",
+              "value": "RS-232/RS-485: 50 ~ 115200 bps"
+            },
+            {
+              "label": "Ethernet Port",
+              "value": "2 x 10/100 Base-T RJ-45 ports"
+            },
+            {
+              "label": "Wireless (Optional)",
+              "value": "Interface: 1x Mini-PCIe (Full-size) Type: WIFI/Cellular/4G Signal: USB"
+            },
+            {
+              "label": "Communication Protocol Drivers",
+              "value": "IEC-60870-5-104 Modbus TCP/RTU MQTT FTP/HTTP/DHCP/TCP/IP"
+            },
+            {
+              "label": "PLC Driver Support",
+              "value": "100+ PLC drivers"
+            },
+            {
+              "label": "Data Logger",
+              "value": "Real-time datalogger"
+            },
+            {
+              "label": "Database uplink",
+              "value": "ODBC/ FTP"
+            },
+            {
+              "label": "Programming support",
+              "value": "Linux C, Restful API, Web service API. Event Manager"
+            }
+          ]
+        },
+        {
+          "group": "Digital Input",
+          "items": [
+            {
+              "label": "Channel",
+              "value": "4"
+            },
+            {
+              "label": "Input Type",
+              "value": "Wet Contact Logic 0: 0-4V, Logic 1: 11-30V"
+            },
+            {
+              "label": "Isolation",
+              "value": "2,000 VDC"
+            }
+          ]
+        },
+        {
+          "group": "Digital Output",
+          "items": [
+            {
+              "label": "Channel",
+              "value": "4"
+            },
+            {
+              "label": "Output Type",
+              "value": "Open Collector (Sink)"
+            },
+            {
+              "label": "Rated Voltage",
+              "value": "10 ~ 30 VDC, 100 mA per channel"
+            },
+            {
+              "label": "Isolation",
+              "value": "2,000 VDC"
+            }
+          ]
+        },
+        {
+          "group": "Software",
+          "items": [
+            {
+              "label": "OS Support",
+              "value": "Linux Kernel 4.9"
+            },
+            {
+              "label": "Configuration Tool",
+              "value": "Advantech Edgelink Studio"
+            }
+          ]
+        },
+        {
+          "group": "Environment",
+          "items": [
+            {
+              "label": "Operating Temperature",
+              "value": "-40~70°C"
+            },
+            {
+              "label": "Storage Temperature",
+              "value": "-40~85°C"
+            },
+            {
+              "label": "Humidity",
+              "value": "5 ~ 95% (non-condensing)"
+            }
+          ]
+        }
+      ],
+      "applications": [],
+      "dfsIntegration": "",
+      "image": "assets/images/products/advantech-ecu-1251d.webp?v=20261229101107",
+      "datasheetUrl": "https://advdownload.advantech.com/productfile/PIS/ECU-1251D/file/ECU-1251D_DS(031326)20260313112931.pdf?_gl=1*13wgrh7*_gcl_aw*R0NMLjE3OTg1Mzg3MDAuQ2p3S0NBaUEwYzNaQmhBb0Vpd0FZZ3ZCVV8wZTBjUmhzcXR0a0g2OGpkd0c5NkZ5MFpOZk50c0xWWEQtdHlMdXN4Y1ozRG9ZUFNSR25ob0N0dkFRQXZEX0J3RQ..*_gcl_au*ODU4NDE1NDUwLjE3OTY2NDIzMzQ.*_ga*MTA5ODQwNTcwOC4xNzk2NjQyMDEz*_ga_CFPK80LF7Y*czE3OTg1Mzg2OTkkbzU3JGcxJHQxNzk4NTM4NzAwJGo1OSRsMCRoMTk1MDczNDM3Mg.."
     }
   ] /* DFS_ITEMS_END */;
 
