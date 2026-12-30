@@ -1686,7 +1686,7 @@
       ],
       "applications": [],
       "dfsIntegration": "",
-      "image": "assets/images/products/advantech-ecu-1051tl-r10abu.webp?v=20261228095005",
+      "image": "https://media.dfs.vn/products/advantech-ecu-1051tl-r10abu.webp?v=20261230234336",
       "datasheetUrl": "https://advdownload.advantech.com/productfile/PIS/ECU-1051/file/ECU-1051_DS(031326)20260313112540.pdf?_gl=1*xy41hk*_gcl_au*ODU4NDE1NDUwLjE3OTY2NDIzMzQ.*_ga*MTA5ODQwNTcwOC4xNzk2NjQyMDEz*_ga_CFPK80LF7Y*czE3OTgxMDU0MTAkbzQ2JGcxJHQxNzk4MTA1NDEzJGo1NyRsMCRoOTgxMDU4NTcz"
     },
     {
@@ -1894,6 +1894,274 @@
       "dfsIntegration": "",
       "image": "assets/images/products/advantech-ecu-1251d.webp?v=20261229101107",
       "datasheetUrl": "https://advdownload.advantech.com/productfile/PIS/ECU-1251D/file/ECU-1251D_DS(031326)20260313112931.pdf?_gl=1*13wgrh7*_gcl_aw*R0NMLjE3OTg1Mzg3MDAuQ2p3S0NBaUEwYzNaQmhBb0Vpd0FZZ3ZCVV8wZTBjUmhzcXR0a0g2OGpkd0c5NkZ5MFpOZk50c0xWWEQtdHlMdXN4Y1ozRG9ZUFNSR25ob0N0dkFRQXZEX0J3RQ..*_gcl_au*ODU4NDE1NDUwLjE3OTY2NDIzMzQ.*_ga*MTA5ODQwNTcwOC4xNzk2NjQyMDEz*_ga_CFPK80LF7Y*czE3OTg1Mzg2OTkkbzU3JGcxJHQxNzk4NTM4NzAwJGo1OSRsMCRoMTk1MDczNDM3Mg.."
+    },
+    {
+      "sku": "T6000e 6\"",
+      "slug": "tsc-t6000e-6",
+      "name": "Máy in mã vạch công nghiệp TSC Printronix T6000e 6-inch",
+      "brandId": "tsc",
+      "categoryId": "printer",
+      "solutions": [
+        "production",
+        "quality_trace",
+        "wms_asrs"
+      ],
+      "enabled": true,
+      "featuredOnHome": false,
+      "badge": "",
+      "summary": "Mẫu T6000e 6-inch cung cấp khả năng in khối lượng lớn lên đến 10.000 nhãn mỗi ngày với chiều rộng in lớn hơn cho các môi trường công nghiệp khắt khe.",
+      "specs": [
+        {
+          "label": "Max. print speed",
+          "value": "12ips @ 203dpi, 10ips @ 300dpi"
+        },
+        {
+          "label": "Max. print width",
+          "value": "6.55” (166.4mm)"
+        },
+        {
+          "label": "Standard",
+          "value": "Serial RS232, USB, and Ethernet 10/100Base T"
+        },
+        {
+          "label": "Optional",
+          "value": "Wi-Fi802.11a/b/g/n/ac, GPIO, Parallel"
+        }
+      ],
+      "specGroups": [
+        {
+          "group": "Processor System",
+          "items": [
+            {
+              "label": "CPU",
+              "value": "High performance ARM Cortex-A9"
+            }
+          ]
+        },
+        {
+          "group": "Memory",
+          "items": [
+            {
+              "label": "Flash",
+              "value": "128 MB Flash"
+            },
+            {
+              "label": "DDR",
+              "value": "512 MB DDR"
+            },
+            {
+              "label": "SD memory card",
+              "value": "4-32 GB capability"
+            }
+          ]
+        },
+        {
+          "group": "Printing Characteristics",
+          "items": [
+            {
+              "label": "Resolution",
+              "value": "203dpi or 300dpi"
+            },
+            {
+              "label": "Printing method",
+              "value": "Direct Thermal and Transfer Thermal"
+            },
+            {
+              "label": "Max. print speed",
+              "value": "12ips @ 203dpi, 10ips @ 300dpi"
+            },
+            {
+              "label": "Max. print width",
+              "value": "6.55” (166.4mm)"
+            }
+          ]
+        },
+        {
+          "group": "Media Specifications",
+          "items": [
+            {
+              "label": "Media type",
+              "value": "Roll or Fan-Fold Labels, Tags, Paper, Film, Tickets"
+            },
+            {
+              "label": "Media width",
+              "value": "Min 2” (50.8mm) / Max 6.8” (172.7mm)"
+            },
+            {
+              "label": "Media length",
+              "value": "Min.: Continuous, Tear-Off, Peel-Off, Cutter 1.0” (25.4mm); Max.: 99” (2,515mm)"
+            },
+            {
+              "label": "Media thickness",
+              "value": "0.002” (0.06mm) to 0.010” (0.268mm) / RFID On-Metal Tag Max Thickness 0.088” (2.2mm)"
+            }
+          ]
+        },
+        {
+          "group": "Interface I/O",
+          "items": [
+            {
+              "label": "Standard",
+              "value": "Serial RS232, USB, and Ethernet 10/100Base T"
+            },
+            {
+              "label": "Optional",
+              "value": "Wi-Fi802.11a/b/g/n/ac, GPIO, Parallel"
+            }
+          ]
+        },
+        {
+          "group": "Physical Characteristics",
+          "items": [
+            {
+              "label": "Physical dimension (W x H x D)",
+              "value": "13.4” (340.4mm) x 13” (330.2mm) x 20.5” (520.7mm)"
+            },
+            {
+              "label": "Weight",
+              "value": "40lbs (18.1kg)"
+            }
+          ]
+        }
+      ],
+      "applications": [],
+      "dfsIntegration": "",
+      "image": "https://media.dfs.vn/products/tsc-t6000e-6.webp?v=20261230234336",
+      "datasheetUrl": "https://fs.tscprinters.com/system/files/t6000e_datasheet_en_web_20230620.pdf"
+    },
+    {
+      "sku": "T6000e 4\"",
+      "slug": "tsc-t6000e-4",
+      "name": "Máy in mã vạch công nghiệp TSC Printronix T6000e 4-inch",
+      "brandId": "tsc",
+      "categoryId": "printer",
+      "solutions": [
+        "production",
+        "quality_trace",
+        "wms_asrs"
+      ],
+      "enabled": true,
+      "featuredOnHome": false,
+      "badge": "",
+      "summary": "Dòng máy in công nghiệp T6000e thiết lập tiêu chuẩn về năng suất và tính linh hoạt trong các môi trường tốc độ cao, nơi cần tốc độ, chất lượng in vượt trội và các tính năng tiên tiến như RFID và xác minh mã vạch thời gian thực.",
+      "specs": [
+        {
+          "label": "Max. print speed",
+          "value": "14ips @ 203dpi; 12ips @ 300dpi, 6ips @ 600dpi"
+        },
+        {
+          "label": "Max. print width",
+          "value": "4.1” (104mm)"
+        },
+        {
+          "label": "Standard",
+          "value": "Serial RS232, USB, and Ethernet 10/100Base T"
+        },
+        {
+          "label": "Optional",
+          "value": "Wi-Fi802.11a/b/g/n/ac, GPIO, Parallel"
+        }
+      ],
+      "specGroups": [
+        {
+          "group": "Processor System",
+          "items": [
+            {
+              "label": "CPU",
+              "value": "High performance ARM Cortex-A9"
+            }
+          ]
+        },
+        {
+          "group": "Memory",
+          "items": [
+            {
+              "label": "Flash",
+              "value": "128 MB Flash"
+            },
+            {
+              "label": "DDR",
+              "value": "512 MB DDR"
+            },
+            {
+              "label": "SD memory card",
+              "value": "4-32 GB capability"
+            }
+          ]
+        },
+        {
+          "group": "Printing Characteristics",
+          "items": [
+            {
+              "label": "Resolution",
+              "value": "203dpi, 300dpi or 600dpi"
+            },
+            {
+              "label": "Printing method",
+              "value": "Direct Thermal and Transfer Thermal"
+            },
+            {
+              "label": "Max. print speed",
+              "value": "14ips @ 203dpi; 12ips @ 300dpi, 6ips @ 600dpi"
+            },
+            {
+              "label": "Max. print width",
+              "value": "4.1” (104mm)"
+            }
+          ]
+        },
+        {
+          "group": "Media Specifications",
+          "items": [
+            {
+              "label": "Media type",
+              "value": "Roll or Fan-Fold Labels, Tags, Paper, Film, Tickets"
+            },
+            {
+              "label": "Media width",
+              "value": "Min 1” (25.4mm) / Max 4.5” (114.3mm)"
+            },
+            {
+              "label": "Media thickness",
+              "value": "0.002” (0.06mm) to 0.010” (0.268mm) / RFID On-Metal Tag Max Thickness 0.088” (2.2mm)"
+            },
+            {
+              "label": "Media length",
+              "value": "Min.: Continuous, Tear-Off 0.25” (6.35mm); Min.: Peel-Off , Cutter 1.0” (25.4mm); Max.: 99” (2,515mm)"
+            }
+          ]
+        },
+        {
+          "group": "Interface I/O",
+          "items": [
+            {
+              "label": "Standard",
+              "value": "Serial RS232, USB, and Ethernet 10/100Base T"
+            },
+            {
+              "label": "Optional",
+              "value": "Wi-Fi802.11a/b/g/n/ac, GPIO, Parallel"
+            }
+          ]
+        },
+        {
+          "group": "Physical Characteristics",
+          "items": [
+            {
+              "label": "Physical dimension (W x H x D)",
+              "value": "11.7” (297.2mm) x 13” (330.2mm) x 20.5” (520.7mm)"
+            },
+            {
+              "label": "Weight",
+              "value": "37lbs (16.7kg)"
+            }
+          ]
+        }
+      ],
+      "applications": [],
+      "dfsIntegration": "",
+      "image": "https://media.dfs.vn/products/tsc-t6000e-4.webp?v=20261230234336",
+      "datasheetUrl": "https://fs.tscprinters.com/system/files/t6000e_datasheet_en_web_20230620.pdf"
     }
   ] /* DFS_ITEMS_END */;
 
