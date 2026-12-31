@@ -56,6 +56,12 @@
       "name": "Thiết bị Mạng công nghiệp (Network)",
       "shortName": "Network",
       "desc": "Switch Ethernet công nghiệp, Managed OT Switch chuẩn PROFINET / IEC 62443 phân vùng mạng dây chuyền."
+    },
+    {
+      "id": "remote_io",
+      "name": "Remote I/O & DAQ",
+      "shortName": "Remote I/O & DAQ",
+      "desc": "Mô-đun Remote I/O Ethernet/RS-485, bộ thu thập dữ liệu tín hiệu DI/DO/AI/AO (DAQ) và giám sát trạng thái máy tại hiện trường."
     }
   ] /* DFS_CATEGORIES_END */;
 
@@ -1268,7 +1274,8 @@
       aidc: '<path d="M58 26 H86 L80 62 H64 Z" fill="#E6F4F6" stroke="#026A74" stroke-width="1.8"/><rect x="66" y="62" width="12" height="28" rx="2" fill="#262626"/><rect x="106" y="22" width="44" height="70" rx="5" fill="#262626" stroke="#026A74" stroke-width="1.8"/><rect x="112" y="30" width="32" height="34" rx="2" fill="#FFFFFF"/><line x1="115" y1="47" x2="141" y2="47" stroke="#026A74" stroke-width="2.2"/><rect x="116" y="70" width="24" height="12" rx="2" fill="#0699A8"/>',
       printer: '<rect x="46" y="34" width="108" height="54" rx="4" fill="#262626" stroke="#026A74" stroke-width="1.8"/><rect x="60" y="20" width="80" height="14" rx="2" fill="#E6F4F6" stroke="#0699A8" stroke-width="1.4"/><rect x="68" y="66" width="64" height="30" rx="2" fill="#FFFFFF" stroke="#026A74" stroke-width="1.5"/><line x1="76" y1="74" x2="124" y2="74" stroke="#262626" stroke-width="2.2"/><line x1="76" y1="81" x2="114" y2="81" stroke="#026A74" stroke-width="2"/><line x1="76" y1="88" x2="120" y2="88" stroke="#0699A8" stroke-width="2"/>',
       energy: '<rect x="52" y="22" width="96" height="72" rx="4" fill="#FFFFFF" stroke="#026A74" stroke-width="1.8"/><rect x="62" y="30" width="76" height="32" rx="2" fill="#262626"/><polygon points="98,35 89,47 97,47 94,57 107,44 99,44" fill="#F5A524"/><rect x="62" y="68" width="22" height="16" rx="2" fill="#E6F4F6" stroke="#0699A8" stroke-width="1.2"/><rect x="89" y="68" width="22" height="16" rx="2" fill="#E6F4F6" stroke="#0699A8" stroke-width="1.2"/><rect x="116" y="68" width="22" height="16" rx="2" fill="#026A74"/>',
-      network: '<rect x="34" y="34" width="132" height="48" rx="4" fill="#262626" stroke="#026A74" stroke-width="1.8"/><rect x="44" y="44" width="14" height="14" rx="2" fill="#E6F4F6" stroke="#0699A8" stroke-width="1.2"/><rect x="64" y="44" width="14" height="14" rx="2" fill="#E6F4F6" stroke="#0699A8" stroke-width="1.2"/><rect x="84" y="44" width="14" height="14" rx="2" fill="#E6F4F6" stroke="#0699A8" stroke-width="1.2"/><rect x="104" y="44" width="14" height="14" rx="2" fill="#E6F4F6" stroke="#0699A8" stroke-width="1.2"/><circle cx="136" cy="51" r="4" fill="#1CC0D1"/><circle cx="150" cy="51" r="4" fill="#F5A524"/><line x1="51" y1="68" x2="149" y2="68" stroke="#0699A8" stroke-width="1.6" stroke-dasharray="4 3"/>'
+      network: '<rect x="34" y="34" width="132" height="48" rx="4" fill="#262626" stroke="#026A74" stroke-width="1.8"/><rect x="44" y="44" width="14" height="14" rx="2" fill="#E6F4F6" stroke="#0699A8" stroke-width="1.2"/><rect x="64" y="44" width="14" height="14" rx="2" fill="#E6F4F6" stroke="#0699A8" stroke-width="1.2"/><rect x="84" y="44" width="14" height="14" rx="2" fill="#E6F4F6" stroke="#0699A8" stroke-width="1.2"/><rect x="104" y="44" width="14" height="14" rx="2" fill="#E6F4F6" stroke="#0699A8" stroke-width="1.2"/><circle cx="136" cy="51" r="4" fill="#1CC0D1"/><circle cx="150" cy="51" r="4" fill="#F5A524"/><line x1="51" y1="68" x2="149" y2="68" stroke="#0699A8" stroke-width="1.6" stroke-dasharray="4 3"/>',
+      remote_io: '<rect x="48" y="20" width="104" height="76" rx="4" fill="#262626" stroke="#026A74" stroke-width="1.8"/><rect x="58" y="30" width="84" height="16" rx="2" fill="#026A74"/><rect x="64" y="35" width="8" height="6" rx="1" fill="#1CC0D1"/><rect x="78" y="35" width="8" height="6" rx="1" fill="#1CC0D1"/><rect x="92" y="35" width="8" height="6" rx="1" fill="#F5A524"/><rect x="106" y="35" width="8" height="6" rx="1" fill="#E6F4F6"/><rect x="120" y="35" width="14" height="6" rx="1" fill="#0699A8"/><rect x="58" y="56" width="84" height="28" rx="2" fill="#3D3D3D" stroke="#0699A8" stroke-width="1.2"/><circle cx="69" cy="70" r="3.5" fill="#1CC0D1"/><circle cx="84" cy="70" r="3.5" fill="#1CC0D1"/><circle cx="99" cy="70" r="3.5" fill="#F5A524"/><circle cx="114" cy="70" r="3.5" fill="#0699A8"/><circle cx="129" cy="70" r="3.5" fill="#E6F4F6"/>'
     };
     var body = icons[categoryId] || icons.edge;
     var safeSku = String(sku || '').replace(/[<>&"]/g, '');

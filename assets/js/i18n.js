@@ -124,6 +124,8 @@ window.DFS_I18N = {
     "mega.prod.c5": { vi: "Máy quét mã vạch, PDA & UHF RFID", en: "Barcode Scanners, PDAs & UHF RFID" },
     "mega.prod.c6": { vi: "Máy in nhãn công nghiệp chuẩn GS1", en: "GS1 Industrial Label Printers" },
     "mega.prod.c7": { vi: "Đồng hồ năng lượng EMS, Cảm biến & Mạng OT", en: "EMS Energy Meters, Sensors & OT Network" },
+    "mega.prod.c8": { vi: "Thiết bị Mạng công nghiệp (Network)", en: "Industrial OT Network Devices" },
+    "mega.prod.c9": { vi: "Remote I/O & DAQ", en: "Remote I/O & DAQ" },
 
     "mega.prod.col_title": {
       vi: "Combo Giải pháp ghép sẵn",
@@ -741,6 +743,8 @@ window.DFS_I18N = {
     "footer.c1.l3": { vi: "Màn hình công nghiệp & Panel PC", en: "Industrial Displays & Panel PCs" },
     "footer.c1.l4": { vi: "AI Vision, Máy quét PDA & In GS1", en: "AI Vision, PDAs & GS1 Printers" },
     "footer.c1.l5": { vi: "Đồng hồ năng lượng EMS & Mạng OT", en: "EMS Energy Meters & OT Network" },
+    "footer.c1.l6": { vi: "Thiết bị Mạng công nghiệp (Network)", en: "Industrial OT Network Devices" },
+    "footer.c1.l7": { vi: "Remote I/O & DAQ", en: "Remote I/O & DAQ" },
 
     "footer.col2": { vi: "Giải pháp & Ngành", en: "Solutions & Industries" },
     "footer.c2.l1": { vi: "Nhà máy không giấy tờ", en: "Paperless Manufacturing" },
