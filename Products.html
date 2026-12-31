@@ -1670,6 +1670,46 @@
         openDrawerBySku(state.activeSku);
       }
 
+      /* ---------- Live R2 Catalog Overlay (zero-commit instant updates from DFS Admin) ---------- */
+      if (!isLocalAdminPreview && window.fetch) {
+        window.fetch('https://media.dfs.vn/catalog/catalog.json', { cache: 'no-cache' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (feed) {
+            if (!feed || !Array.isArray(feed.items) || feed.items.length === 0) return;
+            var itemsArr = window.DFS_CATALOG && window.DFS_CATALOG.items;
+            if (!Array.isArray(itemsArr)) return;
+            var changed = false;
+            feed.items.forEach(function (ni) {
+              if (!ni || typeof ni.sku !== 'string') return;
+              var skuKey = ni.sku.trim().toLowerCase();
+              if (!skuKey || String(ni.brandId || '').toLowerCase() === 'dfs') return;
+              var iIdx = -1;
+              for (var j = 0; j < itemsArr.length; j++) {
+                if (String(itemsArr[j].sku || '').trim().toLowerCase() === skuKey) { iIdx = j; break; }
+              }
+              if (iIdx >= 0) {
+                if (String(itemsArr[iIdx].brandId || '').toLowerCase() === 'dfs') return;
+                itemsArr[iIdx] = Object.assign({}, itemsArr[iIdx], ni);
+              } else {
+                itemsArr.push(ni);
+              }
+              changed = true;
+            });
+            if (!changed) return;
+            var requestedSku = (initialSearchParams.get('sku') || '').trim();
+            var drawerWasOpen = Boolean(state.activeSku);
+            if (!state.activeSku && requestedSku) {
+              var matchedLive = catalogApi.getItemBySku(requestedSku);
+              if (matchedLive) state.activeSku = matchedLive.sku;
+            }
+            refreshAll();
+            if (state.activeSku && !drawerWasOpen) {
+              openDrawerBySku(state.activeSku);
+            }
+          })
+          .catch(function () {});
+      }
+
       /* ---------- Local-only live preview link to DFS Admin (never runs on dfs.vn) ---------- */
       if (isLocalAdminPreview && window.fetch) {
         var feedUrl = initialLocalAdminFeed || 'http://127.0.0.1:8787/api/local-feed';

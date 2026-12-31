@@ -4790,6 +4790,33 @@
         }
       })();
 
+      // Live R2 Catalog Overlay (keeps Case Study modals aligned with zero-commit R2 updates)
+      if (window.fetch) {
+        window.fetch('https://media.dfs.vn/catalog/catalog.json', { cache: 'no-cache' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (feed) {
+            if (!feed || !Array.isArray(feed.items) || feed.items.length === 0) return;
+            const itemsArr = window.DFS_CATALOG && window.DFS_CATALOG.items;
+            if (!Array.isArray(itemsArr)) return;
+            feed.items.forEach(function (ni) {
+              if (!ni || typeof ni.sku !== 'string') return;
+              const skuKey = ni.sku.trim().toLowerCase();
+              if (!skuKey || String(ni.brandId || '').toLowerCase() === 'dfs') return;
+              let iIdx = -1;
+              for (let j = 0; j < itemsArr.length; j++) {
+                if (String(itemsArr[j].sku || '').trim().toLowerCase() === skuKey) { iIdx = j; break; }
+              }
+              if (iIdx >= 0) {
+                if (String(itemsArr[iIdx].brandId || '').toLowerCase() === 'dfs') return;
+                itemsArr[iIdx] = Object.assign({}, itemsArr[iIdx], ni);
+              } else {
+                itemsArr.push(ni);
+              }
+            });
+          })
+          .catch(function () {});
+      }
+
       // Handle cross-page deep links (?sol=mes, ?filter=fnb, ?modal=survey)
       const params = new URLSearchParams(window.location.search);
       const solParam = params.get('sol');
