@@ -487,7 +487,7 @@
       body.innerHTML = ''
         + '<div class="dfs-rfq-empty">'
         +   '<p>Danh sách yêu cầu báo giá (RFQ) của bạn đang trống.</p>'
-        +   '<a href="Products.html#catalog" class="nx-btn nx-btn--primary" id="dfs-rfq-browse-btn">Chọn thiết bị &amp; phần mềm</a>'
+        +   '<a href="/Products.html#catalog" class="nx-btn nx-btn--primary" id="dfs-rfq-browse-btn">Chọn thiết bị &amp; phần mềm</a>'
         + '</div>'
         + '<div id="dfs-rfq-form-wrap">' + buildDrawerFormHtml() + '</div>';
       var browseBtn = doc.getElementById('dfs-rfq-browse-btn');

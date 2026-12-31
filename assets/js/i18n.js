@@ -1595,6 +1595,11 @@ window.DFS_I18N = {
         return urlCountry.toUpperCase() === "VN" ? "vi" : "en";
       }
 
+      // 1.5. Nếu trang được render SSR với ngôn ngữ cố định (data-ssr-lang), giữ đúng ngôn ngữ SSR
+      // (đảm bảo Googlebot IP/múi giờ nước ngoài không bị đổi trang tiếng Việt sang tiếng Anh)
+      const ssrLang = document.documentElement && document.documentElement.getAttribute("data-ssr-lang");
+      if (ssrLang === "vi" || ssrLang === "en") return ssrLang;
+
       // 2. Nếu người dùng đã chủ động bấm nút chọn ngôn ngữ trên thanh Header
       const manual = localStorage.getItem("dfs_lang_manual");
       if (manual === "en" || manual === "vi") return manual;
@@ -1614,6 +1619,7 @@ window.DFS_I18N = {
   detectCountryByIP: function () {
     const self = this;
     try {
+      if (document.documentElement && document.documentElement.hasAttribute("data-ssr-lang")) return;
       const params = new URLSearchParams(window.location.search);
       if (params.get("lang") || params.get("country")) return;
       if (localStorage.getItem("dfs_lang_manual")) return;

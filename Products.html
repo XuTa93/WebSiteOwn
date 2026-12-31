@@ -254,7 +254,7 @@
     .dfs-spec-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .dfs-item-media {
       height: 132px; background: var(--nx-surface-alt); border-radius: var(--nx-radius-s);
-      display: flex; align-items: center; justify-content: center; padding: 0.5rem; position: relative; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; padding: 0.5rem; position: relative; cursor: pointer; text-decoration: none;
     }
     .dfs-item-media img { max-height: 100%; max-width: 100%; object-fit: contain; }
     .dfs-tech-svg { width: 100%; height: 100%; max-width: 210px; }
@@ -263,7 +263,8 @@
     .dfs-item-cat-tag { font-family: var(--nx-ff-mono); font-size: 0.66rem; color: var(--nx-text-muted); }
 
     .dfs-item-card h3 { font-size: 1.03rem; font-weight: 700; margin: 0; line-height: 1.32; cursor: pointer; transition: color 0.16s ease; }
-    .dfs-item-card:hover h3 { color: var(--nx-text-brand); }
+    .dfs-item-card h3 a { color: inherit; text-decoration: none; }
+    .dfs-item-card:hover h3, .dfs-item-card:hover h3 a, .dfs-item-card h3 a:focus-visible { color: var(--nx-text-brand); }
     .dfs-item-summary { font-size: 0.85rem; color: var(--nx-text-muted); margin: 0; line-height: 1.5; flex: 1; }
     .dfs-item-specs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
     .dfs-item-spec {
@@ -811,8 +812,8 @@
   <script src="assets/data/partners.js?v=20261227"></script>
   <script src="assets/data/products.js?v=20270101a"></script>
   <script src="assets/js/dfs-a11y.js?v=20261227"></script>
-  <script src="assets/js/dfs-rfq.js?v=20261227b"></script>
-  <script src="assets/js/i18n.js?v=20270101a"></script>
+  <script src="assets/js/dfs-rfq.js?v=20270101a"></script>
+  <script src="assets/js/i18n.js?v=20270101b"></script>
   <script>
     (function () {
       'use strict';
@@ -912,6 +913,18 @@
           return item.en.summary.trim();
         }
         return (item.summary && String(item.summary).trim()) || '';
+      }
+
+      function getProductSlug(item) {
+        if (!item) return '';
+        if (typeof item.slug === 'string' && item.slug.trim()) return item.slug.trim().toLowerCase();
+        return String((item.brandId || 'dfs') + '-' + (item.sku || '')).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      }
+
+      function getProductUrl(item) {
+        var slug = getProductSlug(item);
+        if (!slug) return 'Products.html#catalog';
+        return '/products/' + encodeURIComponent(slug) + (isEn() ? '?lang=en' : '');
       }
 
       function getHeadlineSpecs(item) {
@@ -1176,27 +1189,36 @@
             ? '<img src="' + esc(brand.logo) + '" alt="' + esc(brand.name) + '" />'
             : '<span>' + esc((brand && (brand.shortName || brand.name)) || 'DFS') + '</span>';
 
+          var prodUrl = getProductUrl(it);
+          var openMediaHtml = isLocalAdminPreview
+            ? '<div class="dfs-item-media" data-open-sku="' + esc(it.sku) + '" role="button" tabindex="0" aria-label="' + (en ? 'View specs for ' : 'Xem thông số kỹ thuật ') + esc(displayName) + '">' + mediaHtml + '</div>'
+            : '<a class="dfs-item-media" href="' + esc(prodUrl) + '" aria-label="' + (en ? 'View specs for ' : 'Xem thông số kỹ thuật ') + esc(displayName) + '">' + mediaHtml + '</a>';
+          var openTitleHtml = isLocalAdminPreview
+            ? '<h3><button type="button" class="nx-heading-btn" data-open-sku="' + esc(it.sku) + '">' + esc(displayName) + '</button></h3>'
+            : '<h3><a href="' + esc(prodUrl) + '">' + esc(displayName) + '</a></h3>';
+          var openActionHtml = isLocalAdminPreview
+            ? '<button type="button" class="nx-btn nx-btn--secondary nx-btn--compact" data-open-sku="' + esc(it.sku) + '">' + (en ? 'Specs &amp; Datasheet' : 'Thông số &amp; Datasheet') + '</button>'
+            : '<a href="' + esc(prodUrl) + '" class="nx-btn nx-btn--secondary nx-btn--compact">' + (en ? 'Specs &amp; Datasheet' : 'Thông số &amp; Datasheet') + '</a>';
+
           return ''
             + '<article class="dfs-item-card" data-card-sku="' + esc(it.sku) + '">'
             +   '<div class="dfs-item-top">'
             +     '<div class="dfs-item-brand">' + brandLogoHtml + '</div>'
             +     '<div class="dfs-item-badges">' + customBadge + tierBadge + '</div>'
             +   '</div>'
-            +   '<div class="dfs-item-media" data-open-sku="' + esc(it.sku) + '" role="button" tabindex="0" aria-label="' + (en ? 'View specs for ' : 'Xem thông số kỹ thuật ') + esc(displayName) + '">'
-            +     mediaHtml
-            +   '</div>'
+            +   openMediaHtml
             +   '<div class="dfs-item-sku-row">'
             +     '<span class="dfs-item-sku">' + esc(it.sku) + '</span>'
             +     '<span class="dfs-item-cat-tag">' + esc(cat ? cat.shortName : '') + '</span>'
             +   '</div>'
-            +   '<h3><button type="button" class="nx-heading-btn" data-open-sku="' + esc(it.sku) + '">' + esc(displayName) + '</button></h3>'
+            +   openTitleHtml
             +   (displaySummary ? '<p class="dfs-item-summary">' + esc(displaySummary) + '</p>' : '')
             +   (specsHtml ? '<div class="dfs-item-specs">' + specsHtml + '</div>' : '')
             +   '<div class="dfs-item-sols">' + solsHtml + '</div>'
             +   '<div class="dfs-item-footer">'
             +     '<div class="dfs-item-price-note"><span>' + (en ? 'Project pricing:' : 'Giá dự án:') + '</span><strong>' + (en ? 'Contact for Quote' : 'Liên hệ báo giá') + '</strong></div>'
             +     '<div class="dfs-item-actions">'
-            +       '<button type="button" class="nx-btn nx-btn--secondary nx-btn--compact" data-open-sku="' + esc(it.sku) + '">' + (en ? 'Specs &amp; Datasheet' : 'Thông số &amp; Datasheet') + '</button>'
+            +       openActionHtml
             +       '<button type="button" class="dfs-rfq-toggle-btn' + (inCart ? ' is-in-cart' : '') + '" data-rfq-sku="' + esc(it.sku) + '">' + (inCart ? (en ? '✓ In RFQ' : '✓ Đã thêm RFQ') : (en ? '+ Add RFQ' : '+ Báo giá RFQ')) + '</button>'
             +     '</div>'
             +   '</div>'
@@ -1248,7 +1270,10 @@
             return '<li>' + esc(h) + '</li>';
           }).join('');
           var skusHtml = (b.resolvedItems || []).map(function (it) {
-            return '<button type="button" class="dfs-bundle-sku-btn" data-open-sku="' + esc(it.sku) + '" title="Xem thông số ' + esc(it.name) + '">' + esc(it.sku) + '</button>';
+            if (isLocalAdminPreview) {
+              return '<button type="button" class="dfs-bundle-sku-btn" data-open-sku="' + esc(it.sku) + '" title="Xem thông số ' + esc(it.name) + '">' + esc(it.sku) + '</button>';
+            }
+            return '<a class="dfs-bundle-sku-btn" href="' + esc(getProductUrl(it)) + '" title="Xem thông số ' + esc(it.name) + '">' + esc(it.sku) + '</a>';
           }).join('');
           return ''
             + '<article class="dfs-bundle-card" id="bundle-' + esc(b.sku.toLowerCase()) + '">'
@@ -1792,43 +1817,75 @@
         });
       });
 
-      /* ---------- Init ---------- */
+      /* ---------- Init (preserve SSR cards with zero flicker while hydrating compact API index) ---------- */
       parseInitialParams();
-      refreshAll();
-      if (state.activeSku) {
-        openDrawerBySku(state.activeSku);
+      var initGridEl = document.getElementById('catalog-grid');
+      var hasSsrGrid = Boolean(initGridEl && initGridEl.getAttribute('data-ssr-rendered') === '1');
+      var hasInitialFilter = Boolean(state.brand !== 'all' || state.cat !== 'all' || state.sol !== 'all' || state.q.trim() || state.activeSku);
+
+      if (hasSsrGrid && !isLocalAdminPreview && !hasInitialFilter) {
+        renderPartnerStrip();
+        renderFilterControls();
+        renderBundles();
+        /* Sync RFQ button badges on SSR cards */
+        if (rfq && typeof rfq.hasItem === 'function') {
+          initGridEl.querySelectorAll('[data-rfq-sku]').forEach(function (btn) {
+            var inCart = rfq.hasItem(btn.getAttribute('data-rfq-sku'));
+            if (inCart) {
+              btn.classList.add('is-in-cart');
+              btn.textContent = isEn() ? '✓ In RFQ' : '✓ Đã thêm RFQ';
+            }
+          });
+        }
+      } else {
+        refreshAll();
+        if (state.activeSku) {
+          openDrawerBySku(state.activeSku);
+        }
       }
 
-      /* ---------- Live R2 Split Index Overlay (index.json + detail-on-demand for up to 1,000-2,000 devices) ---------- */
+      /* ---------- Scale-Ready Compact Catalog Index (same-origin Edge-cached, fallback to direct R2) ---------- */
+      function applyCatalogOverlay(feed) {
+        if (!feed || !Array.isArray(feed.items) || feed.items.length === 0) return false;
+        var itemsArr = window.DFS_CATALOG && window.DFS_CATALOG.items;
+        if (!Array.isArray(itemsArr)) return false;
+        var changed = false;
+        feed.items.forEach(function (ni) {
+          if (!ni || typeof ni.sku !== 'string') return;
+          var skuKey = ni.sku.trim().toLowerCase();
+          if (!skuKey || String(ni.brandId || '').toLowerCase() === 'dfs') return;
+          var normalizedOverlay = Object.assign({}, ni, {
+            specGroups: Array.isArray(ni.specGroups) ? ni.specGroups : [],
+            _detailLoaded: false
+          });
+          var iIdx = -1;
+          for (var j = 0; j < itemsArr.length; j++) {
+            if (String(itemsArr[j].sku || '').trim().toLowerCase() === skuKey) { iIdx = j; break; }
+          }
+          if (iIdx >= 0) {
+            if (String(itemsArr[iIdx].brandId || '').toLowerCase() === 'dfs') return;
+            itemsArr[iIdx] = Object.assign({}, itemsArr[iIdx], normalizedOverlay);
+          } else {
+            itemsArr.push(normalizedOverlay);
+          }
+          changed = true;
+        });
+        return changed;
+      }
+
       if (!isLocalAdminPreview && window.fetch) {
-        window.fetch('https://media.dfs.vn/catalog/index.json', { cache: 'no-cache' })
-          .then(function (r) { return r.ok ? r.json() : null; })
+        window.fetch('/api/catalog-index.json', { cache: 'default' })
+          .then(function (r) {
+            if (r.ok) return r.json();
+            return window.fetch('https://media.dfs.vn/catalog/index.json', { cache: 'no-cache' })
+              .then(function (r2) { return r2.ok ? r2.json() : null; });
+          })
           .then(function (feed) {
-            if (!feed || !Array.isArray(feed.items) || feed.items.length === 0) return;
-            var itemsArr = window.DFS_CATALOG && window.DFS_CATALOG.items;
-            if (!Array.isArray(itemsArr)) return;
-            var changed = false;
-            feed.items.forEach(function (ni) {
-              if (!ni || typeof ni.sku !== 'string') return;
-              var skuKey = ni.sku.trim().toLowerCase();
-              if (!skuKey || String(ni.brandId || '').toLowerCase() === 'dfs') return;
-              var normalizedOverlay = Object.assign({}, ni, {
-                specGroups: Array.isArray(ni.specGroups) ? ni.specGroups : [],
-                _detailLoaded: false
-              });
-              var iIdx = -1;
-              for (var j = 0; j < itemsArr.length; j++) {
-                if (String(itemsArr[j].sku || '').trim().toLowerCase() === skuKey) { iIdx = j; break; }
-              }
-              if (iIdx >= 0) {
-                if (String(itemsArr[iIdx].brandId || '').toLowerCase() === 'dfs') return;
-                itemsArr[iIdx] = Object.assign({}, itemsArr[iIdx], normalizedOverlay);
-              } else {
-                itemsArr.push(normalizedOverlay);
-              }
-              changed = true;
-            });
-            if (!changed) return;
+            var changed = applyCatalogOverlay(feed);
+            if (!changed) {
+              if (hasSsrGrid && !hasInitialFilter) refreshAll();
+              return;
+            }
             var requestedSku = (initialSearchParams.get('sku') || '').trim();
             var drawerWasOpen = Boolean(state.activeSku);
             if (!state.activeSku && requestedSku) {
@@ -1840,7 +1897,9 @@
               openDrawerBySku(state.activeSku);
             }
           })
-          .catch(function () {});
+          .catch(function () {
+            if (hasSsrGrid && !hasInitialFilter) refreshAll();
+          });
       }
 
       /* ---------- Local-only live preview link to DFS Admin (never runs on dfs.vn) ---------- */

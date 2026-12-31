@@ -55,3 +55,11 @@ Mở [`assets/data/partners.js`](../assets/data/partners.js):
 - **Ảnh thiết bị thật:** Thả file `.webp`/`.png` vào [`assets/images/products/`](../assets/images/products/README.md) và điền đường dẫn vào trường `image`.
 - **Datasheet PDF:** Thả file PDF vào [`assets/datasheets/`](../assets/datasheets/README.md) và điền đường dẫn vào trường `datasheetUrl` (khách tải trực tiếp không cần qua form).
 - **Ảnh/Video giao diện phần mềm DFS:** Thả file vào [`assets/images/software/`](../assets/images/software/README.md) và điền đường dẫn `src` trong [`assets/data/software-gallery.js`](../assets/data/software-gallery.js).
+
+---
+
+## 4. Trang chi tiết SEO (`/products/<slug>`), Cache & Sitemap động
+- Hệ thống tự động tạo trang chi tiết SSR `/products/<slug>`, Schema `Product` và cập nhật `/sitemap.xml` từ dữ liệu `products.js` + R2 (`media.dfs.vn`) thông qua Cloudflare Worker (`src/worker.js`).
+- Sau khi Publish thiết bị mới từ **DFS Admin**, chờ tối đa **5 phút** để cache Edge/CDN cập nhật (hoặc thêm `?refresh=1` vào cuối URL để kiểm tra ngay).
+- Giữ ổn định `slug` sau khi đã Publish để không làm gãy URL đã được Google index.
+- Xem chi tiết kiến trúc, bảng định tuyến, Cache Rule trên Cloudflare và checklist Google Search Console tại [`SEO_SSR_CloudflareWorker_Note.md`](./SEO_SSR_CloudflareWorker_Note.md).

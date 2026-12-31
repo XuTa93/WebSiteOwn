@@ -8,4 +8,5 @@ CNAME
 docs
 graphify-out
 _backup
+src
 wrangler.jsonc

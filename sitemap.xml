@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dfs.vn/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/?lang=vi" />
@@ -12,11 +12,137 @@
   </url>
   <url>
     <loc>https://dfs.vn/Products.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/Products.html?lang=vi" />
     <xhtml:link rel="alternate" hreflang="en" href="https://dfs.vn/Products.html?lang=en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dfs.vn/Products.html" />
+  </url>
+  <url>
+    <loc>https://dfs.vn/products/dfs-sw-mes</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/products/dfs-sw-mes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dfs.vn/products/dfs-sw-mes?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dfs.vn/products/dfs-sw-mes" />
+  </url>
+  <url>
+    <loc>https://dfs.vn/products/dfs-sw-trace</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/products/dfs-sw-trace" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dfs.vn/products/dfs-sw-trace?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dfs.vn/products/dfs-sw-trace" />
+  </url>
+  <url>
+    <loc>https://dfs.vn/products/dfs-sw-ems</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/products/dfs-sw-ems" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dfs.vn/products/dfs-sw-ems?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dfs.vn/products/dfs-sw-ems" />
+  </url>
+  <url>
+    <loc>https://dfs.vn/products/dfs-sw-cmms</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/products/dfs-sw-cmms" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dfs.vn/products/dfs-sw-cmms?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dfs.vn/products/dfs-sw-cmms" />
+  </url>
+  <url>
+    <loc>https://dfs.vn/products/dfs-sw-wms</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/products/dfs-sw-wms" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dfs.vn/products/dfs-sw-wms?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dfs.vn/products/dfs-sw-wms" />
+  </url>
+  <url>
+    <loc>https://dfs.vn/products/teracom-tcw242</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/products/teracom-tcw242" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dfs.vn/products/teracom-tcw242?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dfs.vn/products/teracom-tcw242" />
+  </url>
+  <url>
+    <loc>https://dfs.vn/products/advantech-ecu-1051tl-r10abu</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/products/advantech-ecu-1051tl-r10abu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dfs.vn/products/advantech-ecu-1051tl-r10abu?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dfs.vn/products/advantech-ecu-1051tl-r10abu" />
+  </url>
+  <url>
+    <loc>https://dfs.vn/products/advantech-ecu-1251d</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/products/advantech-ecu-1251d" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dfs.vn/products/advantech-ecu-1251d?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dfs.vn/products/advantech-ecu-1251d" />
+  </url>
+  <url>
+    <loc>https://dfs.vn/products/tsc-t6000e-6</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/products/tsc-t6000e-6" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dfs.vn/products/tsc-t6000e-6?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dfs.vn/products/tsc-t6000e-6" />
+  </url>
+  <url>
+    <loc>https://dfs.vn/products/tsc-t6000e-4</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/products/tsc-t6000e-4" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dfs.vn/products/tsc-t6000e-4?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dfs.vn/products/tsc-t6000e-4" />
+  </url>
+  <url>
+    <loc>https://dfs.vn/products/advantech-eki-2528i</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/products/advantech-eki-2528i" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dfs.vn/products/advantech-eki-2528i?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dfs.vn/products/advantech-eki-2528i" />
+  </url>
+  <url>
+    <loc>https://dfs.vn/products/advantech-eki-2528</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/products/advantech-eki-2528" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dfs.vn/products/advantech-eki-2528?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dfs.vn/products/advantech-eki-2528" />
+  </url>
+  <url>
+    <loc>https://dfs.vn/products/advantech-eki-2525i</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/products/advantech-eki-2525i" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dfs.vn/products/advantech-eki-2525i?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dfs.vn/products/advantech-eki-2525i" />
+  </url>
+  <url>
+    <loc>https://dfs.vn/products/advantech-eki-2525</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dfs.vn/products/advantech-eki-2525" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dfs.vn/products/advantech-eki-2525?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dfs.vn/products/advantech-eki-2525" />
   </url>
 </urlset>
