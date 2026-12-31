@@ -4790,9 +4790,9 @@
         }
       })();
 
-      // Live R2 Catalog Overlay (keeps Case Study modals aligned with zero-commit R2 updates)
+      // Live R2 Split Index Overlay (keeps Case Study modals aligned with zero-commit R2 updates)
       if (window.fetch) {
-        window.fetch('https://media.dfs.vn/catalog/catalog.json', { cache: 'no-cache' })
+        window.fetch('https://media.dfs.vn/catalog/index.json', { cache: 'no-cache' })
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (feed) {
             if (!feed || !Array.isArray(feed.items) || feed.items.length === 0) return;

@@ -192,6 +192,24 @@
     }
     @media (min-width: 640px) { .dfs-catalog-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .dfs-catalog-grid { grid-template-columns: repeat(3, 1fr); } }
+    .dfs-catalog-pagination {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .dfs-catalog-pagination-meta {
+      font-family: var(--nx-ff-mono);
+      font-size: 0.78rem;
+      color: var(--nx-text-muted);
+    }
+    .dfs-catalog-pagination-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+    }
 
     .dfs-item-card {
       background: var(--nx-surface); border: none; border-radius: var(--nx-radius-m); position: relative; min-width: 0;
@@ -677,6 +695,7 @@
       </div>
 
       <div class="dfs-catalog-grid" id="catalog-grid" aria-live="polite"></div>
+      <div class="dfs-catalog-pagination" id="catalog-pagination"></div>
     </div>
   </section>
 
@@ -805,8 +824,14 @@
         cat: 'all',
         sol: 'all',
         q: '',
-        activeSku: null
+        activeSku: null,
+        pageSize: 24,
+        visibleLimit: 24
       };
+      var detailCache = {};
+      function isSafeDetailUrl(url) {
+        return /^https:\/\/media\.dfs\.vn\/catalog\/items\/[a-z0-9-]+\.json(\?v=[a-zA-Z0-9._-]+)?$/i.test(String(url || '').trim());
+      }
 
       var LEGACY_CAT_MAP = {
         edge: 'edge',
@@ -1104,6 +1129,8 @@
         }
 
         if (!filtered.length) {
+          var emptyPag = document.getElementById('catalog-pagination');
+          if (emptyPag) emptyPag.innerHTML = '';
           grid.innerHTML = ''
             + '<div class="dfs-empty-state">'
             +   '<h3 style="margin-bottom:0.4rem;">' + (en ? 'No products match your filters' : 'Không tìm thấy sản phẩm khớp bộ lọc') + '</h3>'
@@ -1115,7 +1142,8 @@
           return;
         }
 
-        grid.innerHTML = filtered.map(function (it) {
+        var visibleItems = filtered.slice(0, state.visibleLimit);
+        grid.innerHTML = visibleItems.map(function (it) {
           var brand = catalogApi.getBrandMeta(it.brandId);
           var cat = catalogApi.getCategoryMeta(it.categoryId);
           var inCart = rfq && typeof rfq.hasItem === 'function' && rfq.hasItem(it.sku);
@@ -1167,6 +1195,34 @@
             +   '</div>'
             + '</article>';
         }).join('');
+
+        var pagEl = document.getElementById('catalog-pagination');
+        if (pagEl) {
+          var remaining = filtered.length - visibleItems.length;
+          if (remaining > 0) {
+            var nextBatch = Math.min(state.pageSize, remaining);
+            pagEl.innerHTML = ''
+              + '<div class="dfs-catalog-pagination-meta">'
+              +   (en
+                    ? 'Showing ' + visibleItems.length + ' of ' + filtered.length + ' matching products'
+                    : 'Đang hiển thị ' + visibleItems.length + ' / ' + filtered.length + ' sản phẩm')
+              + '</div>'
+              + '<div class="dfs-catalog-pagination-actions">'
+              +   '<button type="button" class="nx-btn nx-btn--secondary" data-load-more="1">'
+              +     (en
+                      ? 'Load ' + nextBatch + ' more (' + remaining + ' left)'
+                      : 'Xem thêm ' + nextBatch + ' sản phẩm (còn ' + remaining + ')')
+              +   '</button>'
+              +   (remaining <= 120
+                    ? '<button type="button" class="nx-btn nx-btn--secondary" data-load-all="1">'
+                        + (en ? 'Show all (' + filtered.length + ')' : 'Xem tất cả (' + filtered.length + ')')
+                        + '</button>'
+                    : '')
+              + '</div>';
+          } else {
+            pagEl.innerHTML = '';
+          }
+        }
       }
 
       function renderBundles() {
@@ -1258,6 +1314,17 @@
           }).join('');
           specsSectionHtml = '<div class="dfs-spec-table-wrap"><table class="dfs-spec-table"><tbody>' + specsRows + '</tbody></table></div>';
         }
+        var needsDetailFetch = Boolean(
+          item.detailUrl &&
+          isSafeDetailUrl(item.detailUrl) &&
+          !item._detailLoaded &&
+          (!Array.isArray(item.specGroups) || item.specGroups.length === 0)
+        );
+        if (needsDetailFetch) {
+          specsSectionHtml += '<p style="margin:0.65rem 0 0;font-family:var(--nx-ff-mono);font-size:0.76rem;color:var(--nx-text-brand);">'
+            + (isEn() ? 'Loading full technical specifications...' : 'Đang tải bảng thông số chi tiết...')
+            + '</p>';
+        }
 
         var appsList = (item.applications || []).filter(function (app) {
           return String(app || '').trim().length > 0;
@@ -1329,12 +1396,40 @@
         drawerBody.querySelectorAll('[data-drawer-sol]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             state.sol = btn.getAttribute('data-drawer-sol');
+            state.visibleLimit = state.pageSize;
             closeDrawer();
             refreshAll();
             var catEl = document.getElementById('catalog');
             if (catEl) catEl.scrollIntoView({ behavior: scrollSmoothBehavior() });
           });
         });
+
+        if (needsDetailFetch && window.fetch) {
+          var targetUrl = String(item.detailUrl).trim();
+          var targetSku = item.sku;
+          var detailPromise = detailCache[targetUrl]
+            ? Promise.resolve(detailCache[targetUrl])
+            : window.fetch(targetUrl, { cache: 'force-cache' })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (d) {
+                  if (d && typeof d === 'object') detailCache[targetUrl] = d;
+                  return d;
+                });
+          detailPromise
+            .then(function (detail) {
+              if (!detail) return;
+              if (Array.isArray(detail.specGroups)) item.specGroups = detail.specGroups;
+              if (Array.isArray(detail.applications)) item.applications = detail.applications;
+              if (typeof detail.dfsIntegration === 'string') item.dfsIntegration = detail.dfsIntegration;
+              if (typeof detail.summary === 'string' && detail.summary) item.summary = detail.summary;
+              if (detail.en && typeof detail.en === 'object') item.en = Object.assign({}, item.en || {}, detail.en);
+              item._detailLoaded = true;
+              if (state.activeSku === targetSku && drawerBackdrop && drawerBackdrop.classList.contains('is-open')) {
+                openDrawerBySku(targetSku);
+              }
+            })
+            .catch(function () {});
+        }
 
         drawerBackdrop.classList.add('is-open');
         if (window.DFS_A11Y) window.DFS_A11Y.openDialog(drawerBackdrop, closeDrawer);
@@ -1353,6 +1448,7 @@
         state.cat = 'all';
         state.sol = 'all';
         state.q = '';
+        state.visibleLimit = state.pageSize;
         var searchEl = document.getElementById('catalog-search');
         if (searchEl) searchEl.value = '';
         refreshAll('');
@@ -1372,6 +1468,7 @@
         if (stripBtn) {
           var brandId = stripBtn.getAttribute('data-strip-brand');
           state.brand = state.brand === brandId ? 'all' : brandId;
+          state.visibleLimit = state.pageSize;
           refreshAll('#catalog');
           var catSec = document.getElementById('catalog');
           if (catSec) catSec.scrollIntoView({ behavior: scrollSmoothBehavior() });
@@ -1384,6 +1481,7 @@
           if (key === 'brand') state.brand = 'all';
           if (key === 'cat') state.cat = 'all';
           if (key === 'sol') state.sol = 'all';
+          state.visibleLimit = state.pageSize;
           refreshAll();
           return;
         }
@@ -1391,6 +1489,7 @@
         var bBtn = e.target.closest ? e.target.closest('[data-filter-brand]') : null;
         if (bBtn) {
           state.brand = bBtn.getAttribute('data-filter-brand');
+          state.visibleLimit = state.pageSize;
           refreshAll();
           return;
         }
@@ -1398,6 +1497,7 @@
         var cBtn = e.target.closest ? e.target.closest('[data-filter-cat]') : null;
         if (cBtn) {
           state.cat = cBtn.getAttribute('data-filter-cat');
+          state.visibleLimit = state.pageSize;
           refreshAll();
           return;
         }
@@ -1405,7 +1505,22 @@
         var sBtn = e.target.closest ? e.target.closest('[data-filter-sol]') : null;
         if (sBtn) {
           state.sol = sBtn.getAttribute('data-filter-sol');
+          state.visibleLimit = state.pageSize;
           refreshAll();
+          return;
+        }
+
+        var loadMoreBtn = e.target.closest ? e.target.closest('[data-load-more]') : null;
+        if (loadMoreBtn) {
+          state.visibleLimit += state.pageSize;
+          renderCatalogGrid();
+          return;
+        }
+
+        var loadAllBtn = e.target.closest ? e.target.closest('[data-load-all]') : null;
+        if (loadAllBtn) {
+          state.visibleLimit = filterItems().length;
+          renderCatalogGrid();
           return;
         }
 
@@ -1488,6 +1603,7 @@
       if (searchInput) {
         searchInput.addEventListener('input', function () {
           state.q = searchInput.value || '';
+          state.visibleLimit = state.pageSize;
           syncUrlFromState();
           renderCatalogGrid();
         });
@@ -1670,9 +1786,9 @@
         openDrawerBySku(state.activeSku);
       }
 
-      /* ---------- Live R2 Catalog Overlay (zero-commit instant updates from DFS Admin) ---------- */
+      /* ---------- Live R2 Split Index Overlay (index.json + detail-on-demand for up to 1,000-2,000 devices) ---------- */
       if (!isLocalAdminPreview && window.fetch) {
-        window.fetch('https://media.dfs.vn/catalog/catalog.json', { cache: 'no-cache' })
+        window.fetch('https://media.dfs.vn/catalog/index.json', { cache: 'no-cache' })
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (feed) {
             if (!feed || !Array.isArray(feed.items) || feed.items.length === 0) return;
@@ -1683,15 +1799,19 @@
               if (!ni || typeof ni.sku !== 'string') return;
               var skuKey = ni.sku.trim().toLowerCase();
               if (!skuKey || String(ni.brandId || '').toLowerCase() === 'dfs') return;
+              var normalizedOverlay = Object.assign({}, ni, {
+                specGroups: Array.isArray(ni.specGroups) ? ni.specGroups : [],
+                _detailLoaded: false
+              });
               var iIdx = -1;
               for (var j = 0; j < itemsArr.length; j++) {
                 if (String(itemsArr[j].sku || '').trim().toLowerCase() === skuKey) { iIdx = j; break; }
               }
               if (iIdx >= 0) {
                 if (String(itemsArr[iIdx].brandId || '').toLowerCase() === 'dfs') return;
-                itemsArr[iIdx] = Object.assign({}, itemsArr[iIdx], ni);
+                itemsArr[iIdx] = Object.assign({}, itemsArr[iIdx], normalizedOverlay);
               } else {
-                itemsArr.push(ni);
+                itemsArr.push(normalizedOverlay);
               }
               changed = true;
             });
