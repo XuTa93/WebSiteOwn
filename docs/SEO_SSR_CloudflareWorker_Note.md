@@ -89,14 +89,40 @@ Website vận hành theo mô hình **Hybrid Static Assets + Selective Cloudflare
 
 ---
 
-## 7. Checklist kiểm tra sau khi deploy & Google Search Console
+## 7. Checklist kiểm tra sau khi deploy & Google Search Console (ĐÃ THIẾT LẬP)
 
-1. Kiểm tra live:
-   - `https://dfs.vn/sitemap.xml` — hiển thị đủ URL sản phẩm + `hreflang`.
+1. Kiểm tra live (đã xác nhận `200 OK`, 0 lỗi console/CORS):
+   - `https://dfs.vn/sitemap.xml` — hiển thị đủ URL sản phẩm + `hreflang` (16 URL ban đầu).
    - `https://dfs.vn/api/catalog-index.json` — trả JSON `200 OK` (không có `specGroups`).
-   - `https://dfs.vn/products/advantech-eki-2528i` — bấm `Ctrl+U` xác nhận có sẵn `<h1>`, bảng thông số, và `<script type="application/ld+json">`.
-   - Test Schema tại https://search.google.com/test/rich-results.
-2. Khai báo trên [Google Search Console](https://search.google.com/search-console?hl=vi):
-   - Chọn property `dfs.vn` → **Sơ đồ trang web (Sitemaps)** → nhập `sitemap.xml` → **Gửi (Submit)**.
-   - Vào **Kiểm tra URL (URL Inspection)** → nhập `https://dfs.vn/Products.html` → **Yêu cầu lập chỉ mục (Request Indexing)** (làm tương tự cho vài mã chủ lực như `https://dfs.vn/products/advantech-eki-2528i`).
+   - `https://dfs.vn/products/advantech-eki-2528i` — `<h1>`, 7 bảng thông số, 4 sản phẩm liên quan, và 2 khối `<script type="application/ld+json">` (`Product` + `BreadcrumbList`).
+   - `https://dfs.vn/Products.html?sku=EKI-2528I` — tự redirect về `/products/advantech-eki-2528i`.
+   - Test Schema bổ sung khi cần tại https://search.google.com/test/rich-results.
+2. Trạng thái [Google Search Console](https://search.google.com/search-console?hl=vi) (`sc-domain:dfs.vn`):
+   - Đã xác minh quyền sở hữu miền `dfs.vn` bằng bản ghi DNS **`TXT`** trên Cloudflare (`DNS only`).
+   - Đã gửi **`https://dfs.vn/sitemap.xml`** trong mục **Sơ đồ trang web (Sitemaps)**.
+   - Đã chạy kiểm tra & yêu cầu lập chỉ mục cho `https://dfs.vn/Products.html` (và mẫu `https://dfs.vn/products/advantech-eki-2528i`).
    - Theo dõi sau 1–3 tuần tại **Lập chỉ mục → Trang** và **Đoạn trích sản phẩm (Product snippets)**.
+
+---
+
+## 8. Lịch & Nguyên tắc Yêu cầu Lập chỉ mục Google theo từng Giai đoạn Phát triển
+
+> **Nguyên tắc vàng:** **`sitemap.xml` chỉ cần gửi 1 lần duy nhất** (Google tự quay lại đọc định kỳ). Bạn **không** cần bấm `Yêu cầu lập chỉ mục` cho mọi thiết bị đăng hàng ngày.
+
+| Giai đoạn phát triển | Hành động hằng ngày | Khi nào NÊN bấm `Yêu cầu lập chỉ mục` thủ công? | Tần suất theo dõi trên GSC |
+|---|---|---|---|
+| **Giai đoạn 1: Khởi tạo (10–100 mã đầu)** | Đăng thiết bị bình thường qua **DFS Admin** → Worker tự cập nhật `/sitemap.xml` & `/products/<slug>` sau tối đa 5 phút. | • Khi vừa lên sóng cấu trúc mới (đã làm).<br>• Chỉ chọn **5–10 mã chủ lực / doanh số cao** để Google index nhanh trong 1–2 ngày. | **1 lần/tuần** trong tháng đầu: xem số trang *"Đã lập chỉ mục"* có tăng dần khớp số mã đang bật không. |
+| **Giai đoạn 2: Vận hành thường xuyên (100–500 mã)** | Chỉ cần đăng mã qua DFS Admin, **KHÔNG cần** mở GSC mỗi lần đăng. | • Khi vừa **sửa lớn** `name`, `summary`, `specGroups` của một mã quan trọng.<br>• Khi chạy chiến dịch/LinkedIn/email cho 1–3 mã cụ thể và muốn Google nhận tiêu đề mới sớm. | **2 tuần/lần**: kiểm tra mục *Trang (Pages)* xem có cảnh báo *404*, *bị loại trừ*, hay *Trùng lặp* không. |
+| **Giai đoạn 3: Mở rộng lớn (500–2.000+ mã / thêm hãng mới)** | Đẩy lô hàng lớn qua DFS Admin lên R2. | • Khi thêm **một hãng đối tác mới** hoặc **nhóm danh mục mới**: bấm `Yêu cầu lập chỉ mục` cho **`https://dfs.vn/Products.html`** (hoặc trang lọc hãng đại diện nếu có) + 2–3 mã tiêu biểu của hãng đó để Google phát hiện nhanh cả cụm.<br>• **Không** spam gửi thủ công hàng trăm URL/ngày (Google có giới hạn quota hằng ngày). | **1 lần/tháng**: xem *Đoạn trích sản phẩm (Product snippets)* và *Lượt hiển thị / từ khóa mã SKU* trong mục **Hiệu suất (Performance)**. |
+| **Giai đoạn 4: Nâng cấp web / thêm trang tĩnh / đổi Schema** | Deploy code qua GitHub → Cloudflare Workers. | • Khi thêm **trang HTML tĩnh mới** (VD: trang Blog kỹ thuật, Case Study riêng, trang Giải pháp riêng) → kiểm tra & bấm `Yêu cầu lập chỉ mục` cho URL mới.<br>• Khi thay đổi lớn **Schema `Product`**, **SEO `<title>`/`<h1>`** hoặc **giao diện `Products.html`** → yêu cầu index lại `Products.html` + 1–2 mã mẫu để xác nhận Rich Results Test. | Sau mỗi lần nâng cấp lớn (1–2 tuần kiểm tra lại 1 lần). |
+
+### Cách kiểm tra nhanh tiến độ Google index
+- Gõ trực tiếp trên Google:
+  - `site:dfs.vn/products/` — xem tổng số trang chi tiết sản phẩm đã xuất hiện.
+  - `site:dfs.vn/products/advantech-eki-2528i` — kiểm tra riêng 1 mã cụ thể (nếu sau **2–3 tuần** chưa có thì mới bấm `Yêu cầu lập chỉ mục` lại).
+  - Hoặc tìm trực tiếp mã SKU (ví dụ: `EKI-2528I dfs.vn`) để xem tiêu đề & mô tả hiển thị.
+
+### Những lỗi cần tránh trong quá trình phát triển
+- **Không đổi `slug`** của mã đã được Google index (nếu bắt buộc đổi, cần thêm redirect `301` từ `slug` cũ sang `slug` mới trong `src/worker.js`).
+- **Không** bấm `Gửi lại sitemap.xml` liên tục sau mỗi lần đăng 1 mã (không giúp nhanh hơn).
+- Khi **ngưng bán / ẩn** 1 mã, chỉ cần đổi `enabled: false` (hoặc xóa khỏi R2) — Worker tự trả `404` và tự rút khỏi `sitemap.xml`, Google sẽ tự gỡ dần.
