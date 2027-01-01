@@ -689,10 +689,6 @@
     .nx-eco-stage.is-touring:not(.is-detail) .nx-eco-spot-card.is-swapping {
       animation: nxEcoSpotSwap 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    @keyframes nxEcoSpotFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
-    }
     .nx-eco-spot-media {
       position: relative;
       aspect-ratio: 16 / 10;
@@ -708,15 +704,12 @@
     .nx-eco-spot-media img {
       width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;
       opacity: 1;
-      filter: drop-shadow(0 10px 18px rgba(2, 24, 30, 0.38)) drop-shadow(0 0 14px rgba(34, 230, 255, 0.28));
-      animation: nxEcoSpotFloat 4.2s ease-in-out infinite;
+      filter: drop-shadow(0 10px 18px rgba(2, 24, 30, 0.34));
       transition: transform 0.35s ease, filter 0.35s ease;
     }
-    .nx-eco-spot-card--right .nx-eco-spot-media img { animation-delay: -2.1s; }
     .nx-eco-spot-card:hover .nx-eco-spot-media img {
-      animation-play-state: paused;
       transform: translateY(-4px) scale(1.06);
-      filter: drop-shadow(0 14px 24px rgba(2, 24, 30, 0.45)) drop-shadow(0 0 20px rgba(34, 230, 255, 0.55));
+      filter: drop-shadow(0 14px 24px rgba(2, 24, 30, 0.45));
     }
     .nx-eco-spot-tag {
       display: none;
@@ -730,9 +723,7 @@
       justify-content: center;
       overflow: hidden;
       border-radius: var(--nx-radius-s);
-      background: linear-gradient(145deg, rgba(255, 255, 255, var(--nx-eco-tour-alpha, 0.78)) 0%, rgba(232, 246, 248, var(--nx-eco-tour-alpha, 0.78)) 100%);
-      backdrop-filter: blur(var(--nx-eco-tour-blur, 8px));
-      -webkit-backdrop-filter: blur(var(--nx-eco-tour-blur, 8px));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.93) 0%, rgba(232, 246, 248, 0.91) 100%);
     }
     .nx-eco-spot-body::after {
       content: "";
@@ -1546,6 +1537,12 @@
       }
     }
 
+    .nx-eco-stage:not(.is-detail) .nx-eco-detail-layer *,
+    .nx-eco-stage.is-offscreen *,
+    .nx-eco-stage.is-idle-paused * {
+      animation-play-state: paused !important;
+    }
+
     .nx-metric-label {
       display: flex; align-items: center; gap: 0.45rem;
       font-family: var(--nx-ff-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
@@ -1553,6 +1550,8 @@
     }
     .nx-metric-label::before {
       content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--nx-brand); flex-shrink: 0;
+    }
+    .nx-eco-stage.is-detail .nx-metric-label::before {
       animation: nx-kpi-pulse 2.2s ease-in-out infinite;
     }
     .nx-metric-value {
@@ -1565,8 +1564,8 @@
     .nx-metric-cap { font-size: 0.85rem; font-weight: 600; color: var(--nx-text); line-height: 1.35; margin: 0; }
     .is-metric-pop { animation: nx-metric-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes nx-kpi-pulse {
-      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--nx-brand-rgb), 0.45); }
-      50% { opacity: 0.72; transform: scale(1.15); box-shadow: 0 0 0 5px rgba(var(--nx-brand-rgb), 0); }
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.18); }
     }
     @keyframes nx-metric-pop {
       0% { transform: translateY(4px) scale(0.94); }
@@ -2782,7 +2781,7 @@
   <script src="assets/js/eco-media-config.js?v=20261238"></script>
   <script src="assets/js/i18n.js?v=20270101b"></script>
   <script src="assets/js/vendor/three.min.js?v=0.147.0"></script>
-  <script src="assets/js/eco-orbit-3d.js?v=20261227c"></script>
+  <script src="assets/js/eco-orbit-3d.js?v=20270101"></script>
   <script>
     (function () {
       const ecoReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2792,6 +2791,30 @@
           v.removeAttribute('autoplay');
         }
       });
+
+      const heroEl = document.getElementById('hero');
+      const heroVideo = document.querySelector('video.nx-hero-bg');
+      let heroInView = true;
+      let isPageIdle = false;
+      function syncHeroVideoState() {
+        if (!heroVideo) return;
+        if (ecoReducedMotion || document.hidden || !heroInView || isPageIdle) {
+          try { heroVideo.pause(); } catch (e) {}
+        } else {
+          const p = heroVideo.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        }
+      }
+      if (heroEl && heroVideo && 'IntersectionObserver' in window) {
+        const heroObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            heroInView = !!entry.isIntersecting;
+            syncHeroVideoState();
+          });
+        }, { threshold: 0.05 });
+        heroObs.observe(heroEl);
+      }
+      document.addEventListener('visibilitychange', syncHeroVideoState);
 
       const toastEl = document.getElementById('app-toast');
       let toastTimer = null;
@@ -3388,6 +3411,9 @@
         let currentVideoSrc = '';
         let videoSwitchGen = 0;
         let videoRetireTimer = null;
+        let stageInView = typeof IntersectionObserver !== 'function';
+        let idlePausedTour = false;
+        if (!stageInView) stage.classList.add('is-offscreen');
 
         if (bgImgEl && mediaCfg.background) bgImgEl.src = mediaCfg.background;
         videoSlots.forEach(function (v) {
@@ -3395,18 +3421,33 @@
           v.muted = true;
           v.defaultMuted = true;
           v.addEventListener('error', function () {
+            if (v._nxClearing) return;
             v.classList.remove('is-active', 'is-under');
           });
         });
 
+        function abortSlotLoad(v) {
+          if (v && typeof v._nxCleanup === 'function') {
+            const fn = v._nxCleanup;
+            v._nxCleanup = null;
+            fn();
+          }
+        }
+
         function ensureVideoPlay(v) {
-          if (!v || prefersReducedMotion || selectedIndex >= 0) return;
+          if (!v || prefersReducedMotion || selectedIndex >= 0 || !stageInView || document.hidden || idlePausedTour) return;
           const p = v.play();
           if (p && typeof p.catch === 'function') p.catch(function () {});
         }
 
         function pauseAllStageVideos() {
+          videoSwitchGen++;
+          if (videoRetireTimer) {
+            clearTimeout(videoRetireTimer);
+            videoRetireTimer = null;
+          }
           videoSlots.forEach(function (v) {
+            abortSlotLoad(v);
             try { v.pause(); } catch (e) {}
           });
         }
@@ -3421,6 +3462,12 @@
           if (prefersReducedMotion || !nextSrc) {
             videoSlots.forEach(function (v) { v.classList.remove('is-active', 'is-under'); });
             pauseAllStageVideos();
+            currentVideoSrc = '';
+            return;
+          }
+
+          if (selectedIndex >= 0 || !stageInView || document.hidden || idlePausedTour) {
+            pauseAllStageVideos();
             return;
           }
 
@@ -3429,13 +3476,14 @@
             return;
           }
 
-          const gen = ++videoSwitchGen;
-          currentVideoSrc = nextSrc;
-
+          videoSlots.forEach(abortSlotLoad);
           if (videoRetireTimer) {
             clearTimeout(videoRetireTimer);
             videoRetireTimer = null;
           }
+
+          const gen = ++videoSwitchGen;
+          currentVideoSrc = nextSrc;
 
           // First video load or single slot
           if (videoSlots.length < 2 || !currVid || !currVid.classList.contains('is-active')) {
@@ -3446,6 +3494,7 @@
               clearTimeout(firstTimer);
               targetVid.removeEventListener('canplay', onFirstReady);
               targetVid.removeEventListener('error', onFirstFail);
+              if (targetVid._nxCleanup === cleanupFirst) targetVid._nxCleanup = null;
             };
             const onFirstReady = function () {
               if (settled || gen !== videoSwitchGen) return;
@@ -3458,8 +3507,10 @@
               if (settled || gen !== videoSwitchGen) return;
               settled = true; cleanupFirst();
               targetVid.classList.remove('is-active', 'is-under');
+              currentVideoSrc = '';
             };
             const firstTimer = setTimeout(onFirstFail, 6000);
+            targetVid._nxCleanup = cleanupFirst;
             targetVid.addEventListener('canplay', onFirstReady, { once: true });
             targetVid.addEventListener('error', onFirstFail, { once: true });
             targetVid.src = nextSrc;
@@ -3480,16 +3531,19 @@
             clearTimeout(nextTimer);
             nextVid.removeEventListener('canplay', promoteIncoming);
             nextVid.removeEventListener('error', fallbackNext);
+            if (nextVid._nxCleanup === cleanupNext) nextVid._nxCleanup = null;
           };
           const retireUnder = function () {
             videoRetireTimer = setTimeout(function () {
               if (gen !== videoSwitchGen) return;
               currVid.classList.remove('is-under');
+              currVid._nxClearing = true;
               try {
                 currVid.pause();
                 currVid.removeAttribute('src');
                 currVid.load();
               } catch (e) {}
+              currVid._nxClearing = false;
               videoRetireTimer = null;
             }, 700);
           };
@@ -3513,6 +3567,7 @@
             currentVideoSrc = '';
           };
           const nextTimer = setTimeout(fallbackNext, 6000);
+          nextVid._nxCleanup = cleanupNext;
 
           nextVid.addEventListener('canplay', promoteIncoming, { once: true });
           nextVid.addEventListener('error', fallbackNext, { once: true });
@@ -4118,8 +4173,18 @@
             getCardEl: function (id) { return hotspotEls[id]; },
             prefersReducedMotion: prefersReducedMotion,
             cycleDurationMs: 8000,
+            onInViewChange: function (inView) {
+              stageInView = !!inView;
+              stage.classList.toggle('is-offscreen', !stageInView);
+              if (!stageInView) {
+                pauseAllStageVideos();
+              } else if (selectedIndex < 0 && !idlePausedTour && !document.hidden) {
+                const activeItem = ECO_ITEMS[autoTourIndex];
+                if (activeItem) syncStageVideo(activeItem);
+              }
+            },
             onCycleComplete: function () {
-              if (isTourPaused || selectedIndex >= 0) return;
+              if (isTourPaused || userPausedTour || idlePausedTour || !stageInView || selectedIndex >= 0) return;
               autoTourIndex = (autoTourIndex + 1) % ECO_ITEMS.length;
               setHighlight(ECO_ITEMS[autoTourIndex].id);
               renderTourCard(autoTourIndex);
@@ -4605,7 +4670,7 @@
         }
 
         function resumeAutoTour() {
-          if (selectedIndex >= 0 || userPausedTour) return;
+          if (selectedIndex >= 0 || userPausedTour || idlePausedTour) return;
           if (stage.classList.contains('is-touring')) {
             isTourPaused = false;
             stage.classList.remove('is-tour-paused');
@@ -4741,12 +4806,61 @@
               clearInterval(autoTourTimer);
               autoTourTimer = null;
             }
-          } else if (selectedIndex < 0 && stage.classList.contains('is-touring')) {
+          } else if (selectedIndex < 0 && stage.classList.contains('is-touring') && stageInView && !idlePausedTour) {
             const activeItem = ECO_ITEMS[autoTourIndex];
             if (activeItem) syncStageVideo(activeItem);
             if (!isTourPaused && !userPausedTour) resumeAutoTour();
           }
         });
+
+        // 3-minute Idle Auto-Pause Guard (prevents long-idle GPU/decoder heat & stutter)
+        (function initIdleAutoPause() {
+          const IDLE_TIMEOUT_MS = 180000;
+          let idleTimer = null;
+          let lastActivityAt = 0;
+
+          function enterIdle() {
+            if (isPageIdle) return;
+            isPageIdle = true;
+            idlePausedTour = true;
+            syncHeroVideoState();
+            pauseAllStageVideos();
+            if (orbit3d) orbit3d.setCyclePaused(true);
+            if (autoTourTimer) {
+              clearInterval(autoTourTimer);
+              autoTourTimer = null;
+            }
+            stage.classList.add('is-idle-paused');
+          }
+
+          function scheduleIdleTimer() {
+            if (idleTimer) clearTimeout(idleTimer);
+            idleTimer = setTimeout(enterIdle, IDLE_TIMEOUT_MS);
+          }
+
+          function onUserActivity() {
+            const now = Date.now();
+            if (!isPageIdle && now - lastActivityAt < 1000) return;
+            lastActivityAt = now;
+            if (isPageIdle) {
+              isPageIdle = false;
+              idlePausedTour = false;
+              stage.classList.remove('is-idle-paused');
+              syncHeroVideoState();
+              if (selectedIndex < 0 && stageInView && !document.hidden) {
+                const activeItem = ECO_ITEMS[autoTourIndex];
+                if (activeItem) syncStageVideo(activeItem);
+                if (!userPausedTour) resumeAutoTour();
+              }
+            }
+            scheduleIdleTimer();
+          }
+
+          ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart', 'scroll'].forEach(function (evName) {
+            window.addEventListener(evName, onUserActivity, { passive: true });
+          });
+          scheduleIdleTimer();
+        })();
         let tourCardResizeTimer = null;
         window.addEventListener('resize', function () {
           clearTimeout(tourCardResizeTimer);

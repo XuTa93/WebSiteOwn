@@ -395,13 +395,14 @@
     var prefersReducedMotion = !!opts.prefersReducedMotion;
     var cycleDurationSec = Math.max(2, (opts.cycleDurationMs || 10000) / 1000);
     var onCycleComplete = typeof opts.onCycleComplete === 'function' ? opts.onCycleComplete : null;
+    var onInViewChange = typeof opts.onInViewChange === 'function' ? opts.onInViewChange : null;
 
     var state = {
       mode: 'svg-fallback',
       targetIndex: 0,
       smoothIndex: 0,
       detailMode: false,
-      inView: true,
+      inView: typeof IntersectionObserver !== 'function',
       isMobile: false,
       rafId: null,
       lastTime: 0,
@@ -421,8 +422,7 @@
     var _projVec = null;
 
     function getTargetPixelRatio() {
-      var dpr = window.devicePixelRatio || 1;
-      return Math.min(Math.max(dpr, 1.5), 2);
+      return 1.5;
     }
 
     function teardownWebGL() {
@@ -465,7 +465,7 @@
           canvas: canvas,
           alpha: true,
           antialias: true,
-          powerPreference: 'high-performance'
+          powerPreference: 'default'
         });
         renderer.setPixelRatio(getTargetPixelRatio());
         renderer.setClearColor(0x000000, 0);
@@ -1042,8 +1042,19 @@
     if (typeof IntersectionObserver === 'function' && stage) {
       intersectionObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          state.inView = entry.isIntersecting;
-          if (state.inView) scheduleRender();
+          var nextInView = !!entry.isIntersecting;
+          var changed = nextInView !== state.inView;
+          state.inView = nextInView;
+          if (changed && onInViewChange) onInViewChange(state.inView);
+          if (state.inView) {
+            scheduleRender();
+          } else {
+            stopMobileCycleTimer();
+            if (state.rafId) {
+              window.cancelAnimationFrame(state.rafId);
+              state.rafId = null;
+            }
+          }
         });
       }, { threshold: 0.05 });
       intersectionObserver.observe(stage);
@@ -1081,7 +1092,11 @@
       },
       setCyclePaused: function (paused) {
         state.cyclePaused = !!paused;
-        if (!state.cyclePaused) scheduleRender();
+        if (state.cyclePaused) {
+          stopMobileCycleTimer();
+        } else {
+          scheduleRender();
+        }
       },
       resetCycle: function () {
         state.cycleProgress = 0;
